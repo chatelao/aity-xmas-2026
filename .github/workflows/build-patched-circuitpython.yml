@@ -1,0 +1,224 @@
+name: Build Patched CircuitPython Firmwares
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+    paths:
+      - 'circuitpython/**/*.py'
+      - 'circuitpython/**/*.mpy'
+      - 'circuitpython/*.uf2'
+      - 'circuitpython/*.bin'
+      - 'circuitpython/web_ui.html.gz'
+      - '.github/workflows/build-patched-circuitpython.yml'
+  pull_request:
+    paths:
+      - 'circuitpython/**/*.py'
+      - 'circuitpython/**/*.mpy'
+      - 'circuitpython/*.uf2'
+      - 'circuitpython/*.bin'
+      - 'circuitpython/web_ui.html.gz'
+      - '.github/workflows/build-patched-circuitpython.yml'
+  workflow_dispatch:
+    inputs:
+      include_host_scripts:
+        description: 'Include host-only scripts (generate_*.py, test_*.py)'
+        type: boolean
+        default: false
+      include_web_ui:
+        description: 'Include web_ui.html.gz (required by code.portal.py)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-patched-firmwares:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FAT filesystem tools (dosfstools & mtools)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends dosfstools mtools
+
+      - name: Stage CircuitPython payload (*.py, *.mpy)
+        env:
+          INCLUDE_HOST_SCRIPTS: ${{ github.event_name == 'workflow_dispatch' && inputs.include_host_scripts }}
+          INCLUDE_WEB_UI: ${{ github.event_name != 'workflow_dispatch' || inputs.include_web_ui }}
+        run: |
+          set -euo pipefail
+          rm -rf staging dist
+          mkdir -p staging/lib staging/default dist
+
+          # Root board scripts (skip desktop PDF generators and host unit tests by default)
+          for f in circuitpython/*.py; do
+            base="$(basename "$f")"
+            if [[ "$INCLUDE_HOST_SCRIPTS" != "true" ]] && [[ "$base" == generate_*.py || "$base" == test_*.py ]]; then
+              continue
+            fi
+            cp "$f" "staging/$base"
+          done
+
+          # Place libraries directly in /lib so CircuitPython imports resolve out-of-the-box
+          cp circuitpython/default/lib/*.mpy staging/lib/
+          cp circuitpython/lib/*.py staging/lib/
+
+          # Keep diagnostic default/code.py accessible
+          cp circuitpython/default/code.py staging/default/code.py
+
+          # Optional: include web_ui.html.gz so code.portal.py works without manual upload
+          if [[ "$INCLUDE_WEB_UI" == "true" && -f circuitpython/web_ui.html.gz ]]; then
+            cp circuitpython/web_ui.html.gz staging/web_ui.html.gz
+          fi
+
+          find staging -type f | sort
+          du -sh staging
+
+      - name: Patch RP2040 (.uf2) and ESP32-C6 (.bin) firmwares
+        env:
+          MTOOLS_SKIP_CHECK: "1"
+        run: |
+          python3 - <<'PY'
+          import glob, os, struct, subprocess, sys
+
+          UF2_MAGIC_START0   = 0x0A324655
+          UF2_MAGIC_START1   = 0x9E5D5157
+          UF2_MAGIC_END      = 0x0AB16F30
+          UF2_FLAG_FAMILY    = 0x00002000
+          RP2040_FAMILY_ID   = 0xE48BFF56
+          RP2040_FATFS_START = 0x10100000  # 1 MB offset on 2 MB XIAO RP2040 flash
+          RP2040_FATFS_SIZE  = 0x00100000  # 1 MB FAT12 CIRCUITPY partition
+
+          def build_fat12_image(img_path: str, size_bytes: int, staging_dir: str) -> bytes:
+              assert size_bytes % 512 == 0, "FAT image size must be a multiple of 512 bytes"
+              with open(img_path, "wb") as f:
+                  f.truncate(size_bytes)
+              # 512 B sectors, 1 sector/cluster -> ~2,020 clusters (RP2040) & ~3,930 clusters (ESP32-C6), both < 4,084 (FAT12 max)
+              subprocess.run(
+                  ["mkfs.fat", "-F", "12", "-S", "512", "-s", "1", "-n", "CIRCUITPY", img_path],
+                  check=True,
+              )
+              for entry in sorted(os.listdir(staging_dir)):
+                  subprocess.run(
+                      ["mcopy", "-i", img_path, "-s", "-o", os.path.join(staging_dir, entry), "::/"],
+                      check=True,
+                  )
+              subprocess.run(["mdir", "-i", img_path, "-/"], check=True)
+              with open(img_path, "rb") as f:
+                  return f.read()
+
+          # --- 1. Patch XIAO RP2040 (.uf2) ---
+          rp_candidates = sorted(glob.glob("circuitpython/adafruit-circuitpython-seeeduino_xiao_rp2040-*.uf2"))
+          if len(rp_candidates) != 1:
+              sys.exit(f"Expected exactly 1 RP2040 base .uf2, found: {rp_candidates}")
+          rp_src = rp_candidates[0]
+          rp_out = os.path.join("dist", os.path.basename(rp_src).replace(".uf2", "-patched.uf2"))
+
+          with open(rp_src, "rb") as f:
+              base_uf2 = f.read()
+          assert len(base_uf2) % 512 == 0, "Invalid base UF2 block alignment"
+
+          fw_blocks = []
+          for off in range(0, len(base_uf2), 512):
+              blk = base_uf2[off:off+512]
+              m0, m1, _, target_addr, payload_size, _, _, fam_id = struct.unpack("<IIIIIIII", blk[:32])
+              assert m0 == UF2_MAGIC_START0 and m1 == UF2_MAGIC_START1, "Corrupt UF2 magic"
+              assert target_addr + payload_size <= RP2040_FATFS_START, (
+                  f"Base firmware overlaps FATFS at 0x{target_addr:08x}"
+              )
+              fw_blocks.append((target_addr, blk[32:32+payload_size], fam_id))
+
+          rp_fat_data = build_fat12_image("dist/rp2040.fat", RP2040_FATFS_SIZE, "staging")
+          os.remove("dist/rp2040.fat")
+
+          fs_blocks = [
+              (RP2040_FATFS_START + off, rp_fat_data[off:off+256], RP2040_FAMILY_ID)
+              for off in range(0, len(rp_fat_data), 256)
+          ]
+          all_blocks = fw_blocks + fs_blocks
+          total_blocks = len(all_blocks)
+
+          with open(rp_out, "wb") as out:
+              for idx, (addr, payload, fam_id) in enumerate(all_blocks):
+                  header = struct.pack(
+                      "<IIIIIIII",
+                      UF2_MAGIC_START0,
+                      UF2_MAGIC_START1,
+                      UF2_FLAG_FAMILY,
+                      addr,
+                      len(payload),
+                      idx,
+                      total_blocks,
+                      fam_id,
+                  )
+                  out.write(header + payload + b"\x00" * (476 - len(payload)) + struct.pack("<I", UF2_MAGIC_END))
+          print(f"Built {rp_out}: {total_blocks} UF2 blocks ({os.path.getsize(rp_out):,} bytes)")
+
+          # --- 2. Patch XIAO ESP32-C6 (.bin) ---
+          esp_candidates = sorted(glob.glob("circuitpython/adafruit-circuitpython-seeed_xiao_esp32c6-*.bin"))
+          if len(esp_candidates) != 1:
+              sys.exit(f"Expected exactly 1 ESP32-C6 base .bin, found: {esp_candidates}")
+          esp_src = esp_candidates[0]
+          esp_out = os.path.join("dist", os.path.basename(esp_src).replace(".bin", "-patched.bin"))
+
+          with open(esp_src, "rb") as f:
+              esp_bin = f.read()
+
+          # Dynamically parse ESP32 partition table at 0x8000 for user_fs (type=DATA 0x01, subtype=FAT 0x81)
+          user_fs_offset = user_fs_size = None
+          for i in range(95):
+              entry = esp_bin[0x8000 + i*32 : 0x8000 + (i+1)*32]
+              magic, ptype, subtype, offset, size = struct.unpack("<2sBBII", entry[:12])
+              if magic != b"\xaa\x50":
+                  break
+              label = entry[12:28].split(b"\x00")[0].decode("ascii", errors="ignore")
+              if label == "user_fs" and ptype == 0x01 and subtype == 0x81:
+                  user_fs_offset, user_fs_size = offset, size
+                  break
+          assert user_fs_offset is not None, "user_fs FAT partition not found at 0x8000"
+          assert len(esp_bin) <= user_fs_offset, (
+              f"Base binary (0x{len(esp_bin):x}) overlaps user_fs (0x{user_fs_offset:x})"
+          )
+
+          esp_fat_data = build_fat12_image("dist/esp32c6.fat", user_fs_size, "staging")
+          os.remove("dist/esp32c6.fat")
+
+          with open(esp_out, "wb") as out:
+              out.write(esp_bin)
+              out.write(b"\xff" * (user_fs_offset - len(esp_bin)))
+              out.write(esp_fat_data)
+          print(f"Built {esp_out}: user_fs @ 0x{user_fs_offset:x} ({os.path.getsize(esp_out):,} bytes)")
+          PY
+
+      - name: Generate SHA-256 Checksums
+        run: (cd dist && sha256sum *.uf2 *.bin > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Upload Patched Firmware Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: circuitpython-patched-firmwares
+          path: dist/*
+
+  release:
+    needs: build-patched-firmwares
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Patched Firmware Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: circuitpython-patched-firmwares
+          path: dist
+
+      - name: Attach Patched Firmwares to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
