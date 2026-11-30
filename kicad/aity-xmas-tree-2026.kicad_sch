@@ -558,6 +558,151 @@
 				)
 			)
 		)
+		(symbol "Switch:SW_Push"
+			(pin_numbers hide)
+			(pin_names
+				(offset 1.016) hide)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "SW"
+				(at 1.27 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "SW_Push"
+				(at 0 -1.524 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Push button switch, generic, two pins"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "switch normally-open pushbutton push-button"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SW_Push_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 1.27) (xy -2.54 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 	)
 	(junction
 		(at 133.35 62.23)
@@ -565,9 +710,79 @@
 		(color 0 0 0 0)
 		(uuid "64aa5b29-d7ca-4517-9921-b3f763c60646")
 	)
+	(junction
+		(at 24.13 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "83696fa6-cc3a-4d6b-b2f7-6a6365e1d433")
+	)
+	(no_connect
+		(at 99.06 69.85)
+		(uuid "0d18c972-970f-472c-b08d-ae78b8128766")
+	)
+	(no_connect
+		(at 58.42 69.85)
+		(uuid "1037e67b-6cbe-41a3-a46b-fd44a33270b8")
+	)
+	(no_connect
+		(at 110.49 113.03)
+		(uuid "13778320-f8ba-4203-afa1-1fc08ac5212f")
+	)
 	(no_connect
 		(at 99.06 64.77)
 		(uuid "1e579c82-925b-4e4f-9bd7-4ecec98de2b2")
+	)
+	(no_connect
+		(at 58.42 62.23)
+		(uuid "24472cf5-8347-4c17-9a20-1cfd086e2fff")
+	)
+	(no_connect
+		(at 110.49 128.27)
+		(uuid "25fd035c-703c-48f2-b3e0-5e7a8df03d33")
+	)
+	(no_connect
+		(at 110.49 102.87)
+		(uuid "3264196b-c04e-4b77-9c7d-bc5c714eca0a")
+	)
+	(no_connect
+		(at 110.49 118.11)
+		(uuid "65d9316c-0990-4d1b-9e10-573e3376297d")
+	)
+	(no_connect
+		(at 58.42 67.31)
+		(uuid "71a28c00-a6dc-4c14-ab36-d9de3da17ee2")
+	)
+	(no_connect
+		(at 110.49 123.19)
+		(uuid "73509d76-7b1d-4313-a196-527bd53f7951")
+	)
+	(no_connect
+		(at 110.49 97.79)
+		(uuid "7669294f-93da-4258-99de-f3ea9c5bef5f")
+	)
+	(no_connect
+		(at 110.49 92.71)
+		(uuid "7be3755d-bc43-4b1e-bafe-f49d3f7b6cf6")
+	)
+	(no_connect
+		(at 99.06 72.39)
+		(uuid "7f111411-5105-4154-ad0c-62fdc28d254d")
+	)
+	(no_connect
+		(at 99.06 74.93)
+		(uuid "96ba013c-25b1-4dc6-b315-ee480026ec64")
+	)
+	(no_connect
+		(at 110.49 87.63)
+		(uuid "f0d322b7-8a9f-408c-b819-1be0ada00ec2")
+	)
+	(no_connect
+		(at 58.42 64.77)
+		(uuid "f6f9bd53-7c27-4ed3-8544-e2ce90812914")
+	)
+	(no_connect
+		(at 110.49 107.95)
+		(uuid "fccc0e9a-2946-4d6c-833f-f6b6defd55bc")
 	)
 	(wire
 		(pts
@@ -611,13 +826,13 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 66.04) (xy 48.26 66.04)
+			(xy 34.29 74.93) (xy 58.42 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1419b639-cfe2-43c8-8841-b9de992bd9a7")
+		(uuid "10e85739-d8be-4a88-b10e-ca47de0a85e9")
 	)
 	(wire
 		(pts
@@ -651,33 +866,13 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 72.39) (xy 105.41 72.39)
+			(xy 24.13 85.09) (xy 24.13 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2ca37d4b-9da6-4f6a-aa06-7a405be7f23f")
-	)
-	(wire
-		(pts
-			(xy 55.88 82.55) (xy 67.31 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2deed00a-98fa-41b1-b639-e7b8061525bc")
-	)
-	(wire
-		(pts
-			(xy 45.72 81.28) (xy 53.34 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ff812e8-5563-4868-8b17-fabddd78ba9e")
+		(uuid "246c0000-ce7a-4da0-aa70-1ea1de090fd8")
 	)
 	(wire
 		(pts
@@ -711,73 +906,13 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 76.2) (xy 50.8 76.2)
+			(xy 34.29 92.71) (xy 24.13 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "43bd0677-1602-4857-bd56-ae30c022c07f")
-	)
-	(wire
-		(pts
-			(xy 49.53 71.12) (xy 45.72 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "48213c6d-9dda-424b-b0f2-d81fccfc4de1")
-	)
-	(wire
-		(pts
-			(xy 45.72 86.36) (xy 102.87 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5910544c-ba8f-484a-a037-83d5f84bb983")
-	)
-	(wire
-		(pts
-			(xy 50.8 76.2) (xy 50.8 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "66102ade-2937-4b01-af09-084918845342")
-	)
-	(wire
-		(pts
-			(xy 102.87 69.85) (xy 102.87 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6b289c15-c9a2-4001-8e6b-2bfb76baa716")
-	)
-	(wire
-		(pts
-			(xy 58.42 74.93) (xy 58.42 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6cca7c7a-9f32-4d34-aa99-2f6b9777c697")
-	)
-	(wire
-		(pts
-			(xy 101.6 74.93) (xy 99.06 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "708d5efa-916c-48af-9b39-6db641f59e65")
+		(uuid "56eb044a-fef8-4b15-b391-9bf9e8891c8d")
 	)
 	(wire
 		(pts
@@ -801,16 +936,6 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 81.28) (xy 53.34 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c76f0f9-00c1-4fab-b699-bcffb7c90b5f")
-	)
-	(wire
-		(pts
 			(xy 109.22 40.64) (xy 113.03 40.64)
 		)
 		(stroke
@@ -821,43 +946,13 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 66.04) (xy 48.26 62.23)
+			(xy 34.29 85.09) (xy 34.29 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9aee1100-bf50-470d-bac0-07d4250e84b4")
-	)
-	(wire
-		(pts
-			(xy 53.34 69.85) (xy 58.42 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a5f35ec7-2194-4ed8-88c6-f1ba1cd76caa")
-	)
-	(wire
-		(pts
-			(xy 49.53 64.77) (xy 49.53 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a684ad45-4d3d-447c-93f4-159cbaf11be4")
-	)
-	(wire
-		(pts
-			(xy 58.42 72.39) (xy 55.88 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b319b424-95b4-4dca-8152-81b1c0153209")
+		(uuid "ba8d6d22-32b2-46bb-99ef-ce1cca0cbd68")
 	)
 	(wire
 		(pts
@@ -871,16 +966,6 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 91.44) (xy 45.72 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bb7dcbf8-d7b0-4218-a041-3403cf1b4fdc")
-	)
-	(wire
-		(pts
 			(xy 133.35 46.99) (xy 133.35 62.23)
 		)
 		(stroke
@@ -888,16 +973,6 @@
 			(type default)
 		)
 		(uuid "c1a11b12-04e8-45d4-bbcb-c88f8fcd6e95")
-	)
-	(wire
-		(pts
-			(xy 105.41 77.47) (xy 101.6 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca68b93d-80d9-4a67-8649-aaf4584dd0d7")
 	)
 	(wire
 		(pts
@@ -911,67 +986,47 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 72.39) (xy 55.88 82.55)
+			(xy 24.13 72.39) (xy 24.13 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cd6967e0-94ac-4326-8a69-7fa92820dfe3")
+		(uuid "cd0fb1a8-2ae5-493b-b503-dc988bf1b92f")
 	)
 	(wire
 		(pts
-			(xy 50.8 67.31) (xy 58.42 67.31)
+			(xy 34.29 72.39) (xy 58.42 72.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d11f23cc-0ee5-43dc-817e-40b53db36eb3")
+		(uuid "dd4128ed-b19d-4f86-9a32-702fd038b2b3")
 	)
-	(wire
-		(pts
-			(xy 99.06 69.85) (xy 102.87 69.85)
+	(label "GND"
+		(at 34.29 92.71 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
 		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb45c2a1-5fac-4e19-a15f-82363ca9b087")
+		(uuid "1808cc8e-5bf3-4fd1-a978-061b4174b41f")
 	)
-	(wire
-		(pts
-			(xy 58.42 64.77) (xy 49.53 64.77)
+	(label "GND"
+		(at 138.43 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
 		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f2d6a18b-1e29-47df-92e0-510cce6859c2")
-	)
-	(wire
-		(pts
-			(xy 48.26 62.23) (xy 58.42 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f574c5f7-b3e8-4fe6-b390-6fc0dcf1c13a")
-	)
-	(wire
-		(pts
-			(xy 101.6 77.47) (xy 101.6 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdd78572-0ff7-43d8-9bb2-f21aca69a55c")
+		(uuid "333ec2b2-4644-4ca5-9fe2-111cc1559a41")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint_Flag")
-		(at 45.72 66.04 0)
+		(at 110.49 87.63 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -981,7 +1036,7 @@
 		(fields_autoplaced yes)
 		(uuid "3bd3de46-633f-41f1-a440-b8932e0b8350")
 		(property "Reference" "TP101"
-			(at 38.1 63.3729 0)
+			(at 102.87 84.9629 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -990,7 +1045,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Flag"
-			(at 38.1 65.9129 0)
+			(at 102.87 87.5029 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -999,7 +1054,7 @@
 			)
 		)
 		(property "Footprint" "xmas:Kugel"
-			(at 40.64 66.04 0)
+			(at 105.41 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1008,7 +1063,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 66.04 0)
+			(at 105.41 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1017,7 +1072,7 @@
 			)
 		)
 		(property "Description" "test point (alternative flag-style design)"
-			(at 45.72 66.04 0)
+			(at 110.49 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1038,35 +1093,33 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint_Flag")
-		(at 105.41 72.39 0)
+		(lib_id "Switch:SW_Push")
+		(at 29.21 85.09 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "46443c1f-52bf-4962-8cc1-105b9fcda696")
-		(property "Reference" "TP107"
-			(at 113.03 69.7229 0)
+		(uuid "654b178b-9f2e-4a01-b302-e4a6ef131f06")
+		(property "Reference" "SW101"
+			(at 29.21 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "TestPoint_Flag"
-			(at 113.03 72.2629 0)
+		(property "Value" "SW_Push"
+			(at 29.21 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "xmas:Kugel"
-			(at 110.49 72.39 0)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 29.21 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1075,7 +1128,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 110.49 72.39 0)
+			(at 29.21 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1083,8 +1136,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "test point (alternative flag-style design)"
-			(at 105.41 72.39 0)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 29.21 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1093,12 +1146,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "016e910f-712c-4ac1-9f7e-49c365b749fd")
+			(uuid "6f2c2136-9262-41e3-bcff-18692afd34fb")
+		)
+		(pin "2"
+			(uuid "0f4a4407-09b1-46fb-9000-08ea66c0e418")
 		)
 		(instances
-			(project "aity-xmas-tree-2026"
+			(project ""
 				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
-					(reference "TP107")
+					(reference "SW101")
 					(unit 1)
 				)
 			)
@@ -1106,7 +1162,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint_Flag")
-		(at 45.72 91.44 0)
+		(at 110.49 113.03 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1116,7 +1172,7 @@
 		(fields_autoplaced yes)
 		(uuid "7f1e8c27-cfaa-4d4f-b5d6-06afc90d30ec")
 		(property "Reference" "TP106"
-			(at 38.1 88.7729 0)
+			(at 102.87 110.3629 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1125,7 +1181,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Flag"
-			(at 38.1 91.3129 0)
+			(at 102.87 112.9029 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1134,7 +1190,7 @@
 			)
 		)
 		(property "Footprint" "xmas:Kugel"
-			(at 40.64 91.44 0)
+			(at 105.41 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1143,7 +1199,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 91.44 0)
+			(at 105.41 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1152,7 +1208,7 @@
 			)
 		)
 		(property "Description" "test point (alternative flag-style design)"
-			(at 45.72 91.44 0)
+			(at 110.49 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1167,72 +1223,6 @@
 			(project "aity-xmas-tree-2026"
 				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
 					(reference "TP106")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint_Flag")
-		(at 105.41 77.47 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "95cee6a8-ad1b-44cd-8e68-b3f71737702a")
-		(property "Reference" "TP109"
-			(at 113.03 74.8029 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint_Flag"
-			(at 113.03 77.3429 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "xmas:Kugel"
-			(at 110.49 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 110.49 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point (alternative flag-style design)"
-			(at 105.41 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "477014f7-5f68-4496-bdde-dbfcf4edb010")
-		)
-		(instances
-			(project "aity-xmas-tree-2026"
-				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
-					(reference "TP109")
 					(unit 1)
 				)
 			)
@@ -1343,8 +1333,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 29.21 72.39 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c0d7966f-fe10-4975-9686-a869a2507076")
+		(property "Reference" "SW102"
+			(at 29.21 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 29.21 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
+			(at 29.21 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 29.21 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 29.21 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "da6393cb-5ed9-42a4-8b43-f1c248a72803")
+		)
+		(pin "2"
+			(uuid "298d8cde-c2b9-4875-b52a-03060be5e1a2")
+		)
+		(instances
+			(project "aity-xmas-tree-2026"
+				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
+					(reference "SW102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint_Flag")
-		(at 45.72 86.36 0)
+		(at 110.49 107.95 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1354,7 +1412,7 @@
 		(fields_autoplaced yes)
 		(uuid "c31e9e21-234d-4423-b8a1-b4d288ed2170")
 		(property "Reference" "TP102"
-			(at 38.1 83.6929 0)
+			(at 102.87 105.2829 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1363,7 +1421,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Flag"
-			(at 38.1 86.2329 0)
+			(at 102.87 107.8229 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1372,7 +1430,7 @@
 			)
 		)
 		(property "Footprint" "xmas:Kugel"
-			(at 40.64 86.36 0)
+			(at 105.41 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1381,7 +1439,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 86.36 0)
+			(at 105.41 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1390,7 +1448,7 @@
 			)
 		)
 		(property "Description" "test point (alternative flag-style design)"
-			(at 45.72 86.36 0)
+			(at 110.49 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1412,7 +1470,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint_Flag")
-		(at 45.72 71.12 0)
+		(at 110.49 92.71 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1422,7 +1480,7 @@
 		(fields_autoplaced yes)
 		(uuid "c911cd17-ad5a-4932-a10e-8acf3aa7ed88")
 		(property "Reference" "TP103"
-			(at 38.1 68.4529 0)
+			(at 102.87 90.0429 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1431,7 +1489,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Flag"
-			(at 38.1 70.9929 0)
+			(at 102.87 92.5829 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1440,7 +1498,7 @@
 			)
 		)
 		(property "Footprint" "xmas:Kugel"
-			(at 40.64 71.12 0)
+			(at 105.41 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1449,7 +1507,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 71.12 0)
+			(at 105.41 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1458,7 +1516,7 @@
 			)
 		)
 		(property "Description" "test point (alternative flag-style design)"
-			(at 45.72 71.12 0)
+			(at 110.49 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1480,16 +1538,16 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint_Flag")
-		(at 67.31 82.55 0)
+		(at 110.49 123.19 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d73b3750-709a-45d0-a673-4bd00abad9dd")
 		(property "Reference" "TP108"
-			(at 74.93 79.8829 0)
+			(at 102.87 120.5229 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1498,7 +1556,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Flag"
-			(at 74.93 82.4229 0)
+			(at 102.87 123.0629 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1507,7 +1565,7 @@
 			)
 		)
 		(property "Footprint" "xmas:Kugel"
-			(at 72.39 82.55 0)
+			(at 105.41 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1516,7 +1574,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 72.39 82.55 0)
+			(at 105.41 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1525,7 +1583,7 @@
 			)
 		)
 		(property "Description" "test point (alternative flag-style design)"
-			(at 67.31 82.55 0)
+			(at 110.49 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1547,7 +1605,75 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint_Flag")
-		(at 45.72 76.2 0)
+		(at 110.49 118.11 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dc1d893c-73e2-42e5-ac99-ecb4ca371b6d")
+		(property "Reference" "TP107"
+			(at 102.87 115.4429 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Flag"
+			(at 102.87 117.9829 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "xmas:Kugel"
+			(at 105.41 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 105.41 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point (alternative flag-style design)"
+			(at 110.49 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "da503e9c-1cf7-4e0c-830d-671c78436f73")
+		)
+		(instances
+			(project "aity-xmas-tree-2026"
+				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
+					(reference "TP107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint_Flag")
+		(at 110.49 97.79 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1557,7 +1683,7 @@
 		(fields_autoplaced yes)
 		(uuid "e081f7e3-f36c-483b-a496-2225f31075a2")
 		(property "Reference" "TP104"
-			(at 38.1 73.5329 0)
+			(at 102.87 95.1229 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1566,7 +1692,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Flag"
-			(at 38.1 76.0729 0)
+			(at 102.87 97.6629 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1575,7 +1701,7 @@
 			)
 		)
 		(property "Footprint" "xmas:Kugel"
-			(at 40.64 76.2 0)
+			(at 105.41 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1584,7 +1710,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 76.2 0)
+			(at 105.41 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1593,7 +1719,7 @@
 			)
 		)
 		(property "Description" "test point (alternative flag-style design)"
-			(at 45.72 76.2 0)
+			(at 110.49 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1608,6 +1734,73 @@
 			(project "aity-xmas-tree-2026"
 				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
 					(reference "TP104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint_Flag")
+		(at 110.49 128.27 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e7dcc787-95f6-4836-b563-6e57df6278eb")
+		(property "Reference" "TP109"
+			(at 102.87 125.6029 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Flag"
+			(at 102.87 128.1429 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "xmas:Kugel"
+			(at 105.41 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 105.41 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point (alternative flag-style design)"
+			(at 110.49 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bfc3db28-bfb8-4e9f-8d0a-35a0df826985")
+		)
+		(instances
+			(project "aity-xmas-tree-2026"
+				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
+					(reference "TP109")
 					(unit 1)
 				)
 			)
@@ -1685,7 +1878,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint_Flag")
-		(at 45.72 81.28 0)
+		(at 110.49 102.87 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1695,7 +1888,7 @@
 		(fields_autoplaced yes)
 		(uuid "f41be2fc-e8bc-4760-a631-048229f2dca3")
 		(property "Reference" "TP105"
-			(at 38.1 78.6129 0)
+			(at 102.87 100.2029 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1704,7 +1897,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Flag"
-			(at 38.1 81.1529 0)
+			(at 102.87 102.7429 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1713,7 +1906,7 @@
 			)
 		)
 		(property "Footprint" "xmas:Kugel"
-			(at 40.64 81.28 0)
+			(at 105.41 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1722,7 +1915,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 81.28 0)
+			(at 105.41 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1731,7 +1924,7 @@
 			)
 		)
 		(property "Description" "test point (alternative flag-style design)"
-			(at 45.72 81.28 0)
+			(at 110.49 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)

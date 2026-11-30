@@ -458,8 +458,13 @@
       "version": 3
     },
     "net_colors": {
+      "/GND": "rgb(204, 204, 204)",
       "/xmas-60-leds/GND": "rgb(211, 211, 211)",
-      "/xmas-60-leds/VDD": "rgb(115, 255, 131)"
+      "/xmas-60-leds/TOP": "rgb(255, 48, 249)",
+      "/xmas-60-leds/VDD": "rgb(115, 255, 131)",
+      "Net-(U101-PA02_A0_D0)": "rgb(131, 254, 255)",
+      "Net-(U101-PA9_A5_D5_SCL)": "rgb(78, 55, 255)",
+      "Net-(U101-PB08_A6_D6_TX)": "rgb(255, 39, 214)"
     },
     "netclass_assignments": null,
     "netclass_patterns": []
@@ -469,8 +474,8 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "__prod/__prod_aity-Xmas-2026/",
-      "pos_files": "__prod/__prod_aity-Xmas-2026/",
+      "plot": "C:/Dropbox/Privat-2023/2023-11-11_DCC-EX-Shield/xDuinoRail-Decoder/kicad/xDuinoRailShield.orig/__prod/__prod_aity-Xmas-2026.v09",
+      "pos_files": "C:/Dropbox/Privat-2023/2023-11-11_DCC-EX-Shield/xDuinoRail-Decoder/kicad/xDuinoRailShield.orig/__prod/__prod_aity-Xmas-2026.v09",
       "specctra_dsn": "",
       "step": "__prod/__prod_aity-Xmas-2026/aity-xmas-tree-2026.step",
       "svg": "",
