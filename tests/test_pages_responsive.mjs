@@ -18,6 +18,8 @@ const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".svg": "image/svg+xml",
   ".json": "application/json",
+  ".png": "image/png",
+  ".pdf": "application/pdf",
 };
 
 function startStaticServer() {
@@ -37,16 +39,16 @@ function startStaticServer() {
     });
     server.listen(0, "127.0.0.1", () => {
       const { port } = server.address();
-      resolve({ server, url: `http://127.0.0.1:${port}/` });
+      resolve({ server, url: `http://127.0.0.1:${port}/`, simUrl: `http://127.0.0.1:${port}/simulator.html` });
     });
   });
 }
 
-async function openApp(browser, url, contextOptions) {
+async function openApp(browser, url, contextOptions, waitForSel = "#pcb-leds rect") {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
 
-  // Block external CDN requests (Pyodide, CodeMirror, Google Fonts) so tests are fast & offline-safe
+  // Block external CDN requests (Pyodide, CodeMirror, Google Fonts, GitHub API) so tests are fast & offline-safe
   await page.route("**/*", (route) => {
     const reqUrl = route.request().url();
     if (reqUrl.startsWith("http://127.0.0.1")) {
@@ -59,7 +61,9 @@ async function openApp(browser, url, contextOptions) {
   page.on("pageerror", (err) => pageErrors.push(err.message));
 
   await page.goto(url, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#pcb-leds rect");
+  if (waitForSel) {
+    await page.waitForSelector(waitForSel);
+  }
   return { context, page, pageErrors };
 }
 
@@ -75,12 +79,12 @@ async function assertNoHorizontalOverflow(page, label) {
 }
 
 async function runTests() {
-  const { server, url } = await startStaticServer();
+  const { server, url, simUrl } = await startStaticServer();
   const executablePath = process.env.CHROMIUM_PATH || "/usr/bin/chromium";
   const browser = await chromium.launch({ headless: true, executablePath });
 
   try {
-    // 1. Resolution & Layout Tests
+    // 1. Resolution & Layout Tests (Simulator & Entry Site)
     const viewports = [
       { name: "desktop-1440x900", width: 1440, height: 900, hasTouch: false, isMobile: false, stacked: false },
       { name: "tablet-768x1024", width: 768, height: 1024, hasTouch: true, isMobile: true, stacked: true },
@@ -90,43 +94,120 @@ async function runTests() {
     ];
 
     for (const vp of viewports) {
-      const { context, page, pageErrors } = await openApp(browser, url, {
-        viewport: { width: vp.width, height: vp.height },
-        hasTouch: vp.hasTouch,
-        isMobile: vp.isMobile,
-      });
-      try {
-        assert.deepEqual(pageErrors, [], `${vp.name}: unexpected page errors`);
-        await assertNoHorizontalOverflow(page, vp.name);
-
-        const layout = await page.evaluate(() => {
-          const treeRect = document.querySelector(".pane-tree").getBoundingClientRect();
-          const edRect = document.querySelector(".pane-editor").getBoundingClientRect();
-          const btnD5Rect = document.getElementById("btn-d5").getBoundingClientRect();
-          const btnRunRect = document.getElementById("btn-run").getBoundingClientRect();
-          const ledCount = document.querySelectorAll("#pcb-leds rect").length;
-          return { treeRect, edRect, btnD5Rect, btnRunRect, ledCount };
+      // 1a. Simulator responsive layout
+      {
+        const { context, page, pageErrors } = await openApp(browser, simUrl, {
+          viewport: { width: vp.width, height: vp.height },
+          hasTouch: vp.hasTouch,
+          isMobile: vp.isMobile,
         });
+        try {
+          assert.deepEqual(pageErrors, [], `sim ${vp.name}: unexpected page errors`);
+          await assertNoHorizontalOverflow(page, `sim ${vp.name}`);
 
-        assert.equal(layout.ledCount, 60, `${vp.name}: expected 60 LEDs`);
-        if (vp.stacked) {
-          assert.ok(layout.edRect.top >= layout.treeRect.bottom - 2, `${vp.name}: panes should stack vertically`);
-        } else {
-          assert.ok(layout.edRect.left >= layout.treeRect.right - 2, `${vp.name}: panes should be side-by-side`);
+          const layout = await page.evaluate(() => {
+            const treeRect = document.querySelector(".pane-tree").getBoundingClientRect();
+            const edRect = document.querySelector(".pane-editor").getBoundingClientRect();
+            const btnD5Rect = document.getElementById("btn-d5").getBoundingClientRect();
+            const btnRunRect = document.getElementById("btn-run").getBoundingClientRect();
+            const ledCount = document.querySelectorAll("#pcb-leds rect").length;
+            return { treeRect, edRect, btnD5Rect, btnRunRect, ledCount };
+          });
+
+          assert.equal(layout.ledCount, 60, `sim ${vp.name}: expected 60 LEDs`);
+          if (vp.stacked) {
+            assert.ok(layout.edRect.top >= layout.treeRect.bottom - 2, `sim ${vp.name}: panes should stack vertically`);
+          } else {
+            assert.ok(layout.edRect.left >= layout.treeRect.right - 2, `sim ${vp.name}: panes should be side-by-side`);
+          }
+          if (vp.width <= 600) {
+            assert.ok(layout.btnD5Rect.height >= 44, `sim ${vp.name}: D5 touch target height >= 44px`);
+            assert.ok(layout.btnRunRect.height >= 40, `sim ${vp.name}: Run touch target height >= 40px`);
+          }
+          console.log(`PASS simulator viewport: ${vp.name}`);
+        } finally {
+          await context.close();
         }
-        if (vp.width <= 600) {
-          assert.ok(layout.btnD5Rect.height >= 44, `${vp.name}: D5 touch target height >= 44px`);
-          assert.ok(layout.btnRunRect.height >= 40, `${vp.name}: Run touch target height >= 40px`);
+      }
+
+      // 1b. Entry site responsive layout
+      {
+        const { context, page, pageErrors } = await openApp(
+          browser,
+          url,
+          {
+            viewport: { width: vp.width, height: vp.height },
+            hasTouch: vp.hasTouch,
+            isMobile: vp.isMobile,
+          },
+          "#hero-pcb-leds rect"
+        );
+        try {
+          assert.deepEqual(pageErrors, [], `entry ${vp.name}: unexpected page errors`);
+          await assertNoHorizontalOverflow(page, `entry ${vp.name}`);
+
+          const entryInfo = await page.evaluate(() => {
+            const heroLedCount = document.querySelectorAll("#hero-pcb-leds rect").length;
+            const rpRect = document.getElementById("btn-entry-flash-rp2040").getBoundingClientRect();
+            const espRect = document.getElementById("btn-entry-flash-esp32c6").getBoundingClientRect();
+            const storyOrder = Array.from(document.querySelectorAll("[data-story-topic]")).map((el) =>
+              el.getAttribute("data-story-topic")
+            );
+            return { heroLedCount, rpRect, espRect, storyOrder };
+          });
+
+          assert.equal(entryInfo.heroLedCount, 60, `entry ${vp.name}: expected 60 hero LEDs`);
+          assert.deepEqual(entryInfo.storyOrder, ["1", "3", "4", "2"], `entry ${vp.name}: story order must be 1 -> 3 -> 4 -> 2`);
+          if (vp.width <= 600) {
+            assert.ok(entryInfo.rpRect.height >= 44, `entry ${vp.name}: RP2040 flash button height >= 44px`);
+            assert.ok(entryInfo.espRect.height >= 44, `entry ${vp.name}: ESP32-C6 flash button height >= 44px`);
+          }
+          console.log(`PASS entry viewport: ${vp.name}`);
+        } finally {
+          await context.close();
         }
-        console.log(`PASS viewport: ${vp.name}`);
+      }
+    }
+
+    // 2. Entry Site Interactive Controls & Deep-Link Forwarding Tests
+    {
+      const { context, page } = await openApp(
+        browser,
+        url,
+        { viewport: { width: 1280, height: 800 }, hasTouch: false, isMobile: false },
+        "#hero-pcb-leds rect"
+      );
+      try {
+        // PCB 3D view toggle (Top -> Bottom)
+        await page.click("#btn-pcb-view-bottom");
+        const imgSrc = await page.getAttribute("#pcb-render-img", "src");
+        assert.ok(imgSrc.includes("3D_Bottom.png"), "Expected 3D_Bottom.png after clicking Rückseite tab");
+
+        // Wood edition size tab switch (85cm -> 105cm)
+        await page.click('[data-wood-size="105cm"]');
+        assert.equal(await page.textContent("#wood-stat-dims"), "105.0 cm × 73.2 cm");
+        assert.ok((await page.getAttribute("#btn-wood-pdf", "href")).includes("105cm.pdf"));
+
+        // Deep-link forwarding from /#ex3 -> /simulator.html#ex3
+        await page.goto(`${url}#ex3`, { waitUntil: "domcontentloaded" });
+        await page.waitForSelector("#pcb-leds rect");
+        assert.ok(page.url().includes("/simulator.html#ex3"), `Expected redirect to simulator.html#ex3, got ${page.url()}`);
+        assert.equal(await page.$eval("#example-select", (el) => el.value), "ex3");
+
+        // Deep-link forwarding from /#show -> /simulator.html#show
+        await page.goto(`${url}#show`, { waitUntil: "domcontentloaded" });
+        await page.waitForSelector("#show-canvas");
+        assert.ok(page.url().includes("/simulator.html#show"), `Expected redirect to simulator.html#show, got ${page.url()}`);
+
+        console.log("PASS entry site interactions & deep-link forwarding");
       } finally {
         await context.close();
       }
     }
 
-    // 2. Mobile Touch Interaction Tests
+    // 3. Mobile Touch Interaction Tests (Simulator)
     {
-      const { context, page } = await openApp(browser, url, {
+      const { context, page } = await openApp(browser, simUrl, {
         viewport: { width: 390, height: 844 },
         hasTouch: true,
         isMobile: true,
@@ -171,9 +252,9 @@ async function runTests() {
       }
     }
 
-    // 3. Keyboard Interaction Tests
+    // 4. Keyboard Interaction Tests (Simulator)
     {
-      const { context, page } = await openApp(browser, url, {
+      const { context, page } = await openApp(browser, simUrl, {
         viewport: { width: 1280, height: 800 },
         hasTouch: false,
         isMobile: false,
@@ -221,9 +302,9 @@ async function runTests() {
       }
     }
 
-    // 4. URL Anchor Example Persistence Tests
+    // 5. URL Anchor Example Persistence Tests (Simulator)
     {
-      const { context, page } = await openApp(browser, `${url}#ex3`, {
+      const { context, page } = await openApp(browser, `${simUrl}#ex3`, {
         viewport: { width: 1280, height: 800 },
         hasTouch: false,
         isMobile: false,

@@ -427,6 +427,11 @@
     exampleSelect.appendChild(opt);
   }
 
+  function isModeHash(rawHash) {
+    const h = (rawHash || "").replace(/^#/, "");
+    return h === "show" || h === "single" || h.startsWith("show&") || h.startsWith("mode=");
+  }
+
   function loadExample(id, autoRun = true, updateHash = true) {
     const ex = examples.find((e) => e.id === id) || examples[0];
     if (!ex) return;
@@ -436,7 +441,7 @@
     hintD5.textContent = `D5: ${ex.d5}`;
     hintD6.textContent = `D6: ${ex.d6}`;
     setCode(ex.code);
-    if (updateHash && window.location.hash !== `#${ex.id}`) {
+    if (updateHash && !isModeHash(window.location.hash) && window.location.hash !== `#${ex.id}`) {
       history.replaceState(null, "", `#${encodeURIComponent(ex.id)}`);
     }
     if (autoRun) {

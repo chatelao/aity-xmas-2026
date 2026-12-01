@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - "docs/**"
+      - "scripts/prepare_pages_assets.sh"
+      - "kicad/images/**"
+      - "cutout_patterns/**"
+      - "circuitpython/docs/*.pdf"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -27,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Stage static assets for GitHub Pages
+        run: ./scripts/prepare_pages_assets.sh
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

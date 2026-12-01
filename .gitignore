@@ -1,0 +1,4 @@
+# Staged GitHub Pages static assets (populated by scripts/prepare_pages_assets.sh)
+/docs/assets/
+__pycache__/
+*.pyc

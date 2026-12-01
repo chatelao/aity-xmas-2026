@@ -38,6 +38,9 @@ class TestPagesStructure(unittest.TestCase):
     def test_required_docs_files_exist(self):
         required = [
             "index.html",
+            "simulator.html",
+            "landing.css",
+            "landing.js",
             "styles.css",
             "app.js",
             "runtime.js",
@@ -58,8 +61,8 @@ class TestPagesStructure(unittest.TestCase):
             "docs/lib/neopixel.mpy out of sync with circuitpython/default/lib/neopixel.mpy",
         )
 
-    def test_index_html_elements_and_local_assets(self):
-        html = (DOCS / "index.html").read_text(encoding="utf-8")
+    def test_simulator_html_elements_and_local_assets(self):
+        html = (DOCS / "simulator.html").read_text(encoding="utf-8")
         parser = _IdCollector()
         parser.feed(html)
 
@@ -104,7 +107,7 @@ class TestPagesStructure(unittest.TestCase):
             "toggle-traces",
             "led-inspector",
         }
-        self.assertTrue(expected_ids.issubset(parser.ids), f"Missing IDs: {expected_ids - parser.ids}")
+        self.assertTrue(expected_ids.issubset(parser.ids), f"Missing IDs in simulator.html: {expected_ids - parser.ids}")
 
         for src in parser.scripts:
             if not src.startswith(("http://", "https://")):
@@ -114,8 +117,50 @@ class TestPagesStructure(unittest.TestCase):
             if not href.startswith(("http://", "https://")):
                 self.assertTrue((DOCS / href).is_file(), f"Missing local stylesheet: {href}")
 
+    def test_entry_index_html_sections_and_assets(self):
+        html = (DOCS / "index.html").read_text(encoding="utf-8")
+        parser = _IdCollector()
+        parser.feed(html)
+
+        expected_entry_ids = {
+            "produkt",
+            "quickstart",
+            "simulation",
+            "makecode",
+            "holz-edition",
+            "hintergrund",
+            "hero-tree-svg",
+            "btn-entry-flash-rp2040",
+            "btn-entry-flash-esp32c6",
+            "btn-entry-install-libs",
+            "btn-entry-install-portal",
+            "btn-launch-sim-single",
+            "btn-launch-sim-show",
+            "btn-open-makecode",
+            "btn-wood-pdf",
+            "btn-wood-svg",
+            "btn-wood-zip",
+        }
+        self.assertTrue(
+            expected_entry_ids.issubset(parser.ids),
+            f"Missing IDs in entry index.html: {expected_entry_ids - parser.ids}",
+        )
+        self.assertIn("https://chatelao.github.io/pxt-maker/", html)
+
+        # Verify story topics appear in exact order 1 -> 3 -> 4 -> 2
+        story_topics = re.findall(r'data-story-topic="(\d+)"', html)
+        self.assertEqual(story_topics, ["1", "3", "4", "2"])
+
+        for src in parser.scripts:
+            if not src.startswith(("http://", "https://")):
+                self.assertTrue((DOCS / src).is_file(), f"Missing local script in index.html: {src}")
+
+        for href in parser.links:
+            if not href.startswith(("http://", "https://")):
+                self.assertTrue((DOCS / href).is_file(), f"Missing local stylesheet in index.html: {href}")
+
     def test_js_syntax_with_node(self):
-        for name in ("examples.js", "py_libs.js", "pcb_outline.js", "runtime.js", "firmware.js", "app.js"):
+        for name in ("examples.js", "py_libs.js", "pcb_outline.js", "runtime.js", "firmware.js", "app.js", "landing.js"):
             res = subprocess.run(
                 ["node", "--check", str(DOCS / name)],
                 capture_output=True,
@@ -287,7 +332,7 @@ class TestPagesStructure(unittest.TestCase):
     def test_examples_match_source_files_verbatim(self):
         ex_js = (DOCS / "examples.js").read_text(encoding="utf-8")
         examples = json.loads(ex_js.split("window.XMAS_EXAMPLES = ", 1)[1].rsplit(";", 1)[0])
-        self.assertEqual(len(examples), 6, "Expected all 6 examples")
+        self.assertEqual(len(examples), 8, "Expected all 8 examples")
 
         for ex in examples:
             src_path = ROOT / ex["file"]
@@ -426,8 +471,8 @@ class TestSimulatorRuntime(unittest.TestCase):
     def test_example_1_sechs_leds(self):
         async def scenario(bridge):
             await asyncio.sleep(0.05)
-            # Initially 3 LEDs lit, LEDs 3..5 off
-            self.assertEqual(bridge.leds[0], (255, 0, 0))
+            # Initially 3 LEDs lit (CIE L* gamma-corrected at brightness=0.2), LEDs 3..5 off
+            self.assertEqual(bridge.leds[0], (8, 0, 0))
             self.assertEqual(bridge.leds[3], (0, 0, 0))
 
             # Press D5 -> toggle to 6 LEDs
@@ -435,8 +480,8 @@ class TestSimulatorRuntime(unittest.TestCase):
             await asyncio.sleep(0.08)
             bridge.buttons["D5"] = False
             await asyncio.sleep(0.05)
-            self.assertEqual(bridge.leds[3], (255, 255, 0))
-            self.assertEqual(bridge.leds[5], (255, 0, 255))
+            self.assertEqual(bridge.leds[3], (8, 5, 0))
+            self.assertEqual(bridge.leds[5], (8, 0, 7))
 
             # Hold D6 -> blank all LEDs
             bridge.buttons["D6"] = True
@@ -447,8 +492,8 @@ class TestSimulatorRuntime(unittest.TestCase):
             # Release D6 -> restored
             bridge.buttons["D6"] = False
             await asyncio.sleep(0.05)
-            self.assertEqual(bridge.leds[0], (255, 0, 0))
-            self.assertEqual(bridge.leds[3], (255, 255, 0))
+            self.assertEqual(bridge.leds[0], (8, 0, 0))
+            self.assertEqual(bridge.leds[3], (8, 5, 0))
 
         bridge = self._run_sim(self.examples["ex1"], scenario)
         self.assertEqual(bridge.stderr, [])
@@ -475,17 +520,17 @@ class TestSimulatorRuntime(unittest.TestCase):
     def test_example_3_segmente(self):
         async def scenario(bridge):
             await asyncio.sleep(0.04)
-            # Segment 0 (0..5) lit Feuerrot
-            self.assertEqual(bridge.leds[0], (255, 40, 0))
-            self.assertEqual(bridge.leds[5], (0, 0, 0))
+            # VSeg 0 (Zweig Unten 0..17) lit ICE_BLUE2, VSeg 1 (18..31) off
+            self.assertEqual(bridge.leds[0], (1, 3, 10))
+            self.assertEqual(bridge.leds[18], (0, 0, 0))
 
-            # Press D6 -> advance to Segment 1 (5..10) Goldgelb
+            # Press D6 -> advance to VSeg 1 (Zweig Mitte 18..31) LIGHT_GREEN
             bridge.buttons["D6"] = True
             await asyncio.sleep(0.03)
             bridge.buttons["D6"] = False
             await asyncio.sleep(0.03)
             self.assertEqual(bridge.leds[0], (0, 0, 0))
-            self.assertEqual(bridge.leds[5], (255, 180, 0))
+            self.assertEqual(bridge.leds[18], (3, 8, 3))
 
         bridge = self._run_sim(self.examples["ex3"], scenario)
         self.assertEqual(bridge.stderr, [])
@@ -533,7 +578,7 @@ import board
 import digitalio
 import neopixel
 from rainbowio import colorwheel
-from tannenbaum_layout import fill_segment, SEG_STAR_OUTER
+from tannenbaum_layout import fill_virtual_segment, VSEG_STAR_OUTER
 from tannenbaum_palettes import render_twinkle_tree, PAL_RETRO_C9
 
 # Arbitrary pins should be safely ignored
@@ -541,7 +586,7 @@ extra_pin = digitalio.DigitalInOut(board.D3)
 extra_pin.switch_to_input(pull=digitalio.Pull.UP)
 
 pixels = neopixel.NeoPixel(board.D10, 60, brightness=0.5, auto_write=False)
-fill_segment(pixels, SEG_STAR_OUTER, colorwheel(85))
+fill_virtual_segment(pixels, VSEG_STAR_OUTER, colorwheel(85))
 pixels.show()
 time.sleep(0.02)
 render_twinkle_tree(pixels, 1234, PAL_RETRO_C9)
@@ -664,7 +709,7 @@ class TestLocalHttpServing(unittest.TestCase):
             t = threading.Thread(target=httpd.serve_forever, daemon=True)
             t.start()
             try:
-                for path in ("index.html", "styles.css", "app.js", "runtime.js", "examples.js", "py_libs.js", "pcb_outline.js"):
+                for path in ("index.html", "simulator.html", "landing.css", "landing.js", "styles.css", "app.js", "runtime.js", "examples.js", "py_libs.js", "pcb_outline.js"):
                     with urlopen(f"http://127.0.0.1:{port}/{path}", timeout=3) as resp:
                         self.assertEqual(resp.status, 200, f"HTTP {resp.status} for {path}")
                         self.assertGreater(len(resp.read()), 0)

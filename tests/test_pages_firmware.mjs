@@ -11,11 +11,12 @@ const docsDir = path.join(root, "docs");
 // 1. Load docs/firmware.js
 const fw = require(path.join(docsDir, "firmware.js"));
 
-// 2. Verify docs/app.js parses cleanly
+// 2. Verify docs/app.js and docs/landing.js parse cleanly
 new vm.Script(fs.readFileSync(path.join(docsDir, "app.js"), "utf8"), { filename: "docs/app.js" });
+new vm.Script(fs.readFileSync(path.join(docsDir, "landing.js"), "utf8"), { filename: "docs/landing.js" });
 
-// 3. Verify docs/index.html contains all required modal IDs
-const html = fs.readFileSync(path.join(docsDir, "index.html"), "utf8");
+// 3. Verify docs/simulator.html contains all required modal IDs and docs/index.html contains the two CircuitPython flash buttons
+const simHtml = fs.readFileSync(path.join(docsDir, "simulator.html"), "utf8");
 for (const id of [
   "btn-install-portal",
   "btn-install-libs",
@@ -24,7 +25,17 @@ for (const id of [
   "btn-flash-cp-webserial",
   "btn-flash-file-webserial",
 ]) {
-  assert.ok(html.includes(`id="${id}"`), `Missing #${id} in docs/index.html`);
+  assert.ok(simHtml.includes(`id="${id}"`), `Missing #${id} in docs/simulator.html`);
+}
+
+const entryHtml = fs.readFileSync(path.join(docsDir, "index.html"), "utf8");
+for (const id of [
+  "btn-entry-flash-rp2040",
+  "btn-entry-flash-esp32c6",
+  "btn-entry-install-libs",
+  "btn-entry-install-portal",
+]) {
+  assert.ok(entryHtml.includes(`id="${id}"`), `Missing #${id} in docs/index.html`);
 }
 
 // 4. Verify parseReleaseAssets handles v1.2.1 + software_*.zip assets
