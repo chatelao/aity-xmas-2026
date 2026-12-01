@@ -203,11 +203,9 @@ jobs:
           python3 - <<'PY'
           import glob, py_compile, struct, subprocess
 
-          # 1. Compile-check all staged *.py files
           for py_file in sorted(glob.glob("staging/**/*.py", recursive=True)):
               py_compile.compile(py_file, doraise=True)
 
-          # 2. Extract and verify RP2040 FAT12 partition (0x10100000..0x10200000)
           rp_uf2 = sorted(glob.glob("dist/*xiao_rp2040*-patched.uf2"))[0]
           fat_buf = bytearray(0x100000)
           with open(rp_uf2, "rb") as f:
@@ -220,7 +218,6 @@ jobs:
           with open("/tmp/check_rp2040.fat", "wb") as f:
               f.write(fat_buf)
 
-          # 3. Parse ESP32-C6 partition table at 0x8000 and extract user_fs dynamically
           esp_bin = sorted(glob.glob("dist/*xiao_esp32c6*-patched.bin"))[0]
           with open(esp_bin, "rb") as f:
               raw_esp = f.read()
@@ -238,7 +235,6 @@ jobs:
           with open("/tmp/check_esp32c6.fat", "wb") as f:
               f.write(raw_esp[user_fs_off : user_fs_off + user_fs_sz])
 
-          # 4. Run fsck.fat (-n) and verify required files in both FAT12 images
           for img in ("/tmp/check_rp2040.fat", "/tmp/check_esp32c6.fat"):
               subprocess.run(["fsck.fat", "-n", "-v", img], check=True)
               for required in (
@@ -300,6 +296,49 @@ jobs:
 
           RP_UF2="$(ls "$GITHUB_WORKSPACE"/dist/*xiao_rp2040*-patched.uf2)"
           timeout 15s node verify_rp2040.mjs "$RP_UF2"
+
+      - name: Tier 2b — Emulate Patched XIAO ESP32-C6 (.bin) via Espressif esp-emu
+        run: |
+          set -euo pipefail
+          EMU_TAG="v1.3.0"
+          EMU_TAR="esp-emu-1.3.0-x86_64-unknown-linux-gnu.tar.gz"
+          curl -sSL "https://github.com/espressif/esp-emulator/releases/download/${EMU_TAG}/${EMU_TAR}" -o "/tmp/${EMU_TAR}"
+          mkdir -p /tmp/esp-emu
+          tar -xf "/tmp/${EMU_TAR}" -C /tmp/esp-emu
+
+          ESP_BIN="$(ls dist/*xiao_esp32c6*-patched.bin)"
+          EMU_BIN="$(find /tmp/esp-emu -type f -name "esp-emu" | head -n1)"
+          echo "Using esp-emu binary: $EMU_BIN"
+          "$EMU_BIN" --help
+
+          FLASH_FLAG="--flash"
+          if ! "$EMU_BIN" --help | grep -q -- "--flash"; then
+            if "$EMU_BIN" --help | grep -q -- "--flash-image"; then
+              FLASH_FLAG="--flash-image"
+            else
+              FLASH_FLAG=""
+            fi
+          fi
+
+          set +e
+          if [[ -n "$FLASH_FLAG" ]]; then
+            timeout 20s "$EMU_BIN" --chip esp32c6 "$FLASH_FLAG" "$ESP_BIN" > /tmp/esp32c6_emu.log 2>&1
+          else
+            timeout 20s "$EMU_BIN" --chip esp32c6 "$ESP_BIN" > /tmp/esp32c6_emu.log 2>&1
+          fi
+          RC=$?
+          set -e
+
+          cat /tmp/esp32c6_emu.log
+          if [[ "$RC" -ne 124 && "$RC" -ne 0 ]]; then
+            echo "Tier 2b FAIL: esp-emu exited unexpectedly with code $RC"
+            exit 1
+          fi
+          if grep -iq -e "Guru Meditation Error" -e "Traceback (most recent call last)" -e "assert failed" /tmp/esp32c6_emu.log; then
+            echo "Tier 2b FAIL: Crash or Python Traceback detected in ESP32-C6 esp-emu log."
+            exit 1
+          fi
+          echo "Tier 2b PASS: ESP32-C6 ran in esp-emu without panic or Python traceback."
 
       - name: Generate SHA-256 Checksums
         run: (cd dist && sha256sum *.uf2 *.bin > SHA256SUMS.txt && cat SHA256SUMS.txt)
