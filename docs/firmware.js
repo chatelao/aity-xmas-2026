@@ -112,7 +112,7 @@
           break;
         }
         if (name.startsWith(mcu.circuitpythonPrefix)) {
-          const isPatched = /-patched\.(uf2|bin)$/i.test(name);
+          const isPatched = /-patched(?:-[a-zA-Z0-9._-]+)?\.(uf2|bin)$/i.test(name);
           const existing = baseFirmware[mcu.id];
           if (!existing || (isPatched && !existing.isPatched)) {
             baseFirmware[mcu.id] = {

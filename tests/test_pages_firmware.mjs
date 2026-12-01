@@ -134,6 +134,19 @@ assert.equal(mixedRelease.baseFirmware.xiao_rp2040.isPatched, true);
 assert.equal(mixedRelease.baseFirmware.xiao_esp32c6.fileName, "adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1-patched.bin");
 assert.equal(mixedRelease.baseFirmware.xiao_esp32c6.isPatched, true);
 
+const versionedRelease = fw.parseReleaseAssets({
+  tag_name: "v2.0.5",
+  assets: [
+    { name: "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1.uf2", browser_download_url: "https://example.com/unpatched.uf2", size: 1900000 },
+    { name: "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched-v2.0.5.uf2", browser_download_url: "https://example.com/patched-v2.0.5.uf2", size: 1950000 },
+    { name: "adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1-patched-v2.0.5.bin", browser_download_url: "https://example.com/patched-v2.0.5.bin", size: 2100000 },
+  ],
+});
+assert.equal(versionedRelease.baseFirmware.xiao_rp2040.fileName, "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched-v2.0.5.uf2");
+assert.equal(versionedRelease.baseFirmware.xiao_rp2040.isPatched, true);
+assert.equal(versionedRelease.baseFirmware.xiao_esp32c6.fileName, "adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1-patched-v2.0.5.bin");
+assert.equal(versionedRelease.baseFirmware.xiao_esp32c6.isPatched, true);
+
 // 7. Verify fetchBaseFirmwareBuffer uses staged manifest when tag matches, and never silently downgrades to unpatched raw repo
 const manifestRes = await fw.fetchBaseFirmwareBuffer("xiao_rp2040", mixedRelease, {
   fetchFn: async (url) => {

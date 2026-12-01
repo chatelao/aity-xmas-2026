@@ -34,6 +34,7 @@ cp -rf "${ROOT_DIR}/cutout_patterns/laser_stencils/"* "${ASSETS_DIR}/cutout/lase
 ASSETS_DIR="${ASSETS_DIR}" python3 - <<'PY'
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -65,16 +66,15 @@ except Exception as exc:
 
 tag = release.get("tag_name", "")
 targets = {
-    "xiao_rp2040": ("adafruit-circuitpython-seeeduino_xiao_rp2040-", "-patched.uf2"),
-    "xiao_esp32c6": ("adafruit-circuitpython-seeed_xiao_esp32c6-", "-patched.bin"),
+    "xiao_rp2040": ("adafruit-circuitpython-seeeduino_xiao_rp2040-", ".uf2"),
+    "xiao_esp32c6": ("adafruit-circuitpython-seeed_xiao_esp32c6-", ".bin"),
 }
 manifest = {"tagName": tag}
 
-for mcu_id, (prefix, suffix) in targets.items():
-    matches = [
-        a for a in release.get("assets", [])
-        if a.get("name", "").startswith(prefix) and a.get("name", "").endswith(suffix)
-    ]
+for mcu_id, (prefix, ext) in targets.items():
+    pat = re.compile(rf"^{re.escape(prefix)}.*-patched(?:-[a-zA-Z0-9._-]+)?{re.escape(ext)}$")
+    matches = [a for a in release.get("assets", []) if pat.match(a.get("name", ""))]
+    matches.sort(key=lambda a: (0 if f"-patched-{tag}{ext}" in a.get("name", "") else 1, a.get("name", "")))
     if not matches:
         print(f"Warning: no patched asset found for {mcu_id} in release {tag}", file=sys.stderr)
         continue

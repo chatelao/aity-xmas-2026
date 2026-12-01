@@ -96,9 +96,13 @@ jobs:
       - name: Patch RP2040 (.uf2) and ESP32-C6 (.bin) firmwares
         env:
           MTOOLS_SKIP_CHECK: "1"
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
         run: |
           python3 - <<'PY'
           import glob, os, struct, subprocess, sys
+
+          release_tag = os.environ.get("RELEASE_TAG", "").strip()
+          tag_suffix = f"-{release_tag}" if release_tag else ""
 
           UF2_MAGIC_START0   = 0x0A324655
           UF2_MAGIC_START1   = 0x9E5D5157
@@ -130,7 +134,7 @@ jobs:
           if len(rp_candidates) != 1:
               sys.exit(f"Expected exactly 1 RP2040 base .uf2, found: {rp_candidates}")
           rp_src = rp_candidates[0]
-          rp_out = os.path.join("dist", os.path.basename(rp_src).replace(".uf2", "-patched.uf2"))
+          rp_out = os.path.join("dist", os.path.basename(rp_src).replace(".uf2", f"-patched{tag_suffix}.uf2"))
 
           with open(rp_src, "rb") as f:
               base_uf2 = f.read()
@@ -207,7 +211,7 @@ jobs:
           if len(esp_candidates) != 1:
               sys.exit(f"Expected exactly 1 ESP32-C6 base .bin, found: {esp_candidates}")
           esp_src = esp_candidates[0]
-          esp_out = os.path.join("dist", os.path.basename(esp_src).replace(".bin", "-patched.bin"))
+          esp_out = os.path.join("dist", os.path.basename(esp_src).replace(".bin", f"-patched{tag_suffix}.bin"))
 
           with open(esp_src, "rb") as f:
               esp_bin = f.read()
