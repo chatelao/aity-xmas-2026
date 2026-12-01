@@ -258,7 +258,7 @@ jobs:
           # Simulate exact RP2040 bootrom UF2 writer (page_no = blkno * 256 // 4096,
           # 4 KB erase to 0xFF on first write per page_no, NOR flash bitwise-AND write)
           # starting from dirty flash (0xAA) to catch any sector-alignment/erase bugs.
-          rp_uf2 = sorted(glob.glob("dist/*xiao_rp2040*-patched.uf2"))[0]
+          rp_uf2 = sorted(glob.glob("dist/*xiao_rp2040*-patched*.uf2"))[0]
           with open(rp_uf2, "rb") as f:
               data = f.read()
           flash = bytearray([0xAA] * 0x200000)
@@ -278,7 +278,7 @@ jobs:
           with open("/tmp/check_rp2040.fat", "wb") as f:
               f.write(flash[0x100000:0x200000])
 
-          esp_bin = sorted(glob.glob("dist/*xiao_esp32c6*-patched.bin"))[0]
+          esp_bin = sorted(glob.glob("dist/*xiao_esp32c6*-patched*.bin"))[0]
           with open(esp_bin, "rb") as f:
               raw_esp = f.read()
           user_fs_off = user_fs_sz = None
@@ -354,7 +354,7 @@ jobs:
           simulator.execute();
           MJS
 
-          RP_UF2="$(ls "$GITHUB_WORKSPACE"/dist/*xiao_rp2040*-patched.uf2)"
+          RP_UF2="$(ls "$GITHUB_WORKSPACE"/dist/*xiao_rp2040*-patched*.uf2)"
           timeout 15s node verify_rp2040.mjs "$RP_UF2"
 
       - name: Tier 2b — Emulate Patched XIAO ESP32-C6 (.bin) via Espressif esp-emu
@@ -366,7 +366,7 @@ jobs:
           mkdir -p /tmp/esp-emu
           tar -xf "/tmp/${EMU_TAR}" -C /tmp/esp-emu
 
-          ESP_BIN="$(ls dist/*xiao_esp32c6*-patched.bin)"
+          ESP_BIN="$(ls dist/*xiao_esp32c6*-patched*.bin)"
           EMU_BIN="$(find /tmp/esp-emu -type f -name "esp-emu" | head -n1)"
           echo "Using esp-emu binary: $EMU_BIN"
 
