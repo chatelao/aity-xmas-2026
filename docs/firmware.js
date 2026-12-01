@@ -167,6 +167,7 @@
 
     const apiUrl = `https://api.github.com/repos/${targetRepo}/releases/latest`;
     const response = await doFetch(apiUrl, {
+      cache: "no-store",
       headers: {
         Accept: "application/vnd.github+json",
       },
@@ -205,7 +206,7 @@
     const manifestUrl = options.manifestUrl || "assets/firmware/manifest.json";
     let manifest = null;
     try {
-      const mRes = await doFetch(manifestUrl);
+      const mRes = await doFetch(manifestUrl, { cache: "no-store" });
       if (mRes && mRes.ok) {
         manifest = await mRes.json();
       }
@@ -219,7 +220,7 @@
       (!releaseData?.tagName || !manifest?.tagName || manifest.tagName === releaseData.tagName);
 
     if (stagedMatchesLatest) {
-      const res = await doFetch(staged.localPath);
+      const res = await doFetch(staged.localPath, { cache: "no-store" });
       if (res && res.ok) {
         return {
           buffer: await res.arrayBuffer(),
@@ -232,7 +233,7 @@
 
     if (relAsset?.downloadUrl) {
       try {
-        const res = await doFetch(relAsset.downloadUrl);
+        const res = await doFetch(relAsset.downloadUrl, { cache: "no-store" });
         if (res && res.ok) {
           return {
             buffer: await res.arrayBuffer(),
@@ -247,7 +248,7 @@
     }
 
     if (staged?.localPath) {
-      const res = await doFetch(staged.localPath);
+      const res = await doFetch(staged.localPath, { cache: "no-store" });
       if (res && res.ok) {
         return {
           buffer: await res.arrayBuffer(),
