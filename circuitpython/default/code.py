@@ -7,7 +7,7 @@ import neopixel
 NUM_LEDS = 60
 leds = neopixel.NeoPixel(board.D10, NUM_LEDS, brightness=0.5, auto_write=False, pixel_order=neopixel.GRB)
 
-# XIAO RP2040 has a built-in NeoPixel on board.NEOPIXEL (powered viaNEOPIXEL_POWER)
+# Standard (XIAO RP2040) has a built-in NeoPixel on board.NEOPIXEL (powered viaNEOPIXEL_POWER)
 try:
     np_pwr = digitalio.DigitalInOut(board.NEOPIXEL_POWER)
     np_pwr.direction = digitalio.Direction.OUTPUT
@@ -17,7 +17,7 @@ except Exception:
     onboard_pixel = None
 
 # --- 2. Scan ALL candidate pins (in case D5/D6 vs GPIO5/GPIO6 were mixed up) ---
-# XIAO RP2040 Silkscreen -> RP2040 GPIO mapping:
+# Standard (XIAO RP2040) Silkscreen -> RP2040 GPIO mapping:
 # D0=GP26, D1=GP27, D2=GP28, D3=GP29, D4=GP6, D5=GP7, D6=GP0, D7=GP1, D8=GP2, D9=GP4
 CANDIDATE_PINS = [
     ("D0", board.D0), ("D1", board.D1), ("D2", board.D2),
@@ -33,7 +33,7 @@ for name, pin in CANDIDATE_PINS:
     dio.pull = digitalio.Pull.UP
     inputs[name] = dio
 
-print("=== XIAO RP2040 PIN SCANNER STARTED ===")
+print("=== STANDARD (XIAO RP2040) PIN SCANNER STARTED ===")
 print("Idle state should have NO pins grounded. Touch a wire from GND to D5 or D6.")
 
 last_print = 0.0

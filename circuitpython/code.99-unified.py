@@ -1,6 +1,6 @@
 # code.99-unified.py
 # Unified Firmware: Alle Tannenbaum-Animationen in einem Skript
-# Hardware: Seeed XIAO RP2040 / XIAO ESP32-C6
+# Hardware: Standard (Seeed XIAO RP2040) / Pro (XIAO ESP32-C6)
 # Abhaengigkeiten: /lib/neopixel.mpy, /lib/tannenbaum_layout.py, /lib/tannenbaum_palettes.py
 #
 # Steuerung ueber D5 (Zurueck / Langsamer) & D6 (Vor / Schneller):

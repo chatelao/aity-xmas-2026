@@ -117,7 +117,7 @@ To keep the front and back holes **100% concentric**, drill in this exact order:
      - **`50–59`**: Star (`SEG_STAR`)
    - Push each pixel firmly into its **`12–13 mm` back counterbore** until the LED dome seats cleanly in the **`0.4"` (`10 mm`) front hole**.
    - Secure each pixel from the back with a small dab of hot glue or silicone if the counterbore is not a tight press-fit.
-3. **Connect to your XIAO controller (`RP2040` or `ESP32-C6`):**
+3. **Connect to your XIAO controller (`Standard (RP2040)` or `Pro (ESP32-C6)`):**
    - `DIN` → **`D10`** (recommended: via a `330 Ω` inline resistor near the first LED)
    - `5V` → **`5V`** (for high brightness with 60 LEDs, use an external `5V` PSU capable of `2–3 A` and place a `470–1000 µF` capacitor across `5V` and `GND`)
    - `GND` → **`GND`** (common ground between PSU, controller, and LED strand)

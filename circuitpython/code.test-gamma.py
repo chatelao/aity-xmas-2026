@@ -1,5 +1,5 @@
 # code.test-gamma.py - CIE-L*, Gamma & Weissabgleich-Kalibrierung auf echter Hardware
-# Hardware: Seeed XIAO RP2040 / XIAO ESP32-C6, Abhaengigkeiten: /lib/neopixel.mpy, /lib/tannenbaum_layout.py
+# Hardware: Standard (Seeed XIAO RP2040) / Pro (XIAO ESP32-C6), Abhaengigkeiten: /lib/neopixel.mpy, /lib/tannenbaum_layout.py
 #
 # Zeigt eine Helligkeitsrampe ueber alle 60 LEDs. Eine gut korrigierte Rampe sieht GLEICHMAESSIG
 # aus (jede LED ein gleich grosser Helligkeitsschritt) und Weiss wirkt neutral (nicht gruenstichig).

@@ -89,7 +89,7 @@ Da der XIAO sehr kompakt ist, lässt sich in den Box-Varianten (**B, C, D, H**) 
   1. **Aufstellen oder Aufhängen:** Baum unten in den Steckfuß schieben (oder Clip an den Sternhals klemmen).
   2. **Einstecken (`5 V USB-C`):** USB-C-Kabel auf der Rückseite **von oben** in das XIAO-Modul stecken.
   3. **Steuern & Coden:**
-     - *Mit ESP32-C6:* **WLAN-QR-Code** (`WIFI:S:AITY-XMAS;T:nopass;;`) scannen → Captive Portal öffnet sofort Licht- & Musiksteuerung.
+     - *Mit Pro (ESP32-C6):* **WLAN-QR-Code** (`WIFI:S:AITY-XMAS;T:nopass;;`) scannen → Captive Portal öffnet sofort Licht- & Musiksteuerung.
      - *Web-Simulator & Python:* Zweiter QR-Code zum Browser-Flasher & Simulator (`circuitpython` / Web-UI).
      - *Geheimtipp:* Die 9 goldenen Kugeln auf der Vorderseite sind echte Touch-/Testpunkte (`TP101–TP109`) für eigene Experimente!
 - **Pflicht- & Sicherheitshinweise (kompakt am unteren Rand):**

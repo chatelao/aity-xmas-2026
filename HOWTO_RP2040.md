@@ -1,16 +1,16 @@
-# How-To: CircuitPython on Seeed Studio XIAO RP2040
+# How-To: CircuitPython on Standard (Seeed Studio XIAO RP2040)
 
-This guide explains how to install CircuitPython on the **Seeed Studio XIAO RP2040** (web-only method) and how to transfer files to the target using either a web browser or your system's file explorer.
+This guide explains how to install CircuitPython on the **Standard (Seeed Studio XIAO RP2040)** (web-only method) and how to transfer files to the target using either a web browser or your system's file explorer.
 
 ---
 
 ## 1. Install CircuitPython (Web Only)
 
-The Seeed Studio XIAO RP2040 features native USB support with the Raspberry Pi RP2040 ROM bootloader (UF2). You do not need any local CLI tools or Python installations—flashing is done entirely through your web browser and the built-in USB bootloader.
+The **Standard** (Seeed Studio XIAO RP2040) features native USB support with the Raspberry Pi RP2040 ROM bootloader (UF2). You do not need any local CLI tools or Python installations—flashing is done entirely through your web browser and the built-in USB bootloader.
 
 ### Step 1.1: Enter Bootloader Mode
 
-1. Connect the XIAO RP2040 to your computer using a USB-C data cable.
+1. Connect the **Standard** (XIAO RP2040) to your computer using a USB-C data cable.
 2. Put the board into bootloader mode using either of these methods:
    - Hold down the small **`B` (BOOT)** button on the board, press and release the **`R` (RESET)** button, then release `BOOT`.
    - Alternatively, unplug the USB cable, hold down the **`B` (BOOT)** button while plugging the USB cable into your computer, then release `BOOT`.
@@ -18,7 +18,7 @@ The Seeed Studio XIAO RP2040 features native USB support with the Raspberry Pi R
 
 ### Step 1.2: Download CircuitPython Firmware via Browser
 
-1. In your web browser, navigate to the official CircuitPython board page for the XIAO RP2040:
+1. In your web browser, navigate to the official CircuitPython board page for the Standard (XIAO RP2040):
    - [circuitpython.org/board/seeeduino_xiao_rp2040/](https://circuitpython.org/board/seeeduino_xiao_rp2040/)
 2. Choose your preferred language (e.g., English or German) and click **DOWNLOAD .UF2 NOW**.
    *(Note: A pre-downloaded stable UF2 firmware binary is also included in this repository at `circuitpython/adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1.uf2`)*.
@@ -34,11 +34,11 @@ The Seeed Studio XIAO RP2040 features native USB support with the Raspberry Pi R
 
 ## 2. Transfer Files to the Target
 
-You can manage, upload, and edit scripts (`code.py`) and libraries on the XIAO RP2040 using either your system's File Explorer or completely within a Web Browser.
+You can manage, upload, and edit scripts (`code.py`) and libraries on the Standard (XIAO RP2040) using either your system's File Explorer or completely within a Web Browser.
 
 ### Option A: Using File Explorer (Drag & Drop)
 
-Because the RP2040 has native USB support, the XIAO RP2040 mounts as a standard USB mass-storage drive named **`CIRCUITPY`**.
+Because the Standard (RP2040) has native USB support, the Standard (XIAO RP2040) mounts as a standard USB mass-storage drive named **`CIRCUITPY`**.
 
 1. Open **File Explorer** (Windows), **Finder** (macOS), or your Linux file manager.
 2. Navigate to the **`CIRCUITPY`** drive.

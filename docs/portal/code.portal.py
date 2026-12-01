@@ -1,5 +1,5 @@
 # code.portal.py
-# Zero-Install Wi-Fi Captive Portal Firmware for CircuitPython (Seeed Studio XIAO ESP32-C6)
+# Zero-Install Wi-Fi Captive Portal Firmware for CircuitPython (Pro / Seeed Studio XIAO ESP32-C6)
 # 100% feature parity with chatelao/android-xmas-tree-app and esp32c6-portal
 #
 # Dependencies on CIRCUITPY (/lib/):
@@ -9,7 +9,7 @@
 #   - /web_ui.html.gz (copied alongside code.py on root)
 #
 # Usage:
-#   Copy this file as code.py and web_ui.html.gz to the root of your ESP32-C6.
+#   Copy this file as code.py and web_ui.html.gz to the root of your Pro (ESP32-C6).
 #   Connect any phone/laptop to Wi-Fi "AITY-Xmas-Tree" -> http://192.168.4.1/ opens automatically.
 
 import errno

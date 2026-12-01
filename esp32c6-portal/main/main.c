@@ -17,7 +17,7 @@ static const char *TAG = "xmas_main";
 
 void app_main(void) {
     ESP_LOGI(TAG, "AITY Xmas Tree 2026 Captive Portal Firmware v%s", XMAS_FIRMWARE_VERSION);
-    ESP_LOGI(TAG, "Board: Seeed Studio XIAO ESP32-C6 | LEDs: GPIO%d (%d) | Speaker: GPIO%d",
+    ESP_LOGI(TAG, "Board: Pro (Seeed Studio XIAO ESP32-C6) | LEDs: GPIO%d (%d) | Speaker: GPIO%d",
              LED_STRIP_GPIO_PIN, LED_STRIP_NUM_LEDS, SPEAKER_LEDC_GPIO_PIN);
 
     // 1. Initialize NVS flash storage

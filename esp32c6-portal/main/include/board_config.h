@@ -3,7 +3,7 @@
 
 /**
  * Hardware Pinout & Wi-Fi AP Configuration for AITY Xmas Tree 2026 PCB
- * Target Board: Seeed Studio XIAO ESP32-C6
+ * Target Board: Pro (Seeed Studio XIAO ESP32-C6)
  *
  * PCB Pin Mapping (see root README.md):
  *   D0  / A0   -> GPIO 0  : Piezo Speaker / Buzzer (LS101)

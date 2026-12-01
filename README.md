@@ -1,6 +1,6 @@
 # AITY Weihnachtsbaum 2026
 
-Ein interaktives Weihnachtsbaum-PCB für **Seeed Studio XIAO RP2040** oder **Seeed Studio XIAO ESP32-C6** mit 60 adressierbaren NeoPixel-LEDs, einem Piezo-Lautsprecher/Buzzer und Testpunkten.
+Ein interaktives Weihnachtsbaum-PCB für **Standard (Seeed Studio XIAO RP2040)** oder **Pro (Seeed Studio XIAO ESP32-C6)** mit 60 adressierbaren NeoPixel-LEDs, einem Piezo-Lautsprecher/Buzzer und Testpunkten.
 
 | Vorderseite (3D-Render) | Rückseite (3D-Render) |
 | :---: | :---: |
@@ -8,7 +8,7 @@ Ein interaktives Weihnachtsbaum-PCB für **Seeed Studio XIAO RP2040** oder **See
 
 ## Hardware-Spezifikationen
 
-- **Mikrocontroller:** Seeed Studio XIAO RP2040 oder Seeed Studio XIAO ESP32-C6
+- **Mikrocontroller:** Standard (Seeed Studio XIAO RP2040) oder Pro (Seeed Studio XIAO ESP32-C6)
 - **LEDs:** 60 × WS2812B NeoPixel RGB-LEDs an Pin `D10`
 - **Audio:** Lautsprecher/Buzzer an Pin `D0`
 - **Taster (Default):** Taster A an `D5` (TP108) und Taster B an `D6` (TP106) — Aktiv-Low gegen `GND` (interner Pull-Up)
@@ -23,7 +23,7 @@ Beide XIAO-Boards teilen sich denselben 14-Pin-Formfaktor:
                                             +-------------------+
                                             |   USB-C           |
                                             |  [ Seeed XIAO ]   |
-                                            | [RP2040/ESP32-C6] |
+                                            | [Standard / Pro]  |
                     (Lautspr. LS101) D0/A0 -| [1]          [14] |- 5V (VDD Spannung)
                       (Testpunkt 1)  D1/A1 -| [2]          [13] |- GND
                       (Testpunkt 3)  D2/A2 -| [3]          [12] |- 3V3 (NC)
@@ -36,7 +36,7 @@ Beide XIAO-Boards teilen sich denselben 14-Pin-Formfaktor:
 
 ### Pin-Belegungstabelle
 
-| Pin-Nr. | XIAO-Pin | RP2040 GPIO | ESP32-C6 GPIO | CircuitPython-Pin | Funktion / Anschluss |
+| Pin-Nr. | XIAO-Pin | Standard (RP2040 GPIO) | Pro (ESP32-C6 GPIO) | CircuitPython-Pin | Funktion / Anschluss |
 |---|---|---|---|---|---|
 | 1 | A0 / D0 | GPIO26 | GPIO0 / PA02 | `board.D0` | Lautsprecher (LS101) |
 | 2 | A1 / D1 | GPIO27 | GPIO1 / PA04 | `board.D1` | Testpunkt 1 (TP101) |
@@ -59,9 +59,9 @@ Beide XIAO-Boards teilen sich denselben 14-Pin-Formfaktor:
 
 Detaillierte Schritt-für-Schritt-Anleitungen zur Installation (Web-Only ohne lokale Tools):
 
-- [**HOWTO_RP2040.md**](HOWTO_RP2040.md) — Anleitung für **Seeed Studio XIAO RP2040**
-- [**HOWTO_ESP32-C6.md**](HOWTO_ESP32-C6.md) — Anleitung für **Seeed Studio XIAO ESP32-C6**
-- [**esp32c6-portal/README.md**](esp32c6-portal/README.md) — **ESP32-C6 Zero-Install WLAN-Captive-Portal** (automatische Browser-Weiterleitung nach WLAN-Verbindung, volle Licht-/Melodie-/Preset-Steuerung)
+- [**HOWTO_RP2040.md**](HOWTO_RP2040.md) — Anleitung für **Standard (Seeed Studio XIAO RP2040)**
+- [**HOWTO_ESP32-C6.md**](HOWTO_ESP32-C6.md) — Anleitung für **Pro (Seeed Studio XIAO ESP32-C6)**
+- [**esp32c6-portal/README.md**](esp32c6-portal/README.md) — **Pro (ESP32-C6) Zero-Install WLAN-Captive-Portal** (automatische Browser-Weiterleitung nach WLAN-Verbindung, volle Licht-/Melodie-/Preset-Steuerung)
 
 ---
 

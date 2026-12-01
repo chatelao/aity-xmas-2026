@@ -1,5 +1,5 @@
 # code.3-one-LED-neopixel.py
-# Hardware: Seeed XIAO RP2040 / XIAO ESP32-C6
+# Hardware: Standard (Seeed XIAO RP2040) / Pro (XIAO ESP32-C6)
 # Abhaengigkeiten: /lib/neopixel.mpy
 
 import time

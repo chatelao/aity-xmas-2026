@@ -1,5 +1,5 @@
 # code.test.py
-# Hardware-Tester fuer Seeed Studio XIAO RP2040
+# Hardware-Tester fuer Standard (Seeed Studio XIAO RP2040)
 # Abhaengigkeiten: /lib/neopixel.mpy
 #
 # Funktion:
@@ -7,7 +7,7 @@
 #    wechselt alle 700 ms die Gruppe und durchlaeuft dabei:
 #    3x Rot, 3x Gruen, 3x Blau, 3x Weiss, dann wieder von vorne.
 # b) Zeigt den Status der Taster D5 und D6 auf der eingebauten
-#    NeoPixel-LED des XIAO RP2040 an:
+#    NeoPixel-LED des Standard (XIAO RP2040) an:
 #    - Dunkelblau: kein Knopf gedrueckt
 #    - Gruen:      nur D5 gedrueckt
 #    - Rot:        nur D6 gedrueckt
@@ -30,7 +30,7 @@ leds = neopixel.NeoPixel(
     pixel_order=neopixel.GRB,
 )
 
-# --- Eingebaute NeoPixel-LED des XIAO RP2040 ---
+# --- Eingebaute NeoPixel-LED des Standard (XIAO RP2040) ---
 onboard_pixel = None
 try:
     if hasattr(board, "NEOPIXEL_POWER"):

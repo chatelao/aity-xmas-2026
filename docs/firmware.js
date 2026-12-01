@@ -6,8 +6,8 @@
   const TARGET_MCUS = [
     {
       id: "xiao_rp2040",
-      name: "Seeed XIAO RP2040",
-      shortName: "XIAO RP2040",
+      name: "Standard (Seeed XIAO RP2040)",
+      shortName: "Standard (XIAO RP2040)",
       suffix: "_xiao_rp2040.uf2",
       hint: "Hold BOOT, press RESET, then copy the .uf2 file to the RPI-RP2 USB drive.",
       circuitpythonBoardUrl: "https://circuitpython.org/board/seeeduino_xiao_rp2040/",
@@ -19,8 +19,8 @@
     },
     {
       id: "xiao_esp32c6",
-      name: "Seeed XIAO ESP32-C6",
-      shortName: "XIAO ESP32-C6",
+      name: "Pro (Seeed XIAO ESP32-C6)",
+      shortName: "Pro (XIAO ESP32-C6)",
       suffix: "_xiao_esp32c6.uf2",
       hint: "Flash the .bin base firmware at offset 0x0 with WebSerial ESPTool, or use a UF2-compatible loader for .uf2 examples.",
       circuitpythonBoardUrl: "https://circuitpython.org/board/seeed_xiao_esp32c6/",
@@ -386,7 +386,7 @@
         debugLogging: false,
       });
 
-      log("Connecting to ESP32-C6 bootloader…");
+      log("Connecting to Pro (ESP32-C6) bootloader…");
       const chip = await esploader.main();
       log(`Connected: ${chip}`);
 

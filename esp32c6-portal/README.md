@@ -1,6 +1,6 @@
-# AITY Weihnachtsbaum 2026 — ESP32-C6 Zero-Install Captive Portal Firmware
+# AITY Weihnachtsbaum 2026 — Pro (ESP32-C6) Zero-Install Captive Portal Firmware
 
-Eigenständige ESP-IDF-Firmware für den **Seeed Studio XIAO ESP32-C6** auf dem **AITY Weihnachtsbaum 2026** PCB.  
+Eigenständige ESP-IDF-Firmware für den **Pro (Seeed Studio XIAO ESP32-C6)** auf dem **AITY Weihnachtsbaum 2026** PCB.  
 Sie bietet **100 % Funktionsparität** zu [`chatelao/android-xmas-tree-app`](https://github.com/chatelao/android-xmas-tree-app) ganz ohne App-Installation: Einfach mit dem Smartphone, Tablet oder Laptop in das WLAN des Baums einwählen und die Steuerungsoberfläche öffnet sich automatisch per Captive-Portal-Weiterleitung.
 
 ## Zero-Install-Ablauf
@@ -21,15 +21,15 @@ Sie bietet **100 % Funktionsparität** zu [`chatelao/android-xmas-tree-app`](htt
   - Abspielen / Pause / Stopp, Lautstärke (`0–100 %`), Tempo (`50–200 %`) und Lautsprecher-Testtöne (`C5`, `E5`, `G5`, `C6`).
 - **Preset-Verwaltung direkt auf dem MCU (NVS Flash)**:
   - Vorbelegt mit `Klassische Weihnachten`, `Regenbogen-Party` und `Gemütliche Stille Nacht`.
-  - Bis zu 16 eigene Presets im ESP32-C6 Flash speichern, anwenden und löschen — geteilt zwischen allen verbundenen Geräten.
+  - Bis zu 16 eigene Presets im Pro (ESP32-C6) Flash speichern, anwenden und löschen — geteilt zwischen allen verbundenen Geräten.
 - **Live-Telemetrie & Zustandsspeicherung**:
   - Laufzeit, aktives Muster/Melodie, verbundene Clients, Fehlerstatus und automatische Wiederherstellung beim Neustart.
 
-## Hardware-Pinbelegung (Seeed Studio XIAO ESP32-C6)
+## Hardware-Pinbelegung (Pro / Seeed Studio XIAO ESP32-C6)
 
 Definiert in [`main/include/board_config.h`](main/include/board_config.h):
 
-| Funktion | XIAO-Pin | ESP32-C6 GPIO | Peripherie |
+| Funktion | XIAO-Pin | Pro (ESP32-C6) GPIO | Peripherie |
 | :--- | :---: | :---: | :--- |
 | **60 × WS2812B NeoPixels** | `D10` / `MOSI` | `GPIO 18` | RMT TX-Kanal (10 MHz, nicht-blockierend) |
 | **Lautsprecher / Piezo-Buzzer** | `D0` / `A0` | `GPIO 0` | LEDC Low-Speed PWM (10-Bit) |
