@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   host-tests:
@@ -50,6 +50,8 @@ jobs:
   build-esp32c6:
     needs: host-tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -63,11 +65,12 @@ jobs:
 
       - name: Merge Flash Binary & Convert to UF2
         run: |
+          set -euo pipefail
           mkdir -p dist
-          python3 -m pip install --quiet esptool
-          python3 -m esptool --chip esp32c6 merge_bin \
+          python3 -m pip install --quiet esptool==5.7.0
+          python3 -m esptool --chip esp32c6 merge-bin \
             -o dist/XmasTreePortal_xiao_esp32c6.bin \
-            --flash_mode dio --flash_freq 80m --flash_size 4MB \
+            --flash-mode dio --flash-freq 80m --flash-size 4MB \
             0x0 esp32c6-portal/build/bootloader/bootloader.bin \
             0x8000 esp32c6-portal/build/partition_table/partition-table.bin \
             0x10000 esp32c6-portal/build/aity_xmas_tree_portal.bin
@@ -86,7 +89,7 @@ jobs:
           cp circuitpython/lib/tannenbaum_palettes.py staging_cp/lib/
           cp circuitpython/code.*.py staging_cp/examples/
           cp circuitpython/default/code.py staging_cp/examples/code.default-diag.py
-          cp circuitpython/animation_planner_a4.pdf circuitpython/cheatsheet_a4.pdf circuitpython/cheatsheet_colors_a4.pdf staging_cp/examples/
+          cp circuitpython/docs/animation_planner_a4.pdf circuitpython/docs/cheatsheet_a4.pdf circuitpython/docs/cheatsheet_colors_a4.pdf staging_cp/examples/
           cp circuitpython/README.md staging_cp/examples/README.md
           cp circuitpython/adafruit-circuitpython-seeed_xiao_esp32c6-*.bin staging_cp/
           cp circuitpython/adafruit-circuitpython-seeeduino_xiao_rp2040-*.uf2 staging_cp/
@@ -94,7 +97,7 @@ jobs:
           (cd staging_cp && zip -r ../dist/circuitpython-captive-portal-bundle.zip .)
           cp circuitpython/code.portal.py dist/
           cp circuitpython/web_ui.html.gz dist/
-          cp circuitpython/cheatsheet_a4.pdf circuitpython/cheatsheet_colors_a4.pdf dist/
+          cp circuitpython/docs/cheatsheet_a4.pdf circuitpython/docs/cheatsheet_colors_a4.pdf dist/
 
       - name: Upload Firmware Artifacts
         uses: actions/upload-artifact@v4
