@@ -374,7 +374,28 @@
         updateWoodReleaseZipLinks(data);
       })
       .catch(() => {
-        // Offline or API rate-limit: releases/latest/download & staged Pages assets remain active
+        // Fallback to staged same-origin manifest.json (avoids 404 on versioned -patched-<tag> files)
+        return fetch("assets/firmware/manifest.json", { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((manifest) => {
+            if (!manifest) return;
+            if (releaseTagLabel && manifest.tagName) {
+              releaseTagLabel.textContent = `Release ${manifest.tagName}`;
+            }
+            if (manifest.xiao_rp2040?.localPath && linkRp2040Dl) {
+              rp2040Url = manifest.xiao_rp2040.localPath;
+              rp2040FileName = manifest.xiao_rp2040.fileName || rp2040FileName;
+              linkRp2040Dl.href = rp2040Url;
+              linkRp2040Dl.download = rp2040FileName;
+            }
+            if (manifest.xiao_esp32c6?.localPath && linkEspDl) {
+              esp32c6Url = manifest.xiao_esp32c6.localPath;
+              esp32c6FileName = manifest.xiao_esp32c6.fileName || esp32c6FileName;
+              linkEspDl.href = esp32c6Url;
+              linkEspDl.download = esp32c6FileName;
+            }
+          })
+          .catch(() => {});
       });
 
     // Button 1: XIAO RP2040 (.uf2 direct write to RPI-RP2 drive or browser download)

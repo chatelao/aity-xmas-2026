@@ -612,6 +612,12 @@ input {
   color: var(--text-secondary);
 }
 
+@media (min-width: 901px) {
+  .doc-tile:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Section 2: Two Simple Buttons to Flash CircuitPython */
 .flash-grid {
   display: grid;
