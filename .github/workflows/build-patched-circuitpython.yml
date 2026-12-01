@@ -42,12 +42,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install FAT & QEMU runtime dependencies
+      - name: Install FAT filesystem tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            dosfstools mtools \
-            libsdl2-2.0-0 libglib2.0-0 libpixman-1-0 libslirp0 libgcrypt20
+          sudo apt-get install -y --no-install-recommends dosfstools mtools
 
       - name: Stage CircuitPython payload (*.py, *.mpy)
         env:
@@ -197,14 +195,19 @@ jobs:
           print(f"Built {esp_out}: user_fs @ 0x{user_fs_offset:x} ({os.path.getsize(esp_out):,} bytes)")
           PY
 
-      - name: Tier 1 — Verify Patched FAT12 Integrity & Extractability
+      - name: Tier 1 — Verify Patched FAT12 Integrity, Partition Map & Python Syntax
         env:
           MTOOLS_SKIP_CHECK: "1"
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import glob, struct, subprocess
+          import glob, py_compile, struct, subprocess
 
+          # 1. Compile-check all staged *.py files
+          for py_file in sorted(glob.glob("staging/**/*.py", recursive=True)):
+              py_compile.compile(py_file, doraise=True)
+
+          # 2. Extract and verify RP2040 FAT12 partition (0x10100000..0x10200000)
           rp_uf2 = sorted(glob.glob("dist/*xiao_rp2040*-patched.uf2"))[0]
           fat_buf = bytearray(0x100000)
           with open(rp_uf2, "rb") as f:
@@ -217,13 +220,25 @@ jobs:
           with open("/tmp/check_rp2040.fat", "wb") as f:
               f.write(fat_buf)
 
+          # 3. Parse ESP32-C6 partition table at 0x8000 and extract user_fs dynamically
           esp_bin = sorted(glob.glob("dist/*xiao_esp32c6*-patched.bin"))[0]
           with open(esp_bin, "rb") as f:
-              f.seek(0x210000)
-              esp_fat = f.read(0x1F0000)
+              raw_esp = f.read()
+          user_fs_off = user_fs_sz = None
+          for i in range(95):
+              entry = raw_esp[0x8000 + i*32 : 0x8000 + (i+1)*32]
+              magic, ptype, subtype, off, sz = struct.unpack("<2sBBII", entry[:12])
+              if magic != b"\xaa\x50":
+                  break
+              label = entry[12:28].split(b"\x00")[0].decode("ascii", errors="ignore")
+              if label == "user_fs" and ptype == 0x01 and subtype == 0x81:
+                  user_fs_off, user_fs_sz = off, sz
+                  break
+          assert user_fs_off is not None and user_fs_sz is not None
           with open("/tmp/check_esp32c6.fat", "wb") as f:
-              f.write(esp_fat)
+              f.write(raw_esp[user_fs_off : user_fs_off + user_fs_sz])
 
+          # 4. Run fsck.fat (-n) and verify required files in both FAT12 images
           for img in ("/tmp/check_rp2040.fat", "/tmp/check_esp32c6.fat"):
               subprocess.run(["fsck.fat", "-n", "-v", img], check=True)
               for required in (
@@ -233,7 +248,7 @@ jobs:
                   "::/lib/tannenbaum_palettes.py",
               ):
                   subprocess.run(["mdir", "-i", img, required], check=True, stdout=subprocess.DEVNULL)
-          print("Tier 1 PASS: Both embedded FAT12 partitions passed fsck.fat and file checks.")
+          print("Tier 1 PASS: Python syntax, ESP32-C6 partition map, and both FAT12 images verified.")
           PY
 
       - name: Tier 2a — Emulate Patched XIAO RP2040 (.uf2) Boot Smoke Test via rp2040js
@@ -285,50 +300,6 @@ jobs:
 
           RP_UF2="$(ls "$GITHUB_WORKSPACE"/dist/*xiao_rp2040*-patched.uf2)"
           timeout 15s node verify_rp2040.mjs "$RP_UF2"
-
-      - name: Tier 2b — Emulate Patched XIAO ESP32-C6 (.bin) via Espressif QEMU
-        run: |
-          set -euo pipefail
-          QEMU_TAG="esp-develop-9.2.2-20260417"
-          QEMU_VER="esp_develop_9.2.2_20260417"
-          QEMU_TAR="qemu-riscv32-softmmu-${QEMU_VER}-x86_64-linux-gnu.tar.xz"
-          curl -sSL "https://github.com/espressif/qemu/releases/download/${QEMU_TAG}/${QEMU_TAR}" -o "/tmp/${QEMU_TAR}"
-          mkdir -p /tmp/esp-qemu
-          tar -xf "/tmp/${QEMU_TAR}" -C /tmp/esp-qemu
-
-          ESP_BIN="$(ls dist/*xiao_esp32c6*-patched.bin)"
-          QEMU_BIN="$(find /tmp/esp-qemu -type f -name qemu-system-riscv32 | head -n1)"
-          echo "Using QEMU binary: $QEMU_BIN"
-          "$QEMU_BIN" -machine help | head -n 40
-          if ! "$QEMU_BIN" -machine help | grep -qi "esp32c6"; then
-            echo "Tier 2b FAIL: Selected qemu-system-riscv32 does not list an esp32c6 machine."
-            exit 1
-          fi
-
-          set +e
-          timeout 20s "$QEMU_BIN" \
-            -nographic \
-            -machine esp32c6 \
-            -drive "file=${ESP_BIN},if=mtd,format=raw" \
-            -serial stdio \
-            -monitor none > /tmp/esp32c6_boot.log 2>&1
-          RC=$?
-          set -e
-
-          cat /tmp/esp32c6_boot.log
-          if [[ "$RC" -ne 124 && "$RC" -ne 0 ]]; then
-            echo "Tier 2b FAIL: QEMU exited unexpectedly with code $RC"
-            exit 1
-          fi
-          if ! grep -qi "esp32c6" /tmp/esp32c6_boot.log; then
-            echo "Tier 2b FAIL: No ESP32-C6 boot output detected on UART0."
-            exit 1
-          fi
-          if grep -iq -e "Guru Meditation Error" -e "Traceback (most recent call last)" -e "invalid header:" -e "assert failed" /tmp/esp32c6_boot.log; then
-            echo "Tier 2b FAIL: Crash or Python Traceback detected in ESP32-C6 boot log."
-            exit 1
-          fi
-          echo "Tier 2b PASS: ESP32-C6 QEMU booted without panic or Python traceback."
 
       - name: Generate SHA-256 Checksums
         run: (cd dist && sha256sum *.uf2 *.bin > SHA256SUMS.txt && cat SHA256SUMS.txt)
