@@ -70,10 +70,19 @@ def qr_card(title: str, sub: str, url: str, short_url: str, badge: str = "", siz
     """
 
 
-def img_data_uri(path: Path) -> str:
-    raw = path.read_bytes()
-    b64 = base64.b64encode(raw).decode("ascii")
-    return f"data:image/png;base64,{b64}"
+def pcb_data_uri(path: Path) -> str:
+    from io import BytesIO
+    from PIL import Image
+
+    im = Image.open(path)
+    w, h = im.size
+    if w > h:
+        crop_w = int(h * 0.78)
+        left = max(0, (w - crop_w) // 2)
+        im = im.crop((left, 0, min(w, left + crop_w), h))
+    buf = BytesIO()
+    im.save(buf, format="PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
 def rgb_hex(rgb: tuple[int, int, int]) -> str:
@@ -93,8 +102,8 @@ def load_unified_modes() -> list[str]:
 def build_html(edition: str) -> str:
     is_pro = edition == "pro"
     modes = load_unified_modes()
-    top_img = img_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Top.png")
-    bot_img = img_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Bottom.png")
+    top_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Top.png")
+    bot_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Bottom.png")
 
     brand = "AITY WEIHNACHTSBAUM 2026 PRO" if is_pro else "AITY WEIHNACHTSBAUM 2026"
     chip_label = "Seeed XIAO ESP32-C6 (WLAN + Web Serial)" if is_pro else "Seeed XIAO RP2040 (USB-Laufwerk CIRCUITPY)"
@@ -190,7 +199,7 @@ def build_html(edition: str) -> str:
     border: 0.4mm solid #CBD5E1; border-radius: 3mm;
     padding: 3.5mm; text-align: center; background: #F8FAFC;
   }}
-  .render-card img {{ height: 72mm; object-fit: contain; }}
+  .render-card img {{ max-width: 100%; height: 74mm; object-fit: contain; }}
   .render-cap {{ font-size: 8.8pt; font-weight: 700; color: #334155; margin-top: 2mm; }}
 
   .steps-3 {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4.5mm; margin-bottom: 6mm; }}

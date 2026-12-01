@@ -123,6 +123,22 @@ def img_data_uri(path: Path) -> str:
     return f"data:{mime};base64,{b64}"
 
 
+def pcb_data_uri(path: Path) -> str:
+    from io import BytesIO
+    from PIL import Image
+
+    im = Image.open(path)
+    w, h = im.size
+    if w > h:
+        # Trim excess left/right gradient margin (tree spans ~508..1540 of 2048px)
+        crop_w = int(h * 0.78)
+        left = max(0, (w - crop_w) // 2)
+        im = im.crop((left, 0, min(w, left + crop_w), h))
+    buf = BytesIO()
+    im.save(buf, format="PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
 def load_unified_metadata() -> tuple[list[str], list[float]]:
     src = (HERE / "code.99-unified.py").read_text(encoding="utf-8")
     tree = ast.parse(src)
@@ -167,8 +183,8 @@ def page_chrome(page_num: int, total_pages: int, section: str, is_pro: bool, bad
 def build_html(edition: str) -> str:
     is_pro = edition == "pro"
     modes, speeds = load_unified_metadata()
-    top_img = img_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Top.png")
-    bot_img = img_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Bottom.png")
+    top_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Top.png")
+    bot_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Bottom.png")
     leds_svg_uri = img_data_uri(HERE / "tannenbaum_leds.svg")
 
     total_pages = 16
@@ -1258,6 +1274,7 @@ while True:
     text-align: center;
   }}
   .render-card img {{
+    max-width: 100%;
     height: 76mm;
     object-fit: contain;
   }}
