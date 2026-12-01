@@ -15,7 +15,9 @@ mkdir -p \
 cp -f "${ROOT_DIR}/kicad/images/aity-xmas-tree-2026-3D_Top.png" "${ASSETS_DIR}/pcb/"
 cp -f "${ROOT_DIR}/kicad/images/aity-xmas-tree-2026-3D_Bottom.png" "${ASSETS_DIR}/pcb/"
 
-# 2. Printable CircuitPython A4 cheatsheets & planner
+# 2. Printable CircuitPython A4 handbooks, cheatsheets & planner
+cp -f "${ROOT_DIR}/circuitpython/docs/handbook_a4.pdf" "${ASSETS_DIR}/pdfs/"
+cp -f "${ROOT_DIR}/circuitpython/docs/handbook_pro_a4.pdf" "${ASSETS_DIR}/pdfs/"
 cp -f "${ROOT_DIR}/circuitpython/docs/cheatsheet_a4.pdf" "${ASSETS_DIR}/pdfs/"
 cp -f "${ROOT_DIR}/circuitpython/docs/cheatsheet_colors_a4.pdf" "${ASSETS_DIR}/pdfs/"
 cp -f "${ROOT_DIR}/circuitpython/docs/animation_planner_a4.pdf" "${ASSETS_DIR}/pdfs/"
