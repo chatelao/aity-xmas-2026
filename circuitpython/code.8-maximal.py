@@ -7,7 +7,7 @@ from tannenbaum_layout import (
 )
 from tannenbaum_palettes import BLACK
 
-pixels = init_pixels(brightness=0.4)
+pixels = init_pixels(brightness=1.0)
 btn_d5, btn_d6 = init_buttons()
 
 # Geometrie-Vorberechnung relativ zum Baum-Zentrum CENTER_TREE

@@ -8,7 +8,7 @@ from tannenbaum_palettes import (
     BLACK, ICE_BLUE2, LIGHT_GREEN, SOFT_VIOLET, MAGENTA, FAIRY_FULL,
 )
 
-pixels = init_pixels(brightness=0.35)
+pixels = init_pixels(brightness=1.0)
 btn_d5, btn_d6 = init_buttons()
 
 SEG_BASE_COLOR = (

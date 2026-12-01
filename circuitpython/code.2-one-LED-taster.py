@@ -7,7 +7,7 @@ import neopixel
 from tannenbaum_layout import NUM_PIXELS, init_pixels, init_buttons
 from tannenbaum_palettes import RED, BLACK
 
-pixels = init_pixels(brightness=0.2, pixel_order=neopixel.GRB)
+pixels = init_pixels(brightness=1.0, pixel_order=neopixel.GRB)
 btn_d5, btn_d6 = init_buttons()
 
 pos = 0

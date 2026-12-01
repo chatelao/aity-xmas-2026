@@ -3,7 +3,7 @@ import time
 from tannenbaum_layout import NUM_PIXELS, init_pixels, init_buttons
 from tannenbaum_palettes import MINT_CYAN
 
-pixels = init_pixels(brightness=0.3)
+pixels = init_pixels(brightness=1.0)
 btn_d5, btn_d6 = init_buttons()
 
 SPEEDS = (0.08, 0.04, 0.015)  # Sekunden pro Schritt

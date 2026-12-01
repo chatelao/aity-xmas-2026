@@ -6,7 +6,7 @@ import time
 from tannenbaum_layout import init_pixels, init_buttons
 from tannenbaum_palettes import RED, GREEN, BLUE, BLACK
 
-pixels = init_pixels(brightness=0.2)
+pixels = init_pixels(brightness=1.0)
 btn_d5, btn_d6 = init_buttons()
 
 # --- Statische Farbtabelle (Tupel spart RAM) ---

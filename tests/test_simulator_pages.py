@@ -498,8 +498,8 @@ class TestSimulatorRuntime(unittest.TestCase):
     def test_example_1_sechs_leds(self):
         async def scenario(bridge):
             await asyncio.sleep(0.05)
-            # Initially 3 LEDs lit (CIE L* gamma-corrected at brightness=0.2), LEDs 3..5 off
-            self.assertEqual(bridge.leds[0], (8, 0, 0))
+            # Initially 3 LEDs lit (CIE L* gamma-corrected at brightness=1.0), LEDs 3..5 off
+            self.assertEqual(bridge.leds[0], (255, 0, 0))
             self.assertEqual(bridge.leds[3], (0, 0, 0))
 
             # Press D5 -> toggle to 6 LEDs
@@ -507,8 +507,8 @@ class TestSimulatorRuntime(unittest.TestCase):
             await asyncio.sleep(0.08)
             bridge.buttons["D5"] = False
             await asyncio.sleep(0.05)
-            self.assertEqual(bridge.leds[3], (8, 5, 0))
-            self.assertEqual(bridge.leds[5], (8, 0, 7))
+            self.assertEqual(bridge.leds[3], (255, 176, 0))
+            self.assertEqual(bridge.leds[5], (255, 0, 240))
 
             # Hold D6 -> blank all LEDs
             bridge.buttons["D6"] = True
@@ -519,8 +519,8 @@ class TestSimulatorRuntime(unittest.TestCase):
             # Release D6 -> restored
             bridge.buttons["D6"] = False
             await asyncio.sleep(0.05)
-            self.assertEqual(bridge.leds[0], (8, 0, 0))
-            self.assertEqual(bridge.leds[3], (8, 5, 0))
+            self.assertEqual(bridge.leds[0], (255, 0, 0))
+            self.assertEqual(bridge.leds[3], (255, 176, 0))
 
         bridge = self._run_sim(self.examples["ex1"], scenario)
         self.assertEqual(bridge.stderr, [])
@@ -548,7 +548,7 @@ class TestSimulatorRuntime(unittest.TestCase):
         async def scenario(bridge):
             await asyncio.sleep(0.04)
             # VSeg 0 (Zweig Unten 0..17) lit ICE_BLUE2, VSeg 1 (18..31) off
-            self.assertEqual(bridge.leds[0], (1, 3, 10))
+            self.assertEqual(bridge.leds[0], (3, 33, 240))
             self.assertEqual(bridge.leds[18], (0, 0, 0))
 
             # Press D6 -> advance to VSeg 1 (Zweig Mitte 18..31) LIGHT_GREEN
@@ -557,7 +557,7 @@ class TestSimulatorRuntime(unittest.TestCase):
             bridge.buttons["D6"] = False
             await asyncio.sleep(0.03)
             self.assertEqual(bridge.leds[0], (0, 0, 0))
-            self.assertEqual(bridge.leds[18], (3, 8, 3))
+            self.assertEqual(bridge.leds[18], (28, 176, 39))
 
         bridge = self._run_sim(self.examples["ex3"], scenario)
         self.assertEqual(bridge.stderr, [])

@@ -7,7 +7,7 @@ import neopixel
 from tannenbaum_layout import NUM_PIXELS, init_pixels
 from tannenbaum_palettes import RED, BLACK
 
-pixels = init_pixels(brightness=0.2, pixel_order=neopixel.GRB)
+pixels = init_pixels(brightness=1.0, pixel_order=neopixel.GRB)
 
 STEP_INTERVAL = 1.0  # 1 Sekunde pro Schritt
 

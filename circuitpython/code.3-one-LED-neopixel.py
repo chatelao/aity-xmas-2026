@@ -13,7 +13,7 @@ DEBOUNCE_S = 0.05
 pixels = neopixel.NeoPixel(
     board.D10,
     NUM_PIXELS,
-    brightness=0.2,
+    brightness=1.0,
     auto_write=False,
     pixel_order=neopixel.GRB,
 )
