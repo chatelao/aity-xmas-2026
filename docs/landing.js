@@ -338,16 +338,18 @@
     const mcuRp = fw.TARGET_MCUS.find((m) => m.id === "xiao_rp2040");
     const mcuEsp = fw.TARGET_MCUS.find((m) => m.id === "xiao_esp32c6");
 
-    let rp2040Url = fw.getRawRepoUrl(null, mcuRp.circuitpythonRepoFile);
-    let rp2040FileName = "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1.uf2";
-    let esp32c6Url = fw.getRawRepoUrl(null, mcuEsp.circuitpythonRepoFile);
+    let rp2040FileName = "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched.uf2";
+    let rp2040Url = `https://github.com/${fw.DEFAULT_REPO}/releases/latest/download/${rp2040FileName}`;
+    let esp32c6FileName = "adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1-patched.bin";
+    let esp32c6Url = `https://github.com/${fw.DEFAULT_REPO}/releases/latest/download/${esp32c6FileName}`;
     let latestReleaseData = null;
 
     if (linkRp2040Dl) linkRp2040Dl.href = rp2040Url;
     if (linkEspDl) linkEspDl.href = esp32c6Url;
 
     // Fetch latest release metadata asynchronously to upgrade links if available
-    fw.fetchLatestRelease()
+    const releasePromise = fw
+      .fetchLatestRelease()
       .then((data) => {
         latestReleaseData = data;
         if (releaseTagLabel && data.tagName) {
@@ -356,21 +358,29 @@
         if (data.baseFirmware?.xiao_rp2040?.downloadUrl) {
           rp2040Url = data.baseFirmware.xiao_rp2040.downloadUrl;
           rp2040FileName = data.baseFirmware.xiao_rp2040.fileName || rp2040FileName;
-          if (linkRp2040Dl) linkRp2040Dl.href = rp2040Url;
+          if (linkRp2040Dl) {
+            linkRp2040Dl.href = rp2040Url;
+            linkRp2040Dl.download = rp2040FileName;
+          }
         }
         if (data.baseFirmware?.xiao_esp32c6?.downloadUrl) {
           esp32c6Url = data.baseFirmware.xiao_esp32c6.downloadUrl;
-          if (linkEspDl) linkEspDl.href = esp32c6Url;
+          esp32c6FileName = data.baseFirmware.xiao_esp32c6.fileName || esp32c6FileName;
+          if (linkEspDl) {
+            linkEspDl.href = esp32c6Url;
+            linkEspDl.download = esp32c6FileName;
+          }
         }
         updateWoodReleaseZipLinks(data);
       })
       .catch(() => {
-        // Offline or API rate-limit: raw repo fallback remains active
+        // Offline or API rate-limit: releases/latest/download & staged Pages assets remain active
       });
 
     // Button 1: XIAO RP2040 (.uf2 direct write to RPI-RP2 drive or browser download)
     if (btnRp2040) {
       btnRp2040.addEventListener("click", async () => {
+        await releasePromise;
         if (typeof window.showDirectoryPicker === "function") {
           try {
             if (statusRp2040) {
@@ -382,17 +392,15 @@
             if (statusRp2040) {
               statusRp2040.textContent = `Lade ${rp2040FileName} und schreibe auf ${dirHandle.name}…`;
             }
-            const rawUrl = fw.getRawRepoUrl(null, mcuRp.circuitpythonRepoFile);
-            const res = await fetch(rawUrl);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const buf = await res.arrayBuffer();
-            const fileHandle = await dirHandle.getFileHandle(rp2040FileName, { create: true });
+            const fwResult = await fw.fetchBaseFirmwareBuffer("xiao_rp2040", latestReleaseData);
+            const targetName = fwResult.fileName || rp2040FileName;
+            const fileHandle = await dirHandle.getFileHandle(targetName, { create: true });
             const writable = await fileHandle.createWritable();
-            await writable.write(buf);
+            await writable.write(fwResult.buffer);
             await writable.close();
             if (statusRp2040) {
               statusRp2040.className = "flash-status-box is-ok";
-              statusRp2040.textContent = "✓ CircuitPython 10.3.1 erfolgreich auf RPI-RP2 übertragen! Board startet als CIRCUITPY neu.";
+              statusRp2040.textContent = `✓ ${targetName} erfolgreich auf RPI-RP2 übertragen! Board startet als CIRCUITPY neu.`;
             }
             return;
           } catch (err) {
@@ -405,7 +413,7 @@
           }
         }
 
-        // Universal fallback: trigger direct .uf2 download
+        // Universal fallback: trigger direct .uf2 download from latest release
         if (statusRp2040) {
           statusRp2040.hidden = false;
           statusRp2040.className = "flash-status-box is-ok";
@@ -432,11 +440,12 @@
     if (btnEsp32c6) {
       btnEsp32c6.addEventListener("click", async () => {
         if (isFlashingEsp) return;
+        await releasePromise;
         if (typeof navigator === "undefined" || !navigator.serial) {
           appendEspLog("WebSerial wird von diesem Browser nicht unterstützt (bitte Chrome/Edge nutzen). Starte .bin-Download…");
           const a = document.createElement("a");
           a.href = esp32c6Url;
-          a.download = "adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1.bin";
+          a.download = esp32c6FileName;
           document.body.appendChild(a);
           a.click();
           a.remove();
@@ -456,12 +465,9 @@
         }
 
         try {
-          const rawUrl = fw.getRawRepoUrl(null, mcuEsp.circuitpythonRepoFile);
-          appendEspLog(`Lade ${mcuEsp.circuitpythonLabel}…`);
-          const res = await fetch(rawUrl);
-          if (!res.ok) throw new Error(`Firmware konnte nicht geladen werden (HTTP ${res.status}).`);
-          const buf = await res.arrayBuffer();
-          const segments = [{ address: 0x0, data: new Uint8Array(buf) }];
+          appendEspLog(`Lade ${esp32c6FileName}…`);
+          const fwResult = await fw.fetchBaseFirmwareBuffer("xiao_esp32c6", latestReleaseData);
+          const segments = [{ address: 0x0, data: new Uint8Array(fwResult.buffer) }];
 
           await fw.flashEsp32WebSerial(segments, {
             eraseAll: Boolean(checkEspErase?.checked),

@@ -112,12 +112,17 @@
           break;
         }
         if (name.startsWith(mcu.circuitpythonPrefix)) {
-          baseFirmware[mcu.id] = {
-            fileName: name,
-            downloadUrl: url,
-            size: asset.size,
-            sizeLabel: formatBytes(asset.size),
-          };
+          const isPatched = /-patched\.(uf2|bin)$/i.test(name);
+          const existing = baseFirmware[mcu.id];
+          if (!existing || (isPatched && !existing.isPatched)) {
+            baseFirmware[mcu.id] = {
+              fileName: name,
+              downloadUrl: url,
+              size: asset.size,
+              sizeLabel: formatBytes(asset.size),
+              isPatched,
+            };
+          }
           matched = true;
           break;
         }
@@ -184,6 +189,96 @@
 
     const data = await response.json();
     return parseReleaseAssets(data);
+  }
+
+  async function fetchBaseFirmwareBuffer(mcuId, releaseData, options = {}) {
+    const doFetch = options.fetchFn || (typeof fetch === "function" ? fetch.bind(globalThis) : null);
+    if (!doFetch) {
+      throw new Error("Fetch API is not available in this environment.");
+    }
+    const mcu = TARGET_MCUS.find((m) => m.id === mcuId);
+    if (!mcu) {
+      throw new Error(`Unknown MCU target: ${mcuId}`);
+    }
+
+    const relAsset = releaseData?.baseFirmware?.[mcuId] || null;
+    const manifestUrl = options.manifestUrl || "assets/firmware/manifest.json";
+    let manifest = null;
+    try {
+      const mRes = await doFetch(manifestUrl);
+      if (mRes && mRes.ok) {
+        manifest = await mRes.json();
+      }
+    } catch (_e) {
+      // Manifest not staged (e.g. local dev without prepare_pages_assets.sh)
+    }
+
+    const staged = manifest?.[mcuId];
+    const stagedMatchesLatest =
+      Boolean(staged?.localPath) &&
+      (!releaseData?.tagName || !manifest?.tagName || manifest.tagName === releaseData.tagName);
+
+    if (stagedMatchesLatest) {
+      const res = await doFetch(staged.localPath);
+      if (res && res.ok) {
+        return {
+          buffer: await res.arrayBuffer(),
+          fileName: staged.fileName || relAsset?.fileName || mcu.circuitpythonRepoFile.split("/").pop(),
+          tagName: manifest?.tagName || releaseData?.tagName || "",
+          source: "pages-release",
+        };
+      }
+    }
+
+    if (relAsset?.downloadUrl) {
+      try {
+        const res = await doFetch(relAsset.downloadUrl);
+        if (res && res.ok) {
+          return {
+            buffer: await res.arrayBuffer(),
+            fileName: relAsset.fileName,
+            tagName: releaseData?.tagName || "",
+            source: "release",
+          };
+        }
+      } catch (_e) {
+        // Browser CORS may block direct fetch() of github.com/releases/download/*
+      }
+    }
+
+    if (staged?.localPath) {
+      const res = await doFetch(staged.localPath);
+      if (res && res.ok) {
+        return {
+          buffer: await res.arrayBuffer(),
+          fileName: staged.fileName,
+          tagName: manifest?.tagName || "",
+          source: "pages-release",
+        };
+      }
+    }
+
+    if (relAsset?.downloadUrl && !options.allowUnpatchedFallback) {
+      const err = new Error(
+        `Gepatchte Release-Firmware (${relAsset.fileName}) konnte nicht direkt geladen werden. Bitte über den Download-Link herunterladen.`
+      );
+      err.code = "RELEASE_FETCH_FAILED";
+      err.downloadUrl = relAsset.downloadUrl;
+      err.fileName = relAsset.fileName;
+      throw err;
+    }
+
+    const rawUrl = getRawRepoUrl(null, mcu.circuitpythonRepoFile);
+    const res = await doFetch(rawUrl);
+    if (!res || !res.ok) {
+      throw new Error(`Firmware konnte nicht geladen werden (HTTP ${res?.status || "unknown"}).`);
+    }
+    return {
+      buffer: await res.arrayBuffer(),
+      fileName: mcu.circuitpythonRepoFile.split("/").pop(),
+      tagName: "",
+      source: "raw-repo",
+    };
   }
 
   async function buildLocalLibPayloads(fetchFn, pyLibs) {
@@ -437,6 +532,7 @@
     formatBytes,
     parseReleaseAssets,
     fetchLatestRelease,
+    fetchBaseFirmwareBuffer,
     buildLocalLibPayloads,
     installLibsToDirectory,
     buildCaptivePortalPayloads,

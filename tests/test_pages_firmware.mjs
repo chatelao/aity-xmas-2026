@@ -119,4 +119,54 @@ assert.ok(writtenFiles.get("code.py").includes("AP_SSID"));
 assert.equal(new Uint8Array(writtenFiles.get("web_ui.html.gz"))[0], 0x1f);
 assert.equal(new Uint8Array(writtenFiles.get("web_ui.html.gz"))[1], 0x8b);
 
+// 6. Verify parseReleaseAssets prefers -patched.uf2 / -patched.bin over unpatched base firmware
+const mixedRelease = fw.parseReleaseAssets({
+  tag_name: "v2.0.1",
+  assets: [
+    { name: "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1.uf2", browser_download_url: "https://example.com/unpatched.uf2", size: 1900000 },
+    { name: "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched.uf2", browser_download_url: "https://example.com/patched.uf2", size: 1950000 },
+    { name: "adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1-patched.bin", browser_download_url: "https://example.com/patched.bin", size: 2100000 },
+    { name: "adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1.bin", browser_download_url: "https://example.com/unpatched.bin", size: 2045000 },
+  ],
+});
+assert.equal(mixedRelease.baseFirmware.xiao_rp2040.fileName, "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched.uf2");
+assert.equal(mixedRelease.baseFirmware.xiao_rp2040.isPatched, true);
+assert.equal(mixedRelease.baseFirmware.xiao_esp32c6.fileName, "adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1-patched.bin");
+assert.equal(mixedRelease.baseFirmware.xiao_esp32c6.isPatched, true);
+
+// 7. Verify fetchBaseFirmwareBuffer uses staged manifest when tag matches, and never silently downgrades to unpatched raw repo
+const manifestRes = await fw.fetchBaseFirmwareBuffer("xiao_rp2040", mixedRelease, {
+  fetchFn: async (url) => {
+    if (url === "assets/firmware/manifest.json") {
+      return {
+        ok: true,
+        json: async () => ({
+          tagName: "v2.0.1",
+          xiao_rp2040: {
+            fileName: "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched.uf2",
+            localPath: "assets/firmware/adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched.uf2",
+          },
+        }),
+      };
+    }
+    if (url === "assets/firmware/adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched.uf2") {
+      return { ok: true, arrayBuffer: async () => new Uint8Array([9, 8, 7]).buffer };
+    }
+    throw new Error(`Unexpected fetch URL: ${url}`);
+  },
+});
+assert.equal(manifestRes.source, "pages-release");
+assert.equal(manifestRes.fileName, "adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched.uf2");
+assert.equal(manifestRes.buffer.byteLength, 3);
+
+await assert.rejects(
+  () =>
+    fw.fetchBaseFirmwareBuffer("xiao_esp32c6", mixedRelease, {
+      fetchFn: async () => {
+        throw new Error("CORS blocked");
+      },
+    }),
+  (err) => err.code === "RELEASE_FETCH_FAILED"
+);
+
 console.log("[PASS] GitHub Pages Web UI firmware/package installer verified!");

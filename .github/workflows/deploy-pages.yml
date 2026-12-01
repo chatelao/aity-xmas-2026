@@ -11,6 +11,16 @@ on:
       - "cutout_patterns/**"
       - "circuitpython/docs/*.pdf"
       - ".github/workflows/deploy-pages.yml"
+  release:
+    types:
+      - published
+      - released
+      - edited
+  workflow_run:
+    workflows:
+      - "Build Patched CircuitPython Firmwares"
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
@@ -24,6 +34,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -32,6 +43,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Stage static assets for GitHub Pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUIRE_RELEASE_FIRMWARE: "1"
         run: ./scripts/prepare_pages_assets.sh
       - name: Setup Pages
         uses: actions/configure-pages@v5

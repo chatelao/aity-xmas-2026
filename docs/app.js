@@ -1058,13 +1058,15 @@
     if (btnFlashCpWebSerial) {
       btnFlashCpWebSerial.addEventListener("click", () => {
         const mcu = window.XmasFirmware.TARGET_MCUS.find((m) => m.id === "xiao_esp32c6");
-        const rawUrl = window.XmasFirmware.getRawRepoUrl(null, mcu.circuitpythonRepoFile);
+        const relAsset = releaseState.data?.baseFirmware?.xiao_esp32c6 || null;
+        const label = relAsset?.fileName || mcu.circuitpythonLabel;
         runWebSerialFlash(async () => {
-          const res = await fetch(rawUrl);
-          if (!res.ok) throw new Error(`Failed to fetch base firmware (HTTP ${res.status}).`);
-          const buf = await res.arrayBuffer();
-          return [{ address: 0x0, data: new Uint8Array(buf) }];
-        }, mcu.circuitpythonLabel);
+          const fwResult = await window.XmasFirmware.fetchBaseFirmwareBuffer(
+            "xiao_esp32c6",
+            releaseState.data
+          );
+          return [{ address: 0x0, data: new Uint8Array(fwResult.buffer) }];
+        }, label);
       });
     }
     if (btnFlashFileWebSerial && webSerialFileInput) {

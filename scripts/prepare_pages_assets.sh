@@ -9,7 +9,8 @@ mkdir -p \
   "${ASSETS_DIR}/pdfs" \
   "${ASSETS_DIR}/cutout/svg" \
   "${ASSETS_DIR}/cutout/pdfs" \
-  "${ASSETS_DIR}/cutout/laser_stencils"
+  "${ASSETS_DIR}/cutout/laser_stencils" \
+  "${ASSETS_DIR}/firmware"
 
 # 1. KiCad 3D PCB renders
 cp -f "${ROOT_DIR}/kicad/images/aity-xmas-tree-2026-3D_Top.png" "${ASSETS_DIR}/pcb/"
@@ -28,5 +29,80 @@ cp -f "${ROOT_DIR}/circuitpython/docs/animation_planner_a4.pdf" "${ASSETS_DIR}/p
 cp -f "${ROOT_DIR}/cutout_patterns/svg/"*.svg "${ASSETS_DIR}/cutout/svg/"
 cp -f "${ROOT_DIR}/cutout_patterns/tree_cutout_a4_"*.pdf "${ASSETS_DIR}/cutout/pdfs/"
 cp -rf "${ROOT_DIR}/cutout_patterns/laser_stencils/"* "${ASSETS_DIR}/cutout/laser_stencils/"
+
+# 4. Latest patched CircuitPython firmwares from GitHub Releases (same-origin for browser fetch/WebSerial)
+ASSETS_DIR="${ASSETS_DIR}" python3 - <<'PY'
+import json
+import os
+import sys
+import urllib.request
+
+assets_dir = os.environ["ASSETS_DIR"]
+fw_dir = os.path.join(assets_dir, "firmware")
+repo = os.environ.get("GITHUB_REPOSITORY", "chatelao/aity-xmas-2026")
+token = os.environ.get("GITHUB_TOKEN", "")
+require_fw = os.environ.get("REQUIRE_RELEASE_FIRMWARE", "0") == "1"
+
+headers = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "aity-xmas-2026-pages-prep",
+}
+if token:
+    headers["Authorization"] = f"Bearer {token}"
+
+api_url = f"https://api.github.com/repos/{repo}/releases/latest"
+try:
+    req = urllib.request.Request(api_url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        release = json.loads(resp.read().decode("utf-8"))
+except Exception as exc:
+    msg = f"Warning: could not fetch latest release metadata from {api_url}: {exc}"
+    if require_fw:
+        print(msg, file=sys.stderr)
+        sys.exit(1)
+    print(msg, file=sys.stderr)
+    sys.exit(0)
+
+tag = release.get("tag_name", "")
+targets = {
+    "xiao_rp2040": ("adafruit-circuitpython-seeeduino_xiao_rp2040-", "-patched.uf2"),
+    "xiao_esp32c6": ("adafruit-circuitpython-seeed_xiao_esp32c6-", "-patched.bin"),
+}
+manifest = {"tagName": tag}
+
+for mcu_id, (prefix, suffix) in targets.items():
+    matches = [
+        a for a in release.get("assets", [])
+        if a.get("name", "").startswith(prefix) and a.get("name", "").endswith(suffix)
+    ]
+    if not matches:
+        print(f"Warning: no patched asset found for {mcu_id} in release {tag}", file=sys.stderr)
+        continue
+    asset = matches[0]
+    name = asset["name"]
+    dl_url = asset["browser_download_url"]
+    dest = os.path.join(fw_dir, name)
+    try:
+        dl_req = urllib.request.Request(dl_url, headers={"User-Agent": "aity-xmas-2026-pages-prep"})
+        with urllib.request.urlopen(dl_req, timeout=60) as resp, open(dest, "wb") as out:
+            out.write(resp.read())
+        manifest[mcu_id] = {
+            "fileName": name,
+            "localPath": f"assets/firmware/{name}",
+            "size": os.path.getsize(dest),
+        }
+        print(f"Staged release {tag} firmware for {mcu_id}: {name}")
+    except Exception as exc:
+        msg = f"Warning: failed to download {dl_url}: {exc}"
+        if require_fw:
+            print(msg, file=sys.stderr)
+            sys.exit(1)
+        print(msg, file=sys.stderr)
+
+if len(manifest) > 1:
+    with open(os.path.join(fw_dir, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+        f.write("\n")
+PY
 
 echo "Staged GitHub Pages assets into ${ASSETS_DIR}"
