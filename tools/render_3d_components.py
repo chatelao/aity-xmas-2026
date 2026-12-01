@@ -176,12 +176,31 @@ def make_button_sprite(px_per_mm: float) -> Image.Image:
     return img.resize((w // ss, h // ss), Image.Resampling.LANCZOS)
 
 
+def apply_enig_gold(im: Image.Image) -> Image.Image:
+    """Recolor KiCad's neutral silver/gray exposed-pad pixels to authentic ENIG gold."""
+    out = im.copy()
+    px = out.load()
+    w, h = out.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            # Exposed metal pads in KiBot render_3d are neutral gray (~200..243),
+            # whereas white silkscreen is >=245 and soldermask is warm dark brown.
+            if abs(r - g) <= 4 and abs(g - b) <= 4 and 195 <= r <= 243:
+                t = r / 231.0
+                gr = min(255, int(round(226 * t)))
+                gg = min(255, int(round(182 * t)))
+                gb = min(255, int(round(78 * t)))
+                px[x, y] = (gr, gg, gb, a)
+    return out
+
+
 def main() -> None:
     bbox_mm, leds, buttons = parse_pcb(PCB_PATH)
     x_min, y_min, x_max, y_max = bbox_mm
 
     # --- Front (Top) ---
-    top_im = Image.open(TOP_PNG).convert("RGBA")
+    top_im = apply_enig_gold(Image.open(TOP_PNG).convert("RGBA"))
     px0, py0, px1, py1 = detect_px_bbox(top_im)
     sx = (px1 - px0) / (x_max - x_min)
     sy = (py1 - py0) / (y_max - y_min)
@@ -194,10 +213,10 @@ def main() -> None:
         spr = led_base.rotate(rot, resample=Image.Resampling.BICUBIC, expand=True)
         top_im.alpha_composite(spr, (int(round(cx - spr.width / 2)), int(round(cy - spr.height / 2))))
     top_im.convert("RGB").save(TOP_PNG, optimize=True)
-    print(f"Updated {TOP_PNG} with {len(leds)} 3D LEDs")
+    print(f"Updated {TOP_PNG} with ENIG gold + {len(leds)} 3D LEDs")
 
     # --- Back (Bottom: X mirrored) ---
-    bot_im = Image.open(BOT_PNG).convert("RGBA")
+    bot_im = apply_enig_gold(Image.open(BOT_PNG).convert("RGBA"))
     bpx0, bpy0, bpx1, bpy1 = detect_px_bbox(bot_im)
     bsx = (bpx1 - bpx0) / (x_max - x_min)
     bsy = (bpy1 - bpy0) / (y_max - y_min)
@@ -211,7 +230,7 @@ def main() -> None:
         spr = btn_base.rotate(-rot, resample=Image.Resampling.BICUBIC, expand=True)
         bot_im.alpha_composite(spr, (int(round(cx - spr.width / 2)), int(round(cy - spr.height / 2))))
     bot_im.convert("RGB").save(BOT_PNG, optimize=True)
-    print(f"Updated {BOT_PNG} with {len(buttons)} JLCPCB TS-1187A buttons")
+    print(f"Updated {BOT_PNG} with ENIG gold + {len(buttons)} JLCPCB TS-1187A buttons")
 
 
 if __name__ == "__main__":
