@@ -53,8 +53,8 @@ jobs:
           INCLUDE_WEB_UI: ${{ inputs.include_web_ui }}
         run: |
           set -euo pipefail
-          rm -rf staging dist
-          mkdir -p staging/lib staging/default dist
+          rm -rf staging staging-rp2040 dist
+          mkdir -p staging/lib staging/default staging-rp2040/lib staging-rp2040/default dist
 
           # Root board scripts (skip desktop PDF generators and host unit tests by default)
           for f in circuitpython/*.py; do
@@ -64,20 +64,32 @@ jobs:
               [[ "$base" == test_*.py ]] && continue
             fi
             cp "$f" "staging/$base"
+            # Exclude ESP32-C6-only (Wi-Fi/ESP-NOW) and optional test scripts from XIAO RP2040
+            case "$base" in
+              code.portal.py|code.10-show.py|code.test-gamma.py) continue ;;
+            esac
+            cp "$f" "staging-rp2040/$base"
           done
 
           # Place libraries directly in /lib so CircuitPython imports resolve out-of-the-box
           cp circuitpython/default/lib/*.mpy staging/lib/
           cp circuitpython/lib/*.py staging/lib/
+          cp circuitpython/default/lib/*.mpy staging-rp2040/lib/
+          cp circuitpython/lib/*.py staging-rp2040/lib/
 
           # Keep diagnostic default/code.py accessible
           cp circuitpython/default/code.py staging/default/code.py
+          cp circuitpython/default/code.py staging-rp2040/default/code.py
 
-          # Include web_ui.html.gz by default (empty on push/PR, 'true' on dispatch)
+          # Include web_ui.html.gz for ESP32-C6 by default (empty on push/PR, 'true' on dispatch)
           if [[ "${INCLUDE_WEB_UI}" != "false" && -f circuitpython/web_ui.html.gz ]]; then
             cp circuitpython/web_ui.html.gz staging/web_ui.html.gz
           fi
 
+          echo "=== RP2040 staging ==="
+          find staging-rp2040 -type f | sort
+          du -sh staging-rp2040
+          echo "=== ESP32-C6 staging ==="
           find staging -type f | sort
           du -sh staging
 
@@ -134,12 +146,16 @@ jobs:
               )
               fw_blocks.append((target_addr, blk[32:32+payload_size], fam_id))
 
-          rp_fat_data = build_fat12_image("dist/rp2040.fat", RP2040_FATFS_SIZE, "staging")
+          rp_fat_data = build_fat12_image("dist/rp2040.fat", RP2040_FATFS_SIZE, "staging-rp2040")
           os.remove("dist/rp2040.fat")
+
+          # Omit trailing all-zero 4 KB flash sectors so the .uf2 stays compact for XIAO RP2040
+          last_nz = next((i for i in range(len(rp_fat_data) - 1, -1, -1) if rp_fat_data[i] != 0), 0)
+          rp_fat_used_end = min(len(rp_fat_data), ((last_nz + 4096) // 4096) * 4096)
 
           fs_blocks = [
               (RP2040_FATFS_START + off, rp_fat_data[off:off+256], RP2040_FAMILY_ID)
-              for off in range(0, len(rp_fat_data), 256)
+              for off in range(0, rp_fat_used_end, 256)
           ]
           all_blocks = fw_blocks + fs_blocks
           total_blocks = len(all_blocks)
@@ -158,7 +174,10 @@ jobs:
                       fam_id,
                   )
                   out.write(header + payload + b"\x00" * (476 - len(payload)) + struct.pack("<I", UF2_MAGIC_END))
-          print(f"Built {rp_out}: {total_blocks} UF2 blocks ({os.path.getsize(rp_out):,} bytes)")
+          print(
+              f"Built {rp_out}: {total_blocks} UF2 blocks "
+              f"(FATFS used {rp_fat_used_end:,}/{len(rp_fat_data):,} bytes, {os.path.getsize(rp_out):,} bytes total)"
+          )
 
           # --- 2. Patch XIAO ESP32-C6 (.bin) ---
           esp_candidates = sorted(glob.glob("circuitpython/adafruit-circuitpython-seeed_xiao_esp32c6-*.bin"))
@@ -203,7 +222,10 @@ jobs:
           python3 - <<'PY'
           import glob, py_compile, struct, subprocess
 
-          for py_file in sorted(glob.glob("staging/**/*.py", recursive=True)):
+          for py_file in sorted(
+              set(glob.glob("staging/**/*.py", recursive=True))
+              | set(glob.glob("staging-rp2040/**/*.py", recursive=True))
+          ):
               py_compile.compile(py_file, doraise=True)
 
           rp_uf2 = sorted(glob.glob("dist/*xiao_rp2040*-patched.uf2"))[0]
