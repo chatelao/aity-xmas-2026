@@ -466,19 +466,19 @@ def build_html(edition: str) -> str:
           <div class="track-num">WEG A · SEITE 7</div>
           <h4>Zero-Install (Browser)</h4>
           <p><strong>Ideal für:</strong> Schul-PCs, Chromebooks oder den Sofort-Start in 10 Sekunden.</p>
-          <p><strong>Tools:</strong><br/>• Online-Simulator<br/>• <code>code.circuitpython.org</code></p>
+          <p><strong>Tools:</strong><br/>• <a class="ext-link" href="{esc(URLS['simulator'])}">Online-Simulator ↗</a><br/>• <a class="ext-link" href="{esc(URLS['web_editor'])}"><code>code.circuitpython.org</code> ↗</a></p>
         </div>
         <div class="card card-accent-green">
           <div class="track-num">WEG B · SEITE 8</div>
           <h4>Desktop-IDE (Offline)</h4>
           <p><strong>Ideal für:</strong> Zuhause &amp; Schritt-für-Schritt-Lernen ohne Internet.</p>
-          <p><strong>Tool:</strong><br/>• {ide_badge} <strong>{ide_name}</strong></p>
+          <p><strong>Tool:</strong><br/>• {ide_badge} <a class="ext-link" href="{esc(URLS['thonny'] if is_pro else URLS['mu'])}"><strong>{ide_name}</strong> ↗</a></p>
         </div>
         <div class="card card-accent-blue">
           <div class="track-num">WEG C · SEITE 9</div>
           <h4>Blöcke (MakeCode)</h4>
           <p><strong>Ideal für:</strong> Jüngere Kids &amp; Micro:bit-Fans.</p>
-          <p><strong>Tools:</strong><br/>• <code>pxt-maker/#editor</code><br/>• Bunte Drag-&amp;-Drop-Blöcke</p>
+          <p><strong>Tools:</strong><br/>• <a class="ext-link" href="{esc(URLS['makecode'])}"><code>pxt-maker/#editor</code> ↗</a><br/>• Bunte Drag-&amp;-Drop-Blöcke</p>
         </div>
       </div>
 
@@ -486,10 +486,10 @@ def build_html(edition: str) -> str:
       <table class="data-tbl">
         <thead><tr><th>Deine Situation</th><th>Empfohlener Weg</th><th>Siehe</th></tr></thead>
         <tbody>
-          <tr><td>Ich habe gerade keinen Baum angesteckt</td><td>Browser-Simulator (Pyodide)</td><td>Seite 7</td></tr>
-          <tr><td>Ich darf auf diesem PC nichts installieren</td><td><code>code.circuitpython.org</code> in Chrome/Edge</td><td>Seite 7</td></tr>
-          <tr><td>Ich möchte ein festes Programm auf meinem PC nutzen</td><td><strong>{ide_name}</strong> (kostenlos für Win/Mac/Linux)</td><td>Seite 8</td></tr>
-          <tr><td>Ich klicke lieber Blöcke zusammen statt zu tippen</td><td>MakeCode Blockly (<code>pxt-maker</code>)</td><td>Seite 9</td></tr>
+          <tr><td>Ich habe gerade keinen Baum angesteckt</td><td><a class="ext-link" href="{esc(URLS['simulator'])}">Browser-Simulator (Pyodide) ↗</a></td><td>Seite 7</td></tr>
+          <tr><td>Ich darf auf diesem PC nichts installieren</td><td><a class="ext-link" href="{esc(URLS['web_editor'])}"><code>code.circuitpython.org</code> ↗</a> in Chrome/Edge</td><td>Seite 7</td></tr>
+          <tr><td>Ich möchte ein festes Programm auf meinem PC nutzen</td><td><a class="ext-link" href="{esc(URLS['thonny'] if is_pro else URLS['mu'])}"><strong>{ide_name}</strong> ↗</a> (kostenlos für Win/Mac/Linux)</td><td>Seite 8</td></tr>
+          <tr><td>Ich klicke lieber Blöcke zusammen statt zu tippen</td><td><a class="ext-link" href="{esc(URLS['makecode'])}">MakeCode Blockly (<code>pxt-maker</code>) ↗</a></td><td>Seite 9</td></tr>
         </tbody>
       </table>
       {f}
@@ -1106,6 +1106,12 @@ while True:
   a {{
     color: #1B4332;
     text-decoration: none;
+  }}
+  a.ext-link {{
+    color: #166534;
+    text-decoration: underline;
+    text-decoration-color: #2EA043;
+    font-weight: 600;
   }}
 
   .page {{
