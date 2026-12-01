@@ -309,29 +309,19 @@ jobs:
           ESP_BIN="$(ls dist/*xiao_esp32c6*-patched.bin)"
           EMU_BIN="$(find /tmp/esp-emu -type f -name "esp-emu" | head -n1)"
           echo "Using esp-emu binary: $EMU_BIN"
-          "$EMU_BIN" --help
-
-          FLASH_FLAG="--flash"
-          if ! "$EMU_BIN" --help | grep -q -- "--flash"; then
-            if "$EMU_BIN" --help | grep -q -- "--flash-image"; then
-              FLASH_FLAG="--flash-image"
-            else
-              FLASH_FLAG=""
-            fi
-          fi
 
           set +e
-          if [[ -n "$FLASH_FLAG" ]]; then
-            timeout 20s "$EMU_BIN" --chip esp32c6 "$FLASH_FLAG" "$ESP_BIN" > /tmp/esp32c6_emu.log 2>&1
-          else
-            timeout 20s "$EMU_BIN" --chip esp32c6 "$ESP_BIN" > /tmp/esp32c6_emu.log 2>&1
-          fi
+          "$EMU_BIN" \
+            --chip esp32c6 \
+            --firmware "$ESP_BIN" \
+            --console uart0 \
+            --timeout 15s > /tmp/esp32c6_emu.log 2>&1
           RC=$?
           set -e
 
           cat /tmp/esp32c6_emu.log
-          if [[ "$RC" -ne 124 && "$RC" -ne 0 ]]; then
-            echo "Tier 2b FAIL: esp-emu exited unexpectedly with code $RC"
+          if [[ "$RC" -ne 0 ]]; then
+            echo "Tier 2b FAIL: esp-emu exited with code $RC"
             exit 1
           fi
           if grep -iq -e "Guru Meditation Error" -e "Traceback (most recent call last)" -e "assert failed" /tmp/esp32c6_emu.log; then
