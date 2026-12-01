@@ -414,9 +414,18 @@
 
   // Populate Examples
   const examples = window.XMAS_EXAMPLES || [];
+  const EXAMPLE_HASH_ALIASES = {
+    "99": "unified",
+    ex99: "unified",
+    "99-unified": "unified",
+    "code.99-unified": "unified",
+    "code.99-unified.py": "unified",
+  };
   function getExampleFromHash() {
-    const hashId = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
-    return examples.find((e) => e.id === hashId) || null;
+    const rawId = decodeURIComponent((window.location.hash || "").replace(/^#/, ""));
+    const lower = rawId.toLowerCase();
+    const resolvedId = EXAMPLE_HASH_ALIASES[lower] || rawId;
+    return examples.find((e) => e.id === resolvedId) || examples.find((e) => e.id.toLowerCase() === lower) || null;
   }
   let currentExample = getExampleFromHash() || examples[5] || examples[0]; // Default to 5: Maximal
 
@@ -569,8 +578,11 @@
 
   window.addEventListener("hashchange", () => {
     const ex = getExampleFromHash();
-    if (ex && ex.id !== currentExample?.id) {
-      loadExample(ex.id, true, false);
+    if (!ex) return;
+    if (ex.id !== currentExample?.id) {
+      loadExample(ex.id, true, true);
+    } else if (!isModeHash(window.location.hash) && window.location.hash !== `#${encodeURIComponent(ex.id)}`) {
+      history.replaceState(null, "", `#${encodeURIComponent(ex.id)}`);
     }
   });
 

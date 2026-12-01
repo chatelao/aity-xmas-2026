@@ -10,9 +10,8 @@
     const queryMode = searchParams.get("mode");
 
     const isSimHash =
-      /^ex\d+$/i.test(hash) ||
+      /^(ex\d+|99|99-unified|code\.99-unified(?:\.py)?|unified)$/i.test(hash) ||
       hash === "default" ||
-      hash === "unified" ||
       hash === "single" ||
       hash === "show" ||
       hash.startsWith("show&") ||

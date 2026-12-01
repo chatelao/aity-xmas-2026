@@ -169,6 +169,22 @@ class TestPagesStructure(unittest.TestCase):
             )
             self.assertEqual(res.returncode, 0, f"JS syntax error in {name}: {res.stderr}")
 
+    def test_unified_99_permalink_support(self):
+        index_html = (DOCS / "index.html").read_text(encoding="utf-8")
+        landing_js = (DOCS / "landing.js").read_text(encoding="utf-8")
+        app_js = (DOCS / "app.js").read_text(encoding="utf-8")
+        examples_js = (DOCS / "examples.js").read_text(encoding="utf-8")
+
+        self.assertIn('href="simulator.html#unified"', index_html)
+        self.assertIn('"id": "unified"', examples_js)
+        self.assertIn('"file": "circuitpython/code.99-unified.py"', examples_js)
+
+        for alias in ("unified", "99", "ex99", "99-unified", "code.99-unified", "code.99-unified.py"):
+            self.assertIn(alias, app_js, f"Missing alias {alias} in docs/app.js")
+
+        for source_name, source in (("docs/index.html", index_html), ("docs/landing.js", landing_js)):
+            self.assertIn("code\\.99-unified", source, f"Missing .99. deep-link pattern in {source_name}")
+
     def test_firmware_release_parser_and_fetch(self):
         node_script = """
         const assert = require('assert');

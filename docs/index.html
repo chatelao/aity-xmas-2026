@@ -17,9 +17,8 @@
       var s = window.location.search || "";
       var qMode = new URLSearchParams(s).get("mode");
       if (
-        /^ex\d+$/i.test(h) ||
+        /^(ex\d+|99|99-unified|code\.99-unified(?:\.py)?|unified)$/i.test(h) ||
         h === "default" ||
-        h === "unified" ||
         h === "single" ||
         h === "show" ||
         h.indexOf("show&") === 0 ||
