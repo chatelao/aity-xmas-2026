@@ -185,6 +185,17 @@ class TestPagesStructure(unittest.TestCase):
         for source_name, source in (("docs/index.html", index_html), ("docs/landing.js", landing_js)):
             self.assertIn("code\\.99-unified", source, f"Missing .99. deep-link pattern in {source_name}")
 
+    def test_unified_99_is_default_code_py(self):
+        default_code = (ROOT / "circuitpython" / "code.py").read_text(encoding="utf-8")
+        unified_code = (ROOT / "circuitpython" / "code.99-unified.py").read_text(encoding="utf-8")
+        self.assertEqual(
+            default_code,
+            unified_code,
+            "circuitpython/code.py must match circuitpython/code.99-unified.py",
+        )
+        app_js = (DOCS / "app.js").read_text(encoding="utf-8")
+        self.assertIn('examples.find((e) => e.id === "unified")', app_js)
+
     def test_firmware_release_parser_and_fetch(self):
         node_script = """
         const assert = require('assert');

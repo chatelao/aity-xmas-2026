@@ -427,7 +427,7 @@
     const resolvedId = EXAMPLE_HASH_ALIASES[lower] || rawId;
     return examples.find((e) => e.id === resolvedId) || examples.find((e) => e.id.toLowerCase() === lower) || null;
   }
-  let currentExample = getExampleFromHash() || examples[5] || examples[0]; // Default to 5: Maximal
+  let currentExample = getExampleFromHash() || examples.find((e) => e.id === "unified") || examples[5] || examples[0]; // Default to 99: Unified
 
   for (const ex of examples) {
     const opt = document.createElement("option");

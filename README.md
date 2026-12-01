@@ -118,5 +118,5 @@ while True:
 ## Schnellstart
 
 1. CircuitPython installieren (siehe [HOWTO_RP2040.md](HOWTO_RP2040.md) oder [HOWTO_ESP32-C6.md](HOWTO_ESP32-C6.md)) — oder direkt über die **GitHub-Pages-Weboberfläche** flashen.
-2. `neopixel.mpy` (aus `circuitpython/default/lib/`) in den Ordner `lib/` auf dem Board kopieren.
-3. Das gewünschte Skript (z. B. `circuitpython/code.py`, `circuitpython/code.99-unified.py` oder `circuitpython/code.portal.py`) als `code.py` auf dem Board speichern.
+2. `neopixel.mpy` (aus `circuitpython/default/lib/`) sowie `tannenbaum_layout.py` und `tannenbaum_palettes.py` (aus `circuitpython/lib/`) in den Ordner `lib/` auf dem Board kopieren.
+3. Das gewünschte Skript (standardmässig `circuitpython/code.py` = `circuitpython/code.99-unified.py`, oder z. B. `circuitpython/code.portal.py`) als `code.py` auf dem Board speichern.

@@ -43,10 +43,10 @@ Because the Standard (RP2040) has native USB support, the Standard (XIAO RP2040)
 1. Open **File Explorer** (Windows), **Finder** (macOS), or your Linux file manager.
 2. Navigate to the **`CIRCUITPY`** drive.
 3. **Upload the code:**
-   - Copy `circuitpython/default/code.py` (or your customized script) directly to the root of the `CIRCUITPY` drive as `code.py`.
+   - Copy `circuitpython/code.py` (which is `code.99-unified.py`, or your customized script) directly to the root of the `CIRCUITPY` drive as `code.py`.
 4. **Upload required libraries:**
    - On the `CIRCUITPY` drive, create a folder named `lib` if it does not already exist.
-   - Copy `neopixel.mpy` (located in `circuitpython/default/lib/`) into the `CIRCUITPY/lib/` folder.
+   - Copy `neopixel.mpy` (located in `circuitpython/default/lib/`) as well as `tannenbaum_layout.py` and `tannenbaum_palettes.py` (located in `circuitpython/lib/`) into the `CIRCUITPY/lib/` folder.
 5. As soon as you save or copy `code.py`, CircuitPython automatically restarts and runs the script!
 
 ---

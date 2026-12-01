@@ -83,8 +83,8 @@ To activate Web Workflow over your local network, CircuitPython needs Wi-Fi cred
 2. Log in by entering the password you defined for `CIRCUITPY_WEB_API_PASSWORD` (leave the username blank).
 3. Click **File Browser**:
    - You can view the file structure of the board.
-   - Click **Browse...** to upload `code.py` directly to the root.
-   - Create a directory named `lib/` and upload `circuitpython/default/lib/neopixel.mpy`.
+   - Click **Browse...** to upload `circuitpython/code.py` (which is `code.99-unified.py`) directly to the root as `code.py`.
+   - Create a directory named `lib/` and upload `circuitpython/default/lib/neopixel.mpy`, `circuitpython/lib/tannenbaum_layout.py`, and `circuitpython/lib/tannenbaum_palettes.py`.
    - Click **Edit** next to `code.py` to modify and save code directly in the browser.
 4. Alternatively, open [https://code.circuitpython.org/](https://code.circuitpython.org/), select **Connect -> WiFi**, and manage your code with full syntax highlighting.
 
