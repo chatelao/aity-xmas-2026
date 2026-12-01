@@ -293,7 +293,7 @@
       bottom: {
         src: "assets/pcb/aity-xmas-tree-2026-3D_Bottom.png",
         alt: "AITY Weihnachtsbaum 2026 PCB — Rückseite (B.Cu)",
-        caption: "Rückseite (B.Cu): Um 180° gedrehter Seeed Studio XIAO (USB-C nach oben), magnetischer SMD-Buzzer (LS101) & Berner Workshop-Widmung.",
+        caption: "Rückseite (B.Cu): Um 180° gedrehter Seeed Studio XIAO (USB-C nach oben) & Berner Workshop-Widmung.",
       },
     };
 

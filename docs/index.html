@@ -69,7 +69,7 @@
         <p class="hero-eyebrow">OPEN HARDWARE · CIRCUITPYTHON · MAKECODE · ESP-NOW SCHWARM</p>
         <h1 id="hero-title">AITY Weihnachtsbaum 2026 — Vom 10-cm-Platinenbaum bis zur synchronisierten 720-LED-Lichtshow</h1>
         <p class="hero-lead">
-          Ein programmierbares Weihnachtsbaum-Ökosystem für <strong>Seeed Studio XIAO RP2040</strong> und <strong>XIAO ESP32-C6</strong> mit 60 kalibrierten RGB-LEDs, Piezo-Synthesizer, Tastern und vergoldeten Touch-Christbaumkugeln — entwickelt für Jugend-Workshops in Bern, Maker und festliche Lichtinstallationen.
+          Ein programmierbares Weihnachtsbaum-Ökosystem für <strong>Seeed Studio XIAO RP2040</strong> und <strong>XIAO ESP32-C6</strong> mit 60 kalibrierten RGB-LEDs, Tastern und vergoldeten Touch-Christbaumkugeln — entwickelt für Jugend-Workshops in Bern, Maker und festliche Lichtinstallationen.
         </p>
 
         <div class="hero-actions">
@@ -198,11 +198,11 @@
 
             <li class="spec-item">
               <div class="spec-item-head">
-                <span class="spec-item-title">Piezo-Synthesizer &amp; WLAN Captive Portal</span>
-                <span class="spec-item-pin">board.D0 (A0) · Wi-Fi / ESP-NOW</span>
+                <span class="spec-item-title">WLAN Captive Portal &amp; ESP-NOW</span>
+                <span class="spec-item-pin">Wi-Fi / ESP-NOW (ESP32-C6)</span>
               </div>
               <p>
-                Magnetischer SMD-Buzzer (<code>LS101</code>) an <code>D0</code> für mehrstimmige <code>synthio</code>-Weihnachtsmelodien. Mit dem <strong>XIAO ESP32-C6</strong> spannt der Baum zusätzlich das WLAN <code>AITY-Xmas-Tree</code> (<code>192.168.4.1</code>) samt Browser-Steuerung auf.
+                Mit dem <strong>XIAO ESP32-C6</strong> spannt der Baum das WLAN <code>AITY-Xmas-Tree</code> (<code>192.168.4.1</code>) samt Browser-Steuerung auf und empfängt kabellose ESP-NOW-Schwarm-Synchronisation.
               </p>
             </li>
           </ul>
@@ -222,7 +222,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>1</td><td>A0 / D0</td><td>GPIO26</td><td>GPIO0</td><td><code>board.D0</code></td><td>Lautsprecher / Buzzer (LS101)</td></tr>
+                  <tr><td>1</td><td>A0 / D0</td><td>GPIO26</td><td>GPIO0</td><td><code>board.D0</code></td><td>Freier Analog-/GPIO-Pin (A0)</td></tr>
                   <tr><td>2</td><td>A1 / D1</td><td>GPIO27</td><td>GPIO1</td><td><code>board.D1</code></td><td>Goldkugel Testpunkt 1 (TP101)</td></tr>
                   <tr><td>3</td><td>A2 / D2</td><td>GPIO28</td><td>GPIO2</td><td><code>board.D2</code></td><td>Goldkugel Testpunkt 3 (TP103)</td></tr>
                   <tr><td>4</td><td>A3 / D3</td><td>GPIO29</td><td>GPIO3</td><td><code>board.D3</code></td><td>TP104 / Config (<code>GND</code>=Holz, <code>N/C</code>=PCB)</td></tr>
@@ -765,7 +765,7 @@ forever(function () {
           </div>
           <h3>Für die Kiddies der Micro:bit-Gruppe &amp; die Workshops 2026</h3>
           <p>
-            Entworfen von <strong>Olivier Chatelain (AITY)</strong> in Bern als festlicher Abschluss des Workshop-Jahres 2026: Jedes Kind und jeder Jugendliche sollte einen eigenen, sofort leuchtenden Weihnachtsbaum mit nach Hause nehmen können — einfach genug für die allererste Zeile Python oder den ersten MakeCode-Block, aber mächtig genug für mehrstimmige Synthesizer-Musik und eigene Koordinaten-Effekte.
+            Entworfen von <strong>Olivier Chatelain (AITY)</strong> in Bern als festlicher Abschluss des Workshop-Jahres 2026: Jedes Kind und jeder Jugendliche sollte einen eigenen, sofort leuchtenden Weihnachtsbaum mit nach Hause nehmen können — einfach genug für die allererste Zeile Python oder den ersten MakeCode-Block, aber mächtig genug für eigene Koordinaten-Effekte und eine synchronisierte 3D-Schwarm-Show.
           </p>
           <blockquote class="silkscreen-quote">
             „Weihnachtsprojekt 2026<br />
@@ -817,7 +817,7 @@ forever(function () {
             Was als 10 cm kleiner Platinenbaum begann, wuchs rasch über sich hinaus: Durch maßstabsgetreue Skalierung derselben 60 LED-Koordinaten entstanden die <strong>40 cm</strong>, <strong>85 cm</strong> und <strong>105 cm</strong> großen MDF-Holzeditionen. Über den Config-Pin <code>D3</code> erkennt die Firmware automatisch, ob sie auf einer Platine oder einem Holzbaum läuft.
           </p>
           <p>
-            Den Höhepunkt bildet die drahtlose <strong>10+2 ESP-NOW Schwarm-Show</strong> (<code>code.10-show.py</code>): Zehn kleine Bäume (<code>T01–T10</code>) gruppieren sich im Raum um zwei große Hero-Holzbäume (<code>T11–T12</code>) und verschmelzen über 10 Akte und 21 Minuten hinweg zu einem gemeinsamen 3D-Lichtkörper aus <strong>720 synchronisierten LEDs</strong> und mehrstimmiger Synthesizer-Musik.
+            Den Höhepunkt bildet die drahtlose <strong>10+2 ESP-NOW Schwarm-Show</strong> (<code>code.10-show.py</code>): Zehn kleine Bäume (<code>T01–T10</code>) gruppieren sich im Raum um zwei große Hero-Holzbäume (<code>T11–T12</code>) und verschmelzen über 10 Akte und 21 Minuten hinweg zu einem gemeinsamen 3D-Lichtkörper aus <strong>720 synchronisierten LEDs</strong>.
           </p>
         </article>
       </div>
