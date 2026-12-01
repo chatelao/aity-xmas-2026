@@ -153,8 +153,8 @@
     }
 
     const defs = svgEl("defs");
-    const glowFilter = svgEl("filter", { id: "hero-led-glow", x: "-180%", y: "-180%", width: "460%", height: "460%" });
-    glowFilter.appendChild(svgEl("feGaussianBlur", { stdDeviation: "0.65", result: "blur" }));
+    const glowFilter = svgEl("filter", { id: "hero-led-glow", x: "-220%", y: "-220%", width: "540%", height: "540%" });
+    glowFilter.appendChild(svgEl("feGaussianBlur", { stdDeviation: "1.15", result: "blur" }));
     defs.appendChild(glowFilter);
     svg.appendChild(defs);
 
@@ -203,7 +203,7 @@
       const glow = svgEl("circle", {
         cx: sx.toFixed(2),
         cy: sy.toFixed(2),
-        r: "1.45",
+        r: "2.35",
         fill: "#000000",
         opacity: "0",
         filter: "url(#hero-led-glow)",
@@ -269,7 +269,7 @@
         const hex = `rgb(${r},${g},${b})`;
         node.chip.setAttribute("fill", hex);
         node.glow.setAttribute("fill", hex);
-        node.glow.setAttribute("opacity", hoveredIdx === i ? "0.8" : "0.42");
+        node.glow.setAttribute("opacity", hoveredIdx === i ? "0.85" : "0.55");
       }
       requestAnimationFrame(animateHero);
     }
