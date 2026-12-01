@@ -1114,6 +1114,22 @@
     }
   }
 
+  const simBuildVerEl = document.getElementById("sim-build-version");
+  if (simBuildVerEl && typeof fetch === "function") {
+    fetch("assets/build_info.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((info) => {
+        if (!info) return;
+        const codeVer = info.gitDescribe || info.gitSha || "";
+        if (!codeVer) return;
+        simBuildVerEl.textContent = ` · Code: ${codeVer}`;
+        if (info.gitSha || info.builtAt) {
+          simBuildVerEl.title = `Commit ${info.gitSha || ""} · Build ${info.builtAt || ""}`.trim();
+        }
+      })
+      .catch(() => {});
+  }
+
   // Load initial example and start Pyodide
   loadExample(currentExample.id, false);
   appendConsole("Initializing Python runtime (Pyodide)…", "sys");

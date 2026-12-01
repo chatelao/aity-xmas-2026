@@ -105,4 +105,40 @@ if len(manifest) > 1:
         f.write("\n")
 PY
 
+ROOT_DIR="${ROOT_DIR}" ASSETS_DIR="${ASSETS_DIR}" python3 - <<'PY'
+import datetime
+import json
+import os
+import subprocess
+
+root_dir = os.environ["ROOT_DIR"]
+assets_dir = os.environ["ASSETS_DIR"]
+
+def git_out(*args):
+    try:
+        return subprocess.check_output(["git", "-C", root_dir, *args], stderr=subprocess.DEVNULL, text=True).strip()
+    except Exception:
+        return ""
+
+firmware_tag = ""
+manifest_path = os.path.join(assets_dir, "firmware", "manifest.json")
+if os.path.isfile(manifest_path):
+    try:
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            firmware_tag = json.load(f).get("tagName", "")
+    except Exception:
+        pass
+
+build_info = {
+    "gitDescribe": git_out("describe", "--tags", "--always"),
+    "gitSha": git_out("rev-parse", "--short", "HEAD"),
+    "firmwareTag": firmware_tag,
+    "builtAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+}
+with open(os.path.join(assets_dir, "build_info.json"), "w", encoding="utf-8") as f:
+    json.dump(build_info, f, indent=2)
+    f.write("\n")
+print("Wrote build_info.json:", json.dumps(build_info))
+PY
+
 echo "Staged GitHub Pages assets into ${ASSETS_DIR}"

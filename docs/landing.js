@@ -596,11 +596,33 @@
     renderWoodSizePanel(selectedWoodSize);
   }
 
+  function initBuildVersion() {
+    const el = document.getElementById("site-build-version");
+    if (!el || typeof fetch !== "function") return;
+    fetch("assets/build_info.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((info) => {
+        if (!info) return;
+        const codeVer = info.gitDescribe || info.gitSha || "";
+        if (!codeVer) return;
+        let text = ` · Code: ${codeVer}`;
+        if (info.firmwareTag && info.firmwareTag !== codeVer) {
+          text += ` (Firmware: ${info.firmwareTag})`;
+        }
+        el.textContent = text;
+        if (info.gitSha || info.builtAt) {
+          el.title = `Commit ${info.gitSha || ""} · Build ${info.builtAt || ""}`.trim();
+        }
+      })
+      .catch(() => {});
+  }
+
   function initLanding() {
     initHeroTree();
     initPcbRenderTabs();
     initQuickstartFlasher();
     initWoodSizeTabs();
+    initBuildVersion();
   }
 
   if (typeof document !== "undefined") {
