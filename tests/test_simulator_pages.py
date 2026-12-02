@@ -756,14 +756,15 @@ pixels.show()
 
         leds = resistance_snapshot["leds"]
         self.assertEqual(len(leds), 60)
-        # Star (50..59): only pulsing blue (uniform color across all 10 star LEDs)
+        # Star (50..59): same Resistance blue hue rotating around Y-axis (multiple intensities, R == 0)
         star_leds = leds[50:]
-        self.assertEqual(len(set(star_leds)), 1)
-        self.assertTrue(star_leds[0][0] == 0 and star_leds[0][1] == 0 and star_leds[0][2] > 0)
-        # Lower segments (0..49): white key + blue shield
-        lower_leds = leds[:50]
-        self.assertTrue(any(r >= 200 and g >= 150 and b >= 200 for (r, g, b) in lower_leds))
-        self.assertTrue(any(r == 0 and g == 0 and b > 0 for (r, g, b) in lower_leds))
+        self.assertGreater(len(set(star_leds)), 1)
+        self.assertTrue(all(r == 0 and b >= g and b > 0 for (r, g, b) in star_leds))
+        # Lower segments (0..49): unicolor Resistance blue logo + BLACK background
+        lower_lit = {c for c in leds[:50] if c != (0, 0, 0)}
+        self.assertEqual(len(lower_lit), 1)
+        lr, lg, lb = next(iter(lower_lit))
+        self.assertTrue(lr == 0 and lb > lg > 0)
 
     def test_example_11_ingress_resistance(self):
         import contextlib
@@ -793,11 +794,12 @@ pixels.show()
         self.assertGreater(bridge.led_frames, 5)
         leds = mid_snapshot["leds"]
         star_leds = leds[50:]
-        self.assertEqual(len(set(star_leds)), 1)
-        self.assertTrue(star_leds[0][0] == 0 and star_leds[0][1] == 0 and star_leds[0][2] > 0)
-        lower_leds = leds[:50]
-        self.assertTrue(any(r >= 200 and g >= 150 and b >= 200 for (r, g, b) in lower_leds))
-        self.assertTrue(any(r == 0 and g == 0 and b > 0 for (r, g, b) in lower_leds))
+        self.assertGreater(len(set(star_leds)), 1)
+        self.assertTrue(all(r == 0 and b >= g and b > 0 for (r, g, b) in star_leds))
+        lower_lit = {c for c in leds[:50] if c != (0, 0, 0)}
+        self.assertEqual(len(lower_lit), 1)
+        lr, lg, lb = next(iter(lower_lit))
+        self.assertTrue(lr == 0 and lb > lg > 0)
         out = buf.getvalue()
         self.assertIn("Ingress Resistance Logo Animation gestartet", out)
         self.assertIn("Ingress Resistance Tempo: 1.5x", out)
