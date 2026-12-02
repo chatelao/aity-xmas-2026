@@ -89,12 +89,12 @@
 
     // Defs for multi-layer LED bloom filters
     const defs = el("defs");
-    const wideFilter = el("filter", { id: "led-glow-wide", x: "-250%", y: "-250%", width: "600%", height: "600%" });
-    wideFilter.appendChild(el("feGaussianBlur", { stdDeviation: "1.25", result: "blur" }));
+    const wideFilter = el("filter", { id: "led-glow-wide", x: "-350%", y: "-350%", width: "800%", height: "800%" });
+    wideFilter.appendChild(el("feGaussianBlur", { stdDeviation: "2.2", result: "blur" }));
     defs.appendChild(wideFilter);
 
-    const tightFilter = el("filter", { id: "led-glow-tight", x: "-150%", y: "-150%", width: "400%", height: "400%" });
-    tightFilter.appendChild(el("feGaussianBlur", { stdDeviation: "0.48", result: "blur" }));
+    const tightFilter = el("filter", { id: "led-glow-tight", x: "-200%", y: "-200%", width: "500%", height: "500%" });
+    tightFilter.appendChild(el("feGaussianBlur", { stdDeviation: "0.75", result: "blur" }));
     defs.appendChild(tightFilter);
     treeSvg.appendChild(defs);
 
@@ -165,7 +165,7 @@
       const outerGlow = el("circle", {
         cx: cx.toFixed(3),
         cy: cy.toFixed(3),
-        r: "2.35",
+        r: "4.2",
         fill: "rgb(0,0,0)",
         opacity: "0",
         filter: "url(#led-glow-wide)",
@@ -175,7 +175,7 @@
       const innerGlow = el("circle", {
         cx: cx.toFixed(3),
         cy: cy.toFixed(3),
-        r: "1.30",
+        r: "2.0",
         fill: "rgb(0,0,0)",
         opacity: "0",
         filter: "url(#led-glow-tight)",
@@ -269,9 +269,9 @@
     const maxEff = Math.max(er, eg, eb);
 
     // WS2812B light output is linear in the PWM value; the monitor encodes with sRGB (~gamma 2.2).
-    // Firmware values are already CIE-L* corrected (tannenbaum_layout.py), so show them truthfully.
+    // Real LEDs on a dark PCB appear very bright and saturated even at moderate PWM values.
     const rawLum = (maxEff / 255) * Math.max(0, Math.min(1, brightness));
-    const lum = Math.min(1, Math.pow(rawLum, 1 / 2.2));
+    const lum = Math.min(1, Math.pow(rawLum, 1 / 2.6));
 
     // Preserve pure vivid hue for the colored bloom
     const invMax = 255 / maxEff;
@@ -279,9 +279,10 @@
     const hueG = Math.round(eg * invMax);
     const hueB = Math.round(eb * invMax);
 
-    // Hot LED die core: saturates toward white-hot at high luminance
-    const dieScale = Math.min(1, 0.35 + 0.65 * lum);
-    const whiteMix = Math.min(0.78, Math.pow(lum, 1.35) * 0.78);
+    // Bright vivid LED die core; only add subtle white-hot bloom at high luminance
+    const dieScale = Math.min(1, 0.55 + 0.45 * Math.pow(lum, 0.7));
+    const hotFactor = Math.max(0, (lum - 0.35) / 0.65);
+    const whiteMix = Math.min(0.42, Math.pow(hotFactor, 1.5) * 0.42);
     const baseR = hueR * dieScale;
     const baseG = hueG * dieScale;
     const baseB = hueB * dieScale;
@@ -294,9 +295,9 @@
       lum,
       hueColor: `rgb(${hueR},${hueG},${hueB})`,
       coreColor: `rgb(${coreR},${coreG},${coreB})`,
-      rimColor: `rgb(${Math.round(baseR)},${Math.round(baseG)},${Math.round(baseB)})`,
-      innerOpacity: (0.48 * Math.pow(lum, 0.65)).toFixed(2),
-      outerOpacity: (0.36 * Math.pow(lum, 0.85)).toFixed(2),
+      rimColor: `rgb(${hueR},${hueG},${hueB})`,
+      innerOpacity: (0.85 * Math.pow(lum, 0.55)).toFixed(2),
+      outerOpacity: (0.55 * Math.pow(lum, 0.70)).toFixed(2),
     };
   }
 
