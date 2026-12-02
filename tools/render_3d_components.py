@@ -16,9 +16,9 @@ import re
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-PCB_PATH = ROOT / "kicad" / "aity-xmas-tree-2026.kicad_pcb"
-TOP_PNG = ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Top.png"
-BOT_PNG = ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Bottom.png"
+PCB_PATH = ROOT / "Hardware" / "aity-xmas-tree-2026" / "aity-xmas-tree-2026.kicad_pcb"
+TOP_PNG = ROOT / "Hardware" / "aity-xmas-tree-2026" / "images" / "aity-xmas-tree-2026-3D_Top.png"
+BOT_PNG = ROOT / "Hardware" / "aity-xmas-tree-2026" / "images" / "aity-xmas-tree-2026-3D_Bottom.png"
 
 
 def parse_pcb(pcb_path: Path):

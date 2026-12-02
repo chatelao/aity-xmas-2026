@@ -4,7 +4,7 @@ Ein interaktives Weihnachtsbaum-PCB für **Standard (Seeed Studio XIAO RP2040)**
 
 | Vorderseite (3D-Render) | Rückseite (3D-Render) |
 | :---: | :---: |
-| ![AITY Weihnachtsbaum 2026 PCB — Vorderseite](kicad/images/aity-xmas-tree-2026-3D_Top.png) | ![AITY Weihnachtsbaum 2026 PCB — Rückseite](kicad/images/aity-xmas-tree-2026-3D_Bottom.png) |
+| ![AITY Weihnachtsbaum 2026 PCB — Vorderseite](Hardware/aity-xmas-tree-2026/images/aity-xmas-tree-2026-3D_Top.png) | ![AITY Weihnachtsbaum 2026 PCB — Rückseite](Hardware/aity-xmas-tree-2026/images/aity-xmas-tree-2026-3D_Bottom.png) |
 
 ## Hardware-Spezifikationen
 

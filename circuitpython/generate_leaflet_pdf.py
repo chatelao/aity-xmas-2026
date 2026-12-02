@@ -197,8 +197,8 @@ def protocol_badges_html(is_pro: bool) -> str:
 def build_html(edition: str, booklet: bool = False) -> str:
     is_pro = edition == "pro"
     modes = load_unified_modes()
-    top_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Top.png")
-    bot_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Bottom.png")
+    top_img = pcb_data_uri(ROOT / "Hardware" / "aity-xmas-tree-2026" / "images" / "aity-xmas-tree-2026-3D_Top.png")
+    bot_img = pcb_data_uri(ROOT / "Hardware" / "aity-xmas-tree-2026" / "images" / "aity-xmas-tree-2026-3D_Bottom.png")
 
     brand = "AITY WEIHNACHTSBAUM 2026 PRO" if is_pro else "AITY WEIHNACHTSBAUM 2026"
     chip_label = "Seeed XIAO ESP32-C6 (WLAN + Web Serial)" if is_pro else "Seeed XIAO RP2040 (USB-Laufwerk CIRCUITPY)"

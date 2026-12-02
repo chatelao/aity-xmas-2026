@@ -1,0 +1,43 @@
+name: Update PCB Preview PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Hardware/**/*.kicad_pcb"
+      - "tools/generate_pcb_previews.py"
+      - ".github/workflows/update-pcb-previews.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-previews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: pip install playwright
+
+      - name: Regenerate preview PDFs
+        run: python3 tools/generate_pcb_previews.py --force
+
+      - name: Commit and push updated preview PDFs if changed
+        run: |
+          if git diff --quiet -- 'Hardware/**/*-Vorschau.pdf' && [ -z "$(git ls-files --others --exclude-standard 'Hardware/**/*-Vorschau.pdf')" ]; then
+            echo "Preview PDFs are already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add 'Hardware/**/*-Vorschau.pdf'
+            git commit -m "Regenerate KiCad PCB preview PDFs [skip ci]"
+            git push
+          fi

@@ -7,7 +7,7 @@ on:
     paths:
       - "docs/**"
       - "scripts/prepare_pages_assets.sh"
-      - "kicad/images/**"
+      - "Hardware/aity-xmas-tree-2026/images/**"
       - "cutout_patterns/**"
       - "circuitpython/docs/*.pdf"
       - ".github/workflows/deploy-pages.yml"

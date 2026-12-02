@@ -13,8 +13,8 @@ mkdir -p \
   "${ASSETS_DIR}/firmware"
 
 # 1. KiCad 3D PCB renders
-cp -f "${ROOT_DIR}/kicad/images/aity-xmas-tree-2026-3D_Top.png" "${ASSETS_DIR}/pcb/"
-cp -f "${ROOT_DIR}/kicad/images/aity-xmas-tree-2026-3D_Bottom.png" "${ASSETS_DIR}/pcb/"
+cp -f "${ROOT_DIR}/Hardware/aity-xmas-tree-2026/images/aity-xmas-tree-2026-3D_Top.png" "${ASSETS_DIR}/pcb/"
+cp -f "${ROOT_DIR}/Hardware/aity-xmas-tree-2026/images/aity-xmas-tree-2026-3D_Bottom.png" "${ASSETS_DIR}/pcb/"
 
 # 2. Printable CircuitPython A4 handbooks, leaflets, cheatsheets & planner
 cp -f "${ROOT_DIR}/circuitpython/docs/handbook_a4.pdf" "${ASSETS_DIR}/pdfs/"

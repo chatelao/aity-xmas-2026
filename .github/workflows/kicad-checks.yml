@@ -31,10 +31,12 @@ jobs:
         uses: actions/checkout@v4
       - id: set-matrix
         name: Find KiCad Projects
-        # Creates a JSON list of all .kicad_pro files found in the root
+        # Creates a JSON list of {dir, project} objects for all .kicad_pro files under Hardware/*/
         run: |
-          pro_files=$(find kicad -maxdepth 1 -name "*.kicad_pro" -exec basename {} .kicad_pro \; | jq -R -s -c 'split("\n") | map(select(length > 0))')
-          echo "matrix=${pro_files}" >> $GITHUB_OUTPUT
+          matrix=$(find Hardware -maxdepth 2 -name "*.kicad_pro" -print0 | sort -z | while IFS= read -r -d '' f; do
+            jq -n --arg dir "$(dirname "$f")" --arg project "$(basename "$f" .kicad_pro)" '{dir: $dir, project: $project}'
+          done | jq -s -c '.')
+          echo "matrix=${matrix}" >> $GITHUB_OUTPUT
 
   check:
     needs: setup
@@ -42,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: ${{ fromJson(needs.setup.outputs.matrix) }}
+        target: ${{ fromJson(needs.setup.outputs.matrix) }}
 
     steps:
       - name: Checkout code
@@ -51,7 +53,7 @@ jobs:
       - name: Find Pinion Config
         id: find_pinion_config
         run: |
-          if [ -f "kicad/${{ matrix.project }}.pinion.yaml" ] || [ -f "${{ matrix.project }}.pinion.yaml" ]; then
+          if [ -f "${{ matrix.target.dir }}/${{ matrix.target.project }}.pinion.yaml" ] || [ -f "${{ matrix.target.project }}.pinion.yaml" ]; then
             echo "found=true" >> $GITHUB_OUTPUT
           else
             echo "found=false" >> $GITHUB_OUTPUT
@@ -59,13 +61,19 @@ jobs:
       - name: Run KiBot (Manufacturing)
         uses: INTI-CMNB/KiBot@v2_k8_1_9_0
         with:
-          config: kicad/kibot.yaml
-          schema: kicad/${{ matrix.project }}.kicad_sch
-          board: kicad/${{ matrix.project }}.kicad_pcb
-          dir: assets/${{ matrix.project }}
+          config: ${{ matrix.target.dir }}/kibot.yaml
+          schema: ${{ matrix.target.dir }}/${{ matrix.target.project }}.kicad_sch
+          board: ${{ matrix.target.dir }}/${{ matrix.target.project }}.kicad_pcb
+          dir: assets/${{ matrix.target.project }}
+
+      - name: Generate Preview PDF
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 tools/generate_pcb_previews.py --dir "${{ matrix.target.dir }}" --force
+          cp -f "${{ matrix.target.dir }}/${{ matrix.target.project }}-Vorschau.pdf" "assets/${{ matrix.target.project }}/"
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: artifacts-${{ matrix.project }}
-          path: assets/${{ matrix.project }}
+          name: artifacts-${{ matrix.target.project }}
+          path: assets/${{ matrix.target.project }}

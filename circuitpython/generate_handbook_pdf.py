@@ -250,8 +250,8 @@ def page_chrome(page_num: int, total_pages: int, section: str, is_pro: bool, bad
 def build_html(edition: str) -> str:
     is_pro = edition == "pro"
     modes, speeds = load_unified_metadata()
-    top_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Top.png")
-    bot_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Bottom.png")
+    top_img = pcb_data_uri(ROOT / "Hardware" / "aity-xmas-tree-2026" / "images" / "aity-xmas-tree-2026-3D_Top.png")
+    bot_img = pcb_data_uri(ROOT / "Hardware" / "aity-xmas-tree-2026" / "images" / "aity-xmas-tree-2026-3D_Bottom.png")
     leds_svg_uri = img_data_uri(HERE / "tannenbaum_leds.svg")
 
     total_pages = 16
