@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
-Generate 4-page A4 sales leaflets (Faltblatt: A3 -> A4 gefaltet oder A4 -> A5):
-  - circuitpython/docs/leaflet_a4.pdf     (RP2040 — ohne Pro / ohne explizites Standard-Label)
-  - circuitpython/docs/leaflet_pro_a4.pdf (Pro · XIAO ESP32-C6)
+Generate 4-page A4 sales leaflets and 2-page A4 landscape booklet versions
+ready for duplex printing & folding (A4 Querformat -> A5 Broschüre):
+  - circuitpython/docs/leaflet_a4.pdf             (RP2040 — 4 Seiten A4 Hochformat)
+  - circuitpython/docs/leaflet_pro_a4.pdf         (Pro · XIAO ESP32-C6 — 4 Seiten A4 Hochformat)
+  - circuitpython/docs/leaflet_booklet_a4.pdf     (RP2040 — 2 Seiten A4 Querformat, Duplexdruck kurze Kante)
+  - circuitpython/docs/leaflet_pro_booklet_a4.pdf (Pro · XIAO ESP32-C6 — 2 Seiten A4 Querformat, Duplexdruck kurze Kante)
 
 Reuses live metadata from:
   - circuitpython/code.99-unified.py
@@ -27,6 +30,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT_STD_PDF = HERE / "docs" / "leaflet_a4.pdf"
 OUT_PRO_PDF = HERE / "docs" / "leaflet_pro_a4.pdf"
+OUT_STD_BOOKLET_PDF = HERE / "docs" / "leaflet_booklet_a4.pdf"
+OUT_PRO_BOOKLET_PDF = HERE / "docs" / "leaflet_pro_booklet_a4.pdf"
 
 sys.path.insert(0, str(HERE / "lib"))
 import tannenbaum_palettes as tp  # noqa: E402
@@ -122,7 +127,7 @@ def load_unified_modes() -> list[str]:
     return []
 
 
-def build_html(edition: str) -> str:
+def build_html(edition: str, booklet: bool = False) -> str:
     is_pro = edition == "pro"
     modes = load_unified_modes()
     top_img = pcb_data_uri(ROOT / "kicad" / "images" / "aity-xmas-tree-2026-3D_Top.png")
@@ -157,13 +162,16 @@ def build_html(edition: str) -> str:
         qr_ide = qr_card("Mu-Editor (RP2040)", "Kinderfreundliche Desktop-IDE", ide_url, ide_short, "IDE", 22, ide_qr_url)
         qr_howto = qr_card("Setup & Reset (RP2040)", "UF2-Bootloader & .99.-Restore", howto_url, howto_short, "SETUP", 22, howto_qr_url)
 
-    return f"""<!DOCTYPE html>
+    page_size = "A4 landscape" if booklet else "A4 portrait"
+    title_suffix = "Broschüre (Druck & Falten)" if booklet else "Faltblatt"
+
+    head_html = f"""<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8"/>
-<title>{esc(brand)} — Faltblatt</title>
+<title>{esc(brand)} — {title_suffix}</title>
 <style>
-  @page {{ size: A4 portrait; margin: 0; }}
+  @page {{ size: {page_size}; margin: 0; }}
   * {{ box-sizing: border-box; }}
   body {{
     margin: 0; padding: 0;
@@ -338,11 +346,38 @@ def build_html(edition: str) -> str:
     background: #F8FAFC; border: 0.3mm solid #CBD5E1; border-radius: 2mm;
     padding: 3mm 4mm; font-size: 8.2pt; color: #475569;
   }}
-</style>
-</head>
-<body>
 
-<!-- SEITE 1: VORDERSEITE / TITELSEITE -->
+  /* Booklet imposition (A4 landscape: 2x A5 side-by-side) */
+  .sheet {{
+    width: 297mm; height: 210mm;
+    display: flex;
+    position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+  }}
+  .sheet:last-child {{ page-break-after: auto; break-after: auto; }}
+  .slot {{
+    width: 148.5mm; height: 210mm;
+    position: relative; overflow: hidden;
+  }}
+  .scale-wrap {{
+    width: 210mm; height: 297mm;
+    transform: scale(0.70707);
+    transform-origin: top left;
+  }}
+  .scale-wrap .page {{
+    page-break-after: auto; break-after: auto;
+  }}
+  .fold-mark-top, .fold-mark-bot {{
+    position: absolute; left: 148.5mm; width: 0; height: 3.5mm;
+    border-left: 0.25mm dashed #94A3B8;
+    z-index: 10; pointer-events: none;
+  }}
+  .fold-mark-top {{ top: 0; }}
+  .fold-mark-bot {{ bottom: 0; }}
+</style>
+</head>"""
+
+    page1 = f"""<!-- SEITE 1: VORDERSEITE / TITELSEITE -->
 <div class="page cover">
   <div class="cover-band">
     <div class="kicker">{esc(brand)} · SCHNELLSTART-FALTBLATT</div>
@@ -387,9 +422,9 @@ def build_html(edition: str) -> str:
     </div>
     {qr_card("Live-Simulator (.99.)", "Alle 13 Shows im Browser testen", URLS["sim_unified"], "simulator.html#unified", "LIVE", 21, URLS_QR["sim_unified"])}
   </div>
-</div>
+</div>"""
 
-<!-- SEITE 2: INNENSEITE LINKS — BEDIENUNG DER .99.-SOFTWARE -->
+    page2 = f"""<!-- SEITE 2: INNENSEITE LINKS — BEDIENUNG DER .99.-SOFTWARE -->
 <div class="page">
   <div class="hdr">
     <span><strong>{esc(brand)}</strong> · Faltblatt</span>
@@ -424,9 +459,9 @@ def build_html(edition: str) -> str:
     <span>Vorinstallierte <code>.99.</code>-Firmware · Automatisches Speichern (NVM)</span>
     <span><strong>Seite 2 / 4</strong></span>
   </div>
-</div>
+</div>"""
 
-<!-- SEITE 3: INNENSEITE RECHTS — SELBER PROGRAMMIEREN -->
+    page3 = f"""<!-- SEITE 3: INNENSEITE RECHTS — SELBER PROGRAMMIEREN -->
 <div class="page">
   <div class="hdr">
     <span><strong>{esc(brand)}</strong> · Faltblatt</span>
@@ -504,9 +539,9 @@ while True:
     <span>Bibliotheken auf dem Baum: <code>/lib/neopixel.mpy</code>, <code>tannenbaum_layout.py</code>, <code>tannenbaum_palettes.py</code></span>
     <span><strong>Seite 3 / 4</strong></span>
   </div>
-</div>
+</div>"""
 
-<!-- SEITE 4: RÜCKSEITE — ALLE QR-CODES & HARDWARE-INFOS -->
+    page4 = f"""<!-- SEITE 4: RÜCKSEITE — ALLE QR-CODES & HARDWARE-INFOS -->
 <div class="page">
   <div class="hdr">
     <span><strong>{esc(brand)}</strong> · Faltblatt</span>
@@ -540,18 +575,37 @@ while True:
     <span>Projektseite: <a class="ext-link" href="{esc(URLS['landing'])}">chatelao.github.io/aity-xmas-2026/</a></span>
     <span><strong>Seite 4 / 4</strong></span>
   </div>
-</div>
+</div>"""
 
-</body>
-</html>
-"""
+    if not booklet:
+        body_html = "\n".join([page1, page2, page3, page4])
+    else:
+        def wrap_slot(page_html: str) -> str:
+            return f'<div class="slot"><div class="scale-wrap">{page_html}</div></div>'
+
+        sheet1 = (
+            '<div class="sheet">'
+            '<div class="fold-mark-top"></div><div class="fold-mark-bot"></div>'
+            f"{wrap_slot(page4)}{wrap_slot(page1)}"
+            "</div>"
+        )
+        sheet2 = (
+            '<div class="sheet">'
+            '<div class="fold-mark-top"></div><div class="fold-mark-bot"></div>'
+            f"{wrap_slot(page2)}{wrap_slot(page3)}"
+            "</div>"
+        )
+        body_html = f"{sheet1}\n{sheet2}"
+
+    return f"{head_html}\n<body>\n{body_html}\n</body>\n</html>\n"
 
 
-def render_pdf(chrome: str, edition: str, out_pdf: Path) -> None:
+def render_pdf(chrome: str, edition: str, out_pdf: Path, booklet: bool = False) -> None:
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
-    html_text = build_html(edition)
+    html_text = build_html(edition, booklet=booklet)
+    suffix = "_booklet" if booklet else ""
     with tempfile.TemporaryDirectory() as tmpdir:
-        tmp_html = Path(tmpdir) / f"leaflet_{edition}.html"
+        tmp_html = Path(tmpdir) / f"leaflet_{edition}{suffix}.html"
         tmp_html.write_text(html_text, encoding="utf-8")
         cmd = [
             chrome,
@@ -570,8 +624,10 @@ def main() -> None:
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     if not chrome:
         raise RuntimeError("google-chrome / chromium wird benötigt")
-    render_pdf(chrome, "standard", OUT_STD_PDF)
-    render_pdf(chrome, "pro", OUT_PRO_PDF)
+    render_pdf(chrome, "standard", OUT_STD_PDF, booklet=False)
+    render_pdf(chrome, "pro", OUT_PRO_PDF, booklet=False)
+    render_pdf(chrome, "standard", OUT_STD_BOOKLET_PDF, booklet=True)
+    render_pdf(chrome, "pro", OUT_PRO_BOOKLET_PDF, booklet=True)
 
 
 if __name__ == "__main__":
