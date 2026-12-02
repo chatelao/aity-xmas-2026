@@ -62,6 +62,7 @@
   const HERO_PALETTES = [
     {
       name: "Retro C9",
+      slug: "retro-c9",
       colors: [
         [248, 48, 16],
         [46, 190, 62],
@@ -72,6 +73,7 @@
     },
     {
       name: "Holly & Gold",
+      slug: "holly-gold",
       colors: [
         [34, 180, 58],
         [235, 45, 38],
@@ -81,6 +83,7 @@
     },
     {
       name: "Polarlicht",
+      slug: "polarlicht",
       colors: [
         [36, 210, 145],
         [48, 165, 235],
@@ -90,6 +93,7 @@
     },
     {
       name: "Kerzenschein",
+      slug: "kerzenschein",
       colors: [
         [255, 180, 62],
         [242, 128, 32],
@@ -199,7 +203,106 @@
     let speedIdx = 2; // 1.0x
 
     const HERO_MODES = ["Funkeln", "Lauflicht", "Welle", "Polar-Wirbel", "Segmente"];
+    const HERO_MODE_SLUGS = ["funkeln", "lauflicht", "welle", "polar-wirbel", "segmente"];
     const SPEED_FACTORS = [0.4, 0.7, 1.0, 1.5, 2.2];
+
+    function normalizeToken(val) {
+      return String(val || "")
+        .trim()
+        .toLowerCase()
+        .replace(/&/g, "-")
+        .replace(/[\s_]+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    const PALETTE_ALIASES = {
+      "0": 0, retro: 0, "retro-c9": 0, retroc9: 0, c9: 0,
+      "1": 1, holly: 1, "holly-gold": 1, hollygold: 1,
+      "2": 2, polarlicht: 2, polar: 2, aurora: 2,
+      "3": 3, kerzenschein: 3, kerzen: 3, candle: 3,
+    };
+
+    const MODE_ALIASES = {
+      "0": 0, funkeln: 0, twinkle: 0,
+      "1": 1, lauflicht: 1, chase: 1,
+      "2": 2, welle: 2, wave: 2,
+      "3": 3, "polar-wirbel": 3, polarwirbel: 3, wirbel: 3, vortex: 3,
+      "4": 4, segmente: 4, segments: 4, segment: 4,
+    };
+
+    function resolvePaletteToken(raw) {
+      const key = normalizeToken(raw);
+      if (key in PALETTE_ALIASES) return PALETTE_ALIASES[key];
+      const idx = HERO_PALETTES.findIndex((p) => p.slug === key || normalizeToken(p.name) === key);
+      return idx >= 0 ? idx : null;
+    }
+
+    function resolveModeToken(raw) {
+      const key = normalizeToken(raw);
+      if (key in MODE_ALIASES) return MODE_ALIASES[key];
+      const idx = HERO_MODE_SLUGS.findIndex((s, i) => s === key || normalizeToken(HERO_MODES[i]) === key);
+      return idx >= 0 ? idx : null;
+    }
+
+    function resolveSpeedToken(raw) {
+      if (raw == null || raw === "") return null;
+      const str = String(raw).trim().toLowerCase().replace(/x|×/g, "");
+      const num = Number(str);
+      if (!Number.isFinite(num)) return null;
+      if (Number.isInteger(num) && num >= 0 && num < SPEED_FACTORS.length && str.indexOf(".") === -1) {
+        // Prefer exact factor match for "1" (1.0x -> idx 2) over index 1
+        const exactFactor = SPEED_FACTORS.indexOf(num);
+        return exactFactor >= 0 ? exactFactor : num;
+      }
+      let bestIdx = 0;
+      let bestDiff = Infinity;
+      for (let i = 0; i < SPEED_FACTORS.length; i++) {
+        const diff = Math.abs(SPEED_FACTORS[i] - num);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestIdx = i;
+        }
+      }
+      return bestDiff <= 0.35 ? bestIdx : null;
+    }
+
+    function parseHeroHash(rawHash) {
+      const raw = (rawHash || "").replace(/^#/, "").trim();
+      if (!raw) return null;
+
+      let nextPalette = null;
+      let nextMode = null;
+      let nextSpeed = null;
+
+      if (raw.includes("=")) {
+        const params = new URLSearchParams(raw);
+        const pVal = params.get("palette") ?? params.get("pal") ?? params.get("p");
+        const mVal = params.get("mode") ?? params.get("modus") ?? params.get("m");
+        const sVal = params.get("speed") ?? params.get("tempo") ?? params.get("s");
+        if (pVal !== null) nextPalette = resolvePaletteToken(pVal);
+        if (mVal !== null) nextMode = resolveModeToken(mVal);
+        if (sVal !== null) nextSpeed = resolveSpeedToken(sVal);
+      } else {
+        const tokens = raw.split(/[+,/]+/).map((t) => decodeURIComponent(t).trim()).filter(Boolean);
+        for (const tok of tokens) {
+          const pIdx = resolvePaletteToken(tok);
+          if (pIdx !== null && nextPalette === null) {
+            nextPalette = pIdx;
+            continue;
+          }
+          const mIdx = resolveModeToken(tok);
+          if (mIdx !== null && nextMode === null) {
+            nextMode = mIdx;
+          }
+        }
+      }
+
+      if (nextPalette === null && nextMode === null && nextSpeed === null) {
+        return null;
+      }
+      return { palette: nextPalette, mode: nextMode, speed: nextSpeed };
+    }
 
     // Precompute tree center & polar coordinates for Welle / Polar-Wirbel modes
     const CX = 19.43;
@@ -271,23 +374,63 @@
       }
     }
 
+    function syncHeroHash() {
+      if (typeof window === "undefined" || !window.history || !window.history.replaceState) return;
+      const parts = [
+        `palette=${HERO_PALETTES[paletteIdx].slug}`,
+        `mode=${HERO_MODE_SLUGS[modeIdx]}`,
+      ];
+      if (speedIdx !== 2) {
+        parts.push(`speed=${SPEED_FACTORS[speedIdx]}`);
+      }
+      const targetHash = `#${parts.join("&")}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, "", targetHash);
+      }
+    }
+
+    function applyHeroHash() {
+      if (typeof window === "undefined") return;
+      const parsed = parseHeroHash(window.location.hash);
+      if (!parsed) return;
+      if (parsed.palette !== null) paletteIdx = parsed.palette;
+      if (parsed.mode !== null) {
+        modeIdx = parsed.mode;
+        trail.fill(0);
+        lastHead = -1;
+      }
+      if (parsed.speed !== null) speedIdx = parsed.speed;
+      updatePaletteLabel();
+      showStatus(
+        `Modus ${modeIdx + 1}/${HERO_MODES.length}: ${HERO_MODES[modeIdx]} · ${HERO_PALETTES[paletteIdx].name} (${SPEED_FACTORS[speedIdx]}×)`
+      );
+    }
+
     function stepMode(delta) {
       modeIdx = (modeIdx + delta + HERO_MODES.length) % HERO_MODES.length;
       trail.fill(0);
       lastHead = -1;
+      syncHeroHash();
       showStatus(`Modus ${modeIdx + 1}/${HERO_MODES.length}: ${HERO_MODES[modeIdx]} · ${HERO_PALETTES[paletteIdx].name}`);
     }
 
     function stepPalette(delta) {
       paletteIdx = (paletteIdx + delta + HERO_PALETTES.length) % HERO_PALETTES.length;
       updatePaletteLabel();
+      syncHeroHash();
       showStatus(`Palette: ${HERO_PALETTES[paletteIdx].name} · Modus: ${HERO_MODES[modeIdx]}`);
     }
 
     function stepSpeed(delta) {
       const next = Math.max(0, Math.min(SPEED_FACTORS.length - 1, speedIdx + delta));
       speedIdx = next;
+      syncHeroHash();
       showStatus(`Tempo: ${SPEED_FACTORS[speedIdx]}× · Modus: ${HERO_MODES[modeIdx]}`);
+    }
+
+    applyHeroHash();
+    if (typeof window !== "undefined") {
+      window.addEventListener("hashchange", applyHeroHash);
     }
 
     if (paletteBtn) {
