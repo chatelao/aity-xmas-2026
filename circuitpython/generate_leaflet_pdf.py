@@ -45,22 +45,45 @@ URLS = {
     "handbook_pro": "https://chatelao.github.io/aity-xmas-2026/assets/pdfs/handbook_pro_a4.pdf",
 }
 
+# Minimized QR URLs: uppercase alphanumeric where domain/path allow (V1 21x21 / V2 25x25),
+# and short GH-Pages redirects (docs/*.html -> V3 29x29 at ECC L) where repo prefix is lowercase.
+URLS_QR = {
+    "sim_unified": "https://chatelao.github.io/aity-xmas-2026/u",
+    "simulator": "https://chatelao.github.io/aity-xmas-2026/simulator",
+    "web_editor": "HTTPS://CODE.CIRCUITPYTHON.ORG/",
+    "makecode": "https://chatelao.github.io/pxt-maker/#editor",
+    "mu": "HTTPS://CODEWITH.MU/",
+    "thonny": "HTTPS://THONNY.ORG/",
+    "howto_std": "https://chatelao.github.io/aity-xmas-2026/rp",
+    "howto_pro": "https://chatelao.github.io/aity-xmas-2026/c6",
+    "handbook_std": "https://chatelao.github.io/aity-xmas-2026/h",
+    "handbook_pro": "https://chatelao.github.io/aity-xmas-2026/hp",
+}
+
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def qr_svg(url: str, size_mm: float = 23.0) -> str:
-    qr = segno.make(url, error="m")
+def qr_svg(url: str, size_mm: float = 23.0, error: str = "l") -> str:
+    qr = segno.make(url, error=error, micro=False)
     svg = qr.svg_inline(omitsize=True, border=1, dark="#0D1117", light="#FFFFFF")
     return f'<div class="qr-box" style="width:{size_mm}mm;height:{size_mm}mm;">{svg}</div>'
 
 
-def qr_card(title: str, sub: str, url: str, short_url: str, badge: str = "", size_mm: float = 23.0) -> str:
+def qr_card(
+    title: str,
+    sub: str,
+    url: str,
+    short_url: str,
+    badge: str = "",
+    size_mm: float = 23.0,
+    qr_url: str | None = None,
+) -> str:
     badge_html = f'<span class="qr-badge">{esc(badge)}</span>' if badge else ""
     return f"""
     <a class="qr-card" href="{esc(url)}">
-      {qr_svg(url, size_mm)}
+      {qr_svg(qr_url or url, size_mm)}
       <div class="qr-meta">
         <div class="qr-title">{esc(title)} {badge_html}</div>
         <div class="qr-sub">{esc(sub)}</div>
@@ -109,9 +132,12 @@ def build_html(edition: str) -> str:
     chip_label = "Seeed XIAO ESP32-C6 (WLAN + Web Serial)" if is_pro else "Seeed XIAO RP2040 (USB-Laufwerk CIRCUITPY)"
     ide_name = "Thonny IDE" if is_pro else "Mu-Editor"
     ide_url = URLS["thonny"] if is_pro else URLS["mu"]
+    ide_qr_url = URLS_QR["thonny"] if is_pro else URLS_QR["mu"]
     ide_short = "thonny.org" if is_pro else "codewith.mu"
     handbook_url = URLS["handbook_pro"] if is_pro else URLS["handbook_std"]
+    handbook_qr_url = URLS_QR["handbook_pro"] if is_pro else URLS_QR["handbook_std"]
     howto_url = URLS["howto_pro"] if is_pro else URLS["howto_std"]
+    howto_qr_url = URLS_QR["howto_pro"] if is_pro else URLS_QR["howto_std"]
     howto_short = "HOWTO_ESP32-C6.md" if is_pro else "HOWTO_RP2040.md"
 
     modes_col1 = "".join(f"<li>{esc(m)}</li>" for m in modes[:7])
@@ -124,12 +150,12 @@ def build_html(edition: str) -> str:
 
     if is_pro:
         conn_hint = "<strong>Pro-Hinweis (ESP32-C6):</strong> Kein USB-Stick-Laufwerk nötig — programmiere per <strong>Web Serial / WLAN</strong> (<code>code.circuitpython.org</code>) oder <strong>Thonny IDE</strong> (<em>Ansicht → Dateien</em>)."
-        qr_ide = qr_card("Thonny IDE (ESP32-C6)", "Desktop-IDE mit Geräte-Explorer", ide_url, ide_short, "IDE", 22)
-        qr_howto = qr_card("Setup & Reset (ESP32-C6)", "WebSerial ESPTool & .99.-Restore", howto_url, howto_short, "SETUP", 22)
+        qr_ide = qr_card("Thonny IDE (ESP32-C6)", "Desktop-IDE mit Geräte-Explorer", ide_url, ide_short, "IDE", 22, ide_qr_url)
+        qr_howto = qr_card("Setup & Reset (ESP32-C6)", "WebSerial ESPTool & .99.-Restore", howto_url, howto_short, "SETUP", 22, howto_qr_url)
     else:
         conn_hint = "<strong>USB-Plug-&amp;-Play (RP2040):</strong> Am PC erscheint das Laufwerk <code>CIRCUITPY</code>. Ändere <code>code.py</code> im <strong>Mu-Editor</strong> oder direkt im Browser auf <code>code.circuitpython.org</code>."
-        qr_ide = qr_card("Mu-Editor (RP2040)", "Kinderfreundliche Desktop-IDE", ide_url, ide_short, "IDE", 22)
-        qr_howto = qr_card("Setup & Reset (RP2040)", "UF2-Bootloader & .99.-Restore", howto_url, howto_short, "SETUP", 22)
+        qr_ide = qr_card("Mu-Editor (RP2040)", "Kinderfreundliche Desktop-IDE", ide_url, ide_short, "IDE", 22, ide_qr_url)
+        qr_howto = qr_card("Setup & Reset (RP2040)", "UF2-Bootloader & .99.-Restore", howto_url, howto_short, "SETUP", 22, howto_qr_url)
 
     return f"""<!DOCTYPE html>
 <html lang="de">
@@ -247,6 +273,21 @@ def build_html(edition: str) -> str:
   .card-blue {{ border-top: 1.5mm solid #2563EB; }}
   .card h4 {{ margin: 0 0 1.5mm 0; font-size: 10.8pt; color: #1B4332; }}
   .card p {{ margin: 0 0 1.5mm 0; font-size: 9.2pt; }}
+  .card-split {{
+    display: flex; justify-content: space-between; align-items: stretch; gap: 2.2mm;
+    padding: 3.2mm;
+  }}
+  .card-text {{ flex: 1; min-width: 0; }}
+  .card-qrs {{
+    flex-shrink: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.4mm;
+  }}
+  .card-qr-link {{
+    display: flex; flex-direction: column; align-items: center; text-decoration: none;
+  }}
+  .card-qr-lbl {{
+    font-size: 5.8pt; line-height: 1.1; color: #475569; margin-top: 0.5mm; font-weight: 700;
+  }}
 
   .modes-cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }}
   .modes-list {{ margin: 0; padding-left: 5mm; font-size: 9.2pt; }}
@@ -344,7 +385,7 @@ def build_html(edition: str) -> str:
       <strong>Software:</strong> Vorinstallierte <code>.99.</code>-Firmware (speichert automatisch)<br/>
       <strong>Sicherheit:</strong> Nur an 5V-USB betreiben · Vor Nässe schützen · Ab 3 Jahren
     </div>
-    {qr_card("Live-Simulator (.99.)", "Alle 13 Shows im Browser testen", URLS["sim_unified"], "simulator.html#unified", "LIVE", 21)}
+    {qr_card("Live-Simulator (.99.)", "Alle 13 Shows im Browser testen", URLS["sim_unified"], "simulator.html#unified", "LIVE", 21, URLS_QR["sim_unified"])}
   </div>
 </div>
 
@@ -395,20 +436,48 @@ def build_html(edition: str) -> str:
   <p class="lead">Du kannst deinen Baum nicht kaputtmachen! Sichere vor dem Start einfach <code>code.py</code> als <code>code.99.py</code> – und wähle deinen Lieblingsweg:</p>
 
   <div class="grid-3">
-    <div class="card card-gold">
-      <h4>1. Zero-Install</h4>
-      <p>Direkt in Chrome/Edge ohne Download:</p>
-      <p>• <a class="ext-link" href="{esc(URLS['simulator'])}">Simulator ↗</a><br/>• <a class="ext-link" href="{esc(URLS['web_editor'])}">Web-Editor ↗</a></p>
+    <div class="card card-gold card-split">
+      <div class="card-text">
+        <h4>1. Zero-Install</h4>
+        <p>Direkt in Chrome/Edge ohne Download:</p>
+        <p>• <a class="ext-link" href="{esc(URLS['simulator'])}">Simulator ↗</a><br/>• <a class="ext-link" href="{esc(URLS['web_editor'])}">Web-Editor ↗</a></p>
+      </div>
+      <div class="card-qrs">
+        <a class="card-qr-link" href="{esc(URLS['simulator'])}" title="Simulator">
+          {qr_svg(URLS_QR["simulator"], 11.5)}
+          <span class="card-qr-lbl">Simulator</span>
+        </a>
+        <a class="card-qr-link" href="{esc(URLS['web_editor'])}" title="Web-Editor">
+          {qr_svg(URLS_QR["web_editor"], 11.5)}
+          <span class="card-qr-lbl">Web-Editor</span>
+        </a>
+      </div>
     </div>
-    <div class="card card-green">
-      <h4>2. Desktop-IDE</h4>
-      <p>Für Zuhause &amp; offline:</p>
-      <p>• <a class="ext-link" href="{esc(ide_url)}">{esc(ide_name)} ↗</a><br/>(Win / Mac / Linux)</p>
+    <div class="card card-green card-split">
+      <div class="card-text">
+        <h4>2. Desktop-IDE</h4>
+        <p>Für Zuhause &amp; offline:</p>
+        <p>• <a class="ext-link" href="{esc(ide_url)}">{esc(ide_name)} ↗</a><br/>(Win / Mac / Linux)</p>
+      </div>
+      <div class="card-qrs">
+        <a class="card-qr-link" href="{esc(ide_url)}" title="{esc(ide_name)}">
+          {qr_svg(ide_qr_url, 15.0)}
+          <span class="card-qr-lbl">{esc(ide_name)}</span>
+        </a>
+      </div>
     </div>
-    <div class="card card-blue">
-      <h4>3. Blöcke</h4>
-      <p>Wie BBC micro:bit mit Blöcken:</p>
-      <p>• <a class="ext-link" href="{esc(URLS['makecode'])}">MakeCode ↗</a><br/>(<code>christmas-tree</code>)</p>
+    <div class="card card-blue card-split">
+      <div class="card-text">
+        <h4>3. Blöcke</h4>
+        <p>Wie BBC micro:bit mit Blöcken:</p>
+        <p>• <a class="ext-link" href="{esc(URLS['makecode'])}">MakeCode ↗</a><br/>(<code>christmas-tree</code>)</p>
+      </div>
+      <div class="card-qrs">
+        <a class="card-qr-link" href="{esc(URLS['makecode'])}" title="MakeCode">
+          {qr_svg(URLS_QR["makecode"], 15.0)}
+          <span class="card-qr-lbl">MakeCode</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -447,11 +516,11 @@ while True:
   <p class="lead">Einfach mit der Smartphone-Kamera scannen oder direkt im digitalen PDF anklicken:</p>
 
   <div class="qr-grid">
-    {qr_card("16-Seiten-Handbuch (PDF)", "Kompletter Kids-Kurs & Bedienungsanleitung", handbook_url, handbook_url.replace("https://", ""), "HANDBUCH", 22)}
-    {qr_card("Live-Simulator (.99.)", "Alle 13 Modi direkt im Browser testen", URLS["sim_unified"], "chatelao.github.io/aity-xmas-2026/simulator.html#unified", "SIMULATOR", 22)}
-    {qr_card("CircuitPython Web-Editor", "Zero-Install direkt in Chrome / Edge", URLS["web_editor"], "code.circuitpython.org", "ZERO-INSTALL", 22)}
+    {qr_card("16-Seiten-Handbuch (PDF)", "Kompletter Kids-Kurs & Bedienungsanleitung", handbook_url, handbook_url.replace("https://", ""), "HANDBUCH", 22, handbook_qr_url)}
+    {qr_card("Live-Simulator (.99.)", "Alle 13 Modi direkt im Browser testen", URLS["sim_unified"], "chatelao.github.io/aity-xmas-2026/simulator.html#unified", "SIMULATOR", 22, URLS_QR["sim_unified"])}
+    {qr_card("CircuitPython Web-Editor", "Zero-Install direkt in Chrome / Edge", URLS["web_editor"], "code.circuitpython.org", "ZERO-INSTALL", 22, URLS_QR["web_editor"])}
     {qr_ide}
-    {qr_card("MakeCode Blockly-Editor", "Visuelles Programmieren mit Blöcken", URLS["makecode"], "chatelao.github.io/pxt-maker/#editor", "BLÖCKE", 22)}
+    {qr_card("MakeCode Blockly-Editor", "Visuelles Programmieren mit Blöcken", URLS["makecode"], "chatelao.github.io/pxt-maker/#editor", "BLÖCKE", 22, URLS_QR["makecode"])}
     {qr_howto}
   </div>
 
