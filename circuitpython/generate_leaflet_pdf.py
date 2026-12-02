@@ -127,6 +127,73 @@ def load_unified_modes() -> list[str]:
     return []
 
 
+PROTOCOL_ICONS: dict[str, tuple[str, str]] = {
+    "usb": (
+        "USB",
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="12" cy="19.5" r="2.2" fill="currentColor" stroke="none"/>'
+        '<line x1="12" y1="17.3" x2="12" y2="4.5"/>'
+        '<polygon points="12,2.2 9.4,6 14.6,6" fill="currentColor" stroke="none"/>'
+        '<path d="M12 14.5 L6.8 11.2 L6.8 8.3"/>'
+        '<rect x="5.1" y="5.5" width="3.4" height="3.4" rx="0.5" fill="currentColor" stroke="none"/>'
+        '<path d="M12 12.2 L17.2 9.2 L17.2 7.2"/>'
+        '<circle cx="17.2" cy="5.8" r="1.7" fill="currentColor" stroke="none"/>'
+        "</svg>",
+    ),
+    "wifi": (
+        "Wi-Fi",
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M2.8 9.2a13.2 13.2 0 0 1 18.4 0"/>'
+        '<path d="M6.2 12.8a8.4 8.4 0 0 1 11.6 0"/>'
+        '<path d="M9.6 16.4a3.6 3.6 0 0 1 4.8 0"/>'
+        '<circle cx="12" cy="19.6" r="1.5" fill="currentColor" stroke="none"/>'
+        "</svg>",
+    ),
+    "thread": (
+        "Thread",
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="12" cy="4.5" r="2.1" fill="currentColor" stroke="none"/>'
+        '<circle cx="5.2" cy="17.5" r="2.1" fill="currentColor" stroke="none"/>'
+        '<circle cx="18.8" cy="17.5" r="2.1" fill="currentColor" stroke="none"/>'
+        '<circle cx="12" cy="13" r="2.3" fill="currentColor" stroke="none"/>'
+        '<line x1="12" y1="6.6" x2="12" y2="10.7"/>'
+        '<line x1="7" y1="16.4" x2="10.1" y2="14.2"/>'
+        '<line x1="17" y1="16.4" x2="13.9" y2="14.2"/>'
+        '<path d="M10.2 5.6 A8 8 0 0 0 4.6 15.5"/>'
+        '<path d="M13.8 5.6 A8 8 0 0 1 19.4 15.5"/>'
+        '<line x1="7.3" y1="18.2" x2="16.7" y2="18.2"/>'
+        "</svg>",
+    ),
+    "zigbee": (
+        "Zigbee",
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M6.2 6.2 A8.5 8.5 0 0 1 19.8 11.2"/>'
+        '<path d="M17.8 17.8 A8.5 8.5 0 0 1 4.2 12.8"/>'
+        '<polyline points="6.5,7.2 16.5,7.2 7.5,16.8 17.5,16.8" stroke-width="2.2"/>'
+        "</svg>",
+    ),
+    "bluetooth": (
+        "Bluetooth",
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'
+        '<polyline points="7,7 17,16.5 12,21 12,3 17,7.5 7,17"/>'
+        "</svg>",
+    ),
+}
+
+
+def protocol_badges_html(is_pro: bool) -> str:
+    keys = ("usb", "wifi", "thread", "zigbee", "bluetooth") if is_pro else ("usb",)
+    items = []
+    for k in keys:
+        label, svg = PROTOCOL_ICONS[k]
+        items.append(
+            f'<div class="proto-badge" title="{esc(label)}">'
+            f"{svg}<span>{esc(label)}</span>"
+            f"</div>"
+        )
+    return f'<div class="proto-badges">{"".join(items)}</div>'
+
+
 def build_html(edition: str, booklet: bool = False) -> str:
     is_pro = edition == "pro"
     modes = load_unified_modes()
@@ -220,11 +287,32 @@ def build_html(edition: str, booklet: bool = False) -> str:
   .cover {{ padding: 0; background: #FFFFFF; }}
   .cover-band {{
     background: #1B4332; color: #FFFFFF;
-    padding: 13mm 15mm 10mm 15mm;
+    padding: 12mm 15mm 10mm 15mm;
     border-bottom: 2.2mm solid #D4A853;
   }}
-  .kicker {{ color: #F3D28A; font-size: 9pt; font-weight: 700; letter-spacing: 0.6pt; margin-bottom: 2mm; }}
-  .cover-band h1 {{ margin: 0 0 3mm 0; font-size: 25pt; line-height: 1.15; }}
+  .cover-head-row {{
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 4mm;
+  }}
+  .cover-head-left {{ flex: 1; min-width: 0; }}
+  .proto-badges {{
+    flex-shrink: 0;
+    display: flex; gap: 1.5mm; align-items: center;
+  }}
+  .proto-badge {{
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 10.4mm; padding: 1.2mm 1.2mm 1mm 1.2mm;
+    border-radius: 1.6mm;
+    background: rgba(255, 255, 255, 0.10);
+    border: 0.3mm solid rgba(243, 210, 138, 0.48);
+    color: #FFFFFF;
+  }}
+  .proto-badge svg {{ width: 5mm; height: 5mm; display: block; color: #F3D28A; }}
+  .proto-badge span {{
+    font-size: 5.8pt; font-weight: 700; letter-spacing: 0.15pt;
+    margin-top: 0.6mm; line-height: 1; color: #F8FAFC;
+  }}
+  .kicker {{ color: #F3D28A; font-size: 8.2pt; font-weight: 700; letter-spacing: 0.35pt; margin-bottom: 2mm; }}
+  .cover-band h1 {{ margin: 0 0 3mm 0; font-size: 24pt; line-height: 1.15; }}
   .cover-band p {{ margin: 0; font-size: 11pt; color: #E2E8F0; }}
 
   .cover-body {{ padding: 7mm 15mm 0 15mm; }}
@@ -380,8 +468,13 @@ def build_html(edition: str, booklet: bool = False) -> str:
     page1 = f"""<!-- SEITE 1: VORDERSEITE / TITELSEITE -->
 <div class="page cover">
   <div class="cover-band">
-    <div class="kicker">{esc(brand)} · SCHNELLSTART-FALTBLATT</div>
-    <h1>Dein programmierbarer<br/>Weihnachtsbaum</h1>
+    <div class="cover-head-row">
+      <div class="cover-head-left">
+        <div class="kicker">{esc(brand)} · SCHNELLSTART-FALTBLATT</div>
+        <h1>Dein programmierbarer<br/>Weihnachtsbaum</h1>
+      </div>
+      {protocol_badges_html(is_pro)}
+    </div>
     <p>60 funkelnde NeoPixel-LEDs · 13 Lichtshows vorinstalliert (<code>.99.</code>) · Kinderleicht selbst programmierbar</p>
   </div>
   <div class="cover-body">
