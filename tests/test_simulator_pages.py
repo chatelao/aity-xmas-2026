@@ -756,10 +756,14 @@ pixels.show()
 
         leds = resistance_snapshot["leds"]
         self.assertEqual(len(leds), 60)
-        # Strictly Blue Only (R == 0, G == 0) with both Light Blue (>= 200) and Dark Blue (< 100)
-        self.assertTrue(all(r == 0 and g == 0 for (r, g, b) in leds))
-        self.assertTrue(any(b >= 200 for (_, _, b) in leds))
-        self.assertTrue(any(0 < b < 100 for (_, _, b) in leds))
+        # Star (50..59): only pulsing blue (uniform color across all 10 star LEDs)
+        star_leds = leds[50:]
+        self.assertEqual(len(set(star_leds)), 1)
+        self.assertTrue(star_leds[0][0] == 0 and star_leds[0][1] == 0 and star_leds[0][2] > 0)
+        # Lower segments (0..49): white key + blue shield
+        lower_leds = leds[:50]
+        self.assertTrue(any(r >= 200 and g >= 150 and b >= 200 for (r, g, b) in lower_leds))
+        self.assertTrue(any(r == 0 and g == 0 and b > 0 for (r, g, b) in lower_leds))
 
     def test_example_11_ingress_resistance(self):
         import contextlib
@@ -788,9 +792,12 @@ pixels.show()
         self.assertEqual(bridge.stderr, [])
         self.assertGreater(bridge.led_frames, 5)
         leds = mid_snapshot["leds"]
-        self.assertTrue(all(r == 0 and g == 0 for (r, g, b) in leds))
-        self.assertTrue(any(b >= 200 for (_, _, b) in leds))
-        self.assertTrue(any(0 < b < 100 for (_, _, b) in leds))
+        star_leds = leds[50:]
+        self.assertEqual(len(set(star_leds)), 1)
+        self.assertTrue(star_leds[0][0] == 0 and star_leds[0][1] == 0 and star_leds[0][2] > 0)
+        lower_leds = leds[:50]
+        self.assertTrue(any(r >= 200 and g >= 150 and b >= 200 for (r, g, b) in lower_leds))
+        self.assertTrue(any(r == 0 and g == 0 and b > 0 for (r, g, b) in lower_leds))
         out = buf.getvalue()
         self.assertIn("Ingress Resistance Logo Animation gestartet", out)
         self.assertIn("Ingress Resistance Tempo: 1.5x", out)
