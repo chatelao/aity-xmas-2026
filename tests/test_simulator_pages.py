@@ -756,23 +756,27 @@ pixels.show()
 
         leds = resistance_snapshot["leds"]
         self.assertEqual(len(leds), 60)
-        # Key & shield LEDs should be bright blue/cyan (b >= g and b > r)
-        self.assertTrue(any(b >= 200 and b >= g and b > r for (r, g, b) in leds))
+        # Strictly Blue Only (R == 0, G == 0) with both Light Blue (>= 200) and Dark Blue (< 100)
+        self.assertTrue(all(r == 0 and g == 0 for (r, g, b) in leds))
+        self.assertTrue(any(b >= 200 for (_, _, b) in leds))
+        self.assertTrue(any(0 < b < 100 for (_, _, b) in leds))
 
     def test_example_11_ingress_resistance(self):
         import contextlib
         import io
 
         buf = io.StringIO()
+        mid_snapshot = {}
 
         async def scenario(bridge):
-            await asyncio.sleep(0.3)
+            await asyncio.sleep(1.9)
+            mid_snapshot["leds"] = list(bridge.leds)
             # D6 cycles speed
             bridge.buttons["D6"] = True
             await asyncio.sleep(0.05)
             bridge.buttons["D6"] = False
             await asyncio.sleep(0.2)
-            # D5 replays intro
+            # D5 restarts scroll
             bridge.buttons["D5"] = True
             await asyncio.sleep(0.05)
             bridge.buttons["D5"] = False
@@ -783,11 +787,14 @@ pixels.show()
 
         self.assertEqual(bridge.stderr, [])
         self.assertGreater(bridge.led_frames, 5)
-        self.assertTrue(any(b >= 200 and b > r for (r, g, b) in bridge.leds))
+        leds = mid_snapshot["leds"]
+        self.assertTrue(all(r == 0 and g == 0 for (r, g, b) in leds))
+        self.assertTrue(any(b >= 200 for (_, _, b) in leds))
+        self.assertTrue(any(0 < b < 100 for (_, _, b) in leds))
         out = buf.getvalue()
         self.assertIn("Ingress Resistance Logo Animation gestartet", out)
         self.assertIn("Ingress Resistance Tempo: 1.5x", out)
-        self.assertIn("Ingress Resistance: Intro neu gestartet", out)
+        self.assertIn("Ingress Resistance: Scroll neu gestartet", out)
 
 
 class TestLocalHttpServing(unittest.TestCase):

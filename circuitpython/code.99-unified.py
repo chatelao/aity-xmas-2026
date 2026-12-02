@@ -250,13 +250,9 @@ def change_speed(step):
         print(f"Tempo: {SPEED_FACTORS[st.speed_idx]}x (Stufe {st.speed_idx}/8)")
 
 
-# --- Verstecktes Motiv: Ingress Resistance Logo ---
-RES_SHIELD = (8, 11, 13, 15, 17, 31, 44, 49, 32, 18, 0, 2, 4)
-RES_KEY_BOW_OUTER = (51, 52, 55, 56, 59)
-RES_KEY_BOW_INNER = (50, 53, 54, 57, 58)
-RES_KEY_SHAFT = (46, 45, 38, 39, 24, 9)
-RES_KEY_TEETH = (23, 22, 21, 7, 6, 5)
-RES_KEY_ALL = RES_KEY_BOW_INNER + RES_KEY_BOW_OUTER + RES_KEY_SHAFT + RES_KEY_TEETH
+# --- Verstecktes Motiv: Ingress Resistance Logo (Blue Only, Scroll L -> R) ---
+RES_LIGHT_BLUE = (0, 0, 255)   # Ingress (Light Blue)
+RES_DARK_BLUE = (0, 0, 130)    # Resistance (Dark Blue)
 
 
 def toggle_secret_mode():
@@ -276,88 +272,29 @@ def exit_secret_mode():
 
 
 def render_ingress_resistance(t):
-    # Hintergrund: tiefes XM-Blau mit dezentem Schimmer
-    bg_pulse = 0.5 + 0.5 * math.sin(t * 1.4)
-    bg_b = int(10 + 8 * bg_pulse)
-    pixels.fill((0, 2, bg_b))
+    # Scrollt von links (-0.45) nach rechts (+1.45) ueber den Baum
+    scroll_x = -0.45 + ((t * 0.48) % 1.90)
+    for i in range(NUM_PIXELS):
+        nx, ny = NORM_COORDS[i]
+        lx = nx - scroll_x
+        ly = ny - 0.50
 
-    # Phase 1 (0.0 .. 1.8s): Aufbau Schild -> Schluessel -> Portal-Flash
-    if t < 1.8:
-        if t < 0.6:
-            lit_n = int((t / 0.6) * len(RES_SHIELD)) + 1
-            for idx in range(min(lit_n, len(RES_SHIELD))):
-                pixels[RES_SHIELD[idx]] = (0, 95, 255)
-            return
-        for i in RES_SHIELD:
-            pixels[i] = (0, 85, 255)
+        # Ingress Schluessel (Light Blue)
+        bow_d = max(abs(lx) / 0.14, abs(ly - 0.23) / 0.14)
+        in_bow = bow_d <= 1.0 and (abs(lx) > 0.05 or abs(ly - 0.23) > 0.05)
+        in_shaft = abs(lx) <= 0.065 and -0.34 <= ly <= 0.15
+        in_tooth1 = 0.04 <= lx <= 0.19 and abs(ly + 0.12) <= 0.055
+        in_tooth2 = 0.04 <= lx <= 0.17 and abs(ly + 0.27) <= 0.055
 
-        if t < 1.2:
-            p = (t - 0.6) / 0.6
-            for i in RES_KEY_BOW_OUTER:
-                pixels[i] = (0, int(190 * min(1.0, p * 2.2)), 255)
-            for i in RES_KEY_BOW_INNER:
-                v = min(1.0, p * 2.0)
-                pixels[i] = (int(150 * v), int(245 * v), 255)
-            shaft_n = int(p * len(RES_KEY_SHAFT)) + 1
-            for idx in range(min(shaft_n, len(RES_KEY_SHAFT))):
-                pixels[RES_KEY_SHAFT[idx]] = (40, 225, 255)
-            if p > 0.45:
-                teeth_n = int(((p - 0.45) / 0.55) * len(RES_KEY_TEETH)) + 1
-                for idx in range(min(teeth_n, len(RES_KEY_TEETH))):
-                    pixels[RES_KEY_TEETH[idx]] = (80, 235, 255)
-            return
-
-        # Portal-Hack Flash (1.2 .. 1.8s)
-        flash = math.sin(((t - 1.2) / 0.6) * math.pi)
-        sr = int(130 * flash)
-        sg = int(90 + 165 * flash)
-        for i in RES_SHIELD:
-            pixels[i] = (sr, sg, 255)
-        kr = int(80 + 175 * flash)
-        kg = int(225 + 30 * flash)
-        for i in RES_KEY_ALL:
-            pixels[i] = (kr, kg, 255)
-        return
-
-    # Phase 2: Dauer-Animation (Resistance Schild + XM-Energiewelle durch den Schluessel)
-    shield_breath = 0.65 + 0.35 * math.sin(t * 2.2)
-    scan_pos = (t * 8.5) % len(RES_SHIELD)
-    for idx, i in enumerate(RES_SHIELD):
-        dist = abs(idx - scan_pos)
-        if dist > len(RES_SHIELD) * 0.5:
-            dist = len(RES_SHIELD) - dist
-        glow = max(0.0, 1.0 - dist / 2.2)
-        r = int(40 * glow * glow)
-        g = int(75 * shield_breath + 160 * glow)
-        b = int(210 * shield_breath + 45 * glow)
-        pixels[i] = (r, min(255, g), min(255, b))
-
-    # XM-Welle wandert vom Stern-Kopf (ny=1.0) den Schaft hinunter bis zum Schluesselbart (ny=0.0)
-    wave_y = 1.15 - ((t * 0.65) % 1.45)
-    for i in RES_KEY_BOW_OUTER:
-        ny = NORM_COORDS[i][1]
-        w = max(0.0, 1.0 - abs(ny - wave_y) / 0.28)
-        pixels[i] = (int(120 * w), int(185 + 70 * w), 255)
-
-    bow_pulse = 0.75 + 0.25 * math.sin(t * 3.6)
-    for i in RES_KEY_BOW_INNER:
-        ny = NORM_COORDS[i][1]
-        w = max(0.0, 1.0 - abs(ny - wave_y) / 0.28)
-        pixels[i] = (
-            min(255, int(130 * bow_pulse + 125 * w)),
-            min(255, int(235 * bow_pulse + 20 * w)),
-            255,
-        )
-
-    for i in RES_KEY_SHAFT:
-        ny = NORM_COORDS[i][1]
-        w = max(0.0, 1.0 - abs(ny - wave_y) / 0.24)
-        pixels[i] = (int(35 + 215 * w), int(210 + 45 * w), 255)
-
-    for i in RES_KEY_TEETH:
-        ny = NORM_COORDS[i][1]
-        w = max(0.0, 1.0 - abs(ny - wave_y) / 0.26)
-        pixels[i] = (int(70 + 185 * w), int(225 + 30 * w), 255)
+        if in_bow or in_shaft or in_tooth1 or in_tooth2:
+            pixels[i] = RES_LIGHT_BLUE
+        else:
+            # Resistance Schild (Dark Blue)
+            hex_d = max(abs(lx) / 0.36, (abs(lx) * 0.5 + abs(ly) * 0.866) / 0.44)
+            if 0.68 <= hex_d <= 1.05:
+                pixels[i] = RES_DARK_BLUE
+            else:
+                pixels[i] = BLACK
 
 
 def handle_serial_key(ch):
