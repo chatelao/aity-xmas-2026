@@ -195,6 +195,27 @@
     const ledNodes = [];
     let hoveredIdx = -1;
     let paletteIdx = 0;
+    let modeIdx = 0;
+    let speedIdx = 2; // 1.0x
+
+    const HERO_MODES = ["Funkeln", "Lauflicht", "Welle", "Polar-Wirbel", "Segmente"];
+    const SPEED_FACTORS = [0.4, 0.7, 1.0, 1.5, 2.2];
+
+    // Precompute tree center & polar coordinates for Welle / Polar-Wirbel modes
+    const CX = 19.43;
+    const CY = 34.28;
+    const pixelGeom = PIXEL_COORDS.map(([x, y, seg]) => {
+      const dx = x - CX;
+      const dy = y - CY;
+      return {
+        seg,
+        r: Math.hypot(dx, dy),
+        theta: Math.atan2(dy, dx),
+      };
+    });
+
+    const trail = new Float32Array(PIXEL_COORDS.length);
+    let lastHead = -1;
 
     for (let i = 0; i < PIXEL_COORDS.length; i++) {
       const [x, y, seg] = PIXEL_COORDS[i];
@@ -237,39 +258,278 @@
       ledNodes.push({ chip, glow, seg });
     }
 
-    if (paletteBtn) {
-      paletteBtn.addEventListener("click", () => {
-        paletteIdx = (paletteIdx + 1) % HERO_PALETTES.length;
+    function updatePaletteLabel() {
+      if (paletteBtn) {
         paletteBtn.textContent = `Palette: ${HERO_PALETTES[paletteIdx].name}`;
-      });
+      }
     }
 
+    function showStatus(text) {
+      hoveredIdx = -1;
+      if (inspector) {
+        inspector.textContent = text;
+      }
+    }
+
+    function stepMode(delta) {
+      modeIdx = (modeIdx + delta + HERO_MODES.length) % HERO_MODES.length;
+      trail.fill(0);
+      lastHead = -1;
+      showStatus(`Modus ${modeIdx + 1}/${HERO_MODES.length}: ${HERO_MODES[modeIdx]} · ${HERO_PALETTES[paletteIdx].name}`);
+    }
+
+    function stepPalette(delta) {
+      paletteIdx = (paletteIdx + delta + HERO_PALETTES.length) % HERO_PALETTES.length;
+      updatePaletteLabel();
+      showStatus(`Palette: ${HERO_PALETTES[paletteIdx].name} · Modus: ${HERO_MODES[modeIdx]}`);
+    }
+
+    function stepSpeed(delta) {
+      const next = Math.max(0, Math.min(SPEED_FACTORS.length - 1, speedIdx + delta));
+      speedIdx = next;
+      showStatus(`Tempo: ${SPEED_FACTORS[speedIdx]}× · Modus: ${HERO_MODES[modeIdx]}`);
+    }
+
+    if (paletteBtn) {
+      paletteBtn.addEventListener("click", () => stepPalette(1));
+    }
+
+    // Bind Taster D5 & Taster D6 with Single Tap (mode), Long Hold (palette), Double Tap (speed)
+    function bindHeroButton(btnEl, stateEl, { onSingleTap, onLongHold, onDoubleTap }) {
+      if (!btnEl || !stateEl) return;
+      const TAP_WINDOW_MS = 320;
+      const LONG_HOLD_MS = 520;
+      const HOLD_REPEAT_MS = 320;
+
+      let pressed = false;
+      let longActive = false;
+      let tapCount = 0;
+      let tapTimer = null;
+      let holdTimer = null;
+      let repeatTimer = null;
+
+      function clearHoldTimers() {
+        if (holdTimer) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+        if (repeatTimer) {
+          clearInterval(repeatTimer);
+          repeatTimer = null;
+        }
+      }
+
+      function setVisual(isDown) {
+        btnEl.classList.toggle("is-pressed", isDown);
+        btnEl.setAttribute("aria-pressed", String(isDown));
+        stateEl.textContent = isDown ? "LOW" : "HIGH";
+      }
+
+      function pressDown() {
+        if (pressed) return;
+        pressed = true;
+        longActive = false;
+        setVisual(true);
+        if (tapTimer) {
+          clearTimeout(tapTimer);
+          tapTimer = null;
+        }
+        clearHoldTimers();
+        holdTimer = setTimeout(() => {
+          if (!pressed) return;
+          longActive = true;
+          tapCount = 0;
+          onLongHold();
+          repeatTimer = setInterval(() => {
+            if (pressed) onLongHold();
+          }, HOLD_REPEAT_MS);
+        }, LONG_HOLD_MS);
+      }
+
+      function releaseUp() {
+        if (!pressed) return;
+        pressed = false;
+        setVisual(false);
+        clearHoldTimers();
+
+        if (longActive) {
+          longActive = false;
+          tapCount = 0;
+          return;
+        }
+
+        tapCount += 1;
+        if (tapCount >= 2) {
+          tapCount = 0;
+          if (tapTimer) {
+            clearTimeout(tapTimer);
+            tapTimer = null;
+          }
+          onDoubleTap();
+        } else {
+          tapTimer = setTimeout(() => {
+            tapTimer = null;
+            if (tapCount === 1) {
+              tapCount = 0;
+              onSingleTap();
+            }
+          }, TAP_WINDOW_MS);
+        }
+      }
+
+      btnEl.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        if (e.pointerId !== undefined) {
+          btnEl.setPointerCapture?.(e.pointerId);
+        }
+        pressDown();
+      });
+      btnEl.addEventListener("pointerup", releaseUp);
+      btnEl.addEventListener("pointercancel", releaseUp);
+      btnEl.addEventListener("lostpointercapture", releaseUp);
+      btnEl.addEventListener("keydown", (e) => {
+        if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+          e.preventDefault();
+          pressDown();
+        }
+      });
+      btnEl.addEventListener("keyup", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          releaseUp();
+        }
+      });
+      btnEl.addEventListener("blur", releaseUp);
+    }
+
+    bindHeroButton(
+      document.getElementById("btn-hero-d5"),
+      document.getElementById("hero-state-d5"),
+      {
+        onSingleTap: () => stepMode(-1),
+        onLongHold: () => stepPalette(-1),
+        onDoubleTap: () => stepSpeed(-1),
+      }
+    );
+
+    bindHeroButton(
+      document.getElementById("btn-hero-d6"),
+      document.getElementById("hero-state-d6"),
+      {
+        onSingleTap: () => stepMode(1),
+        onLongHold: () => stepPalette(1),
+        onDoubleTap: () => stepSpeed(1),
+      }
+    );
+
+    let lastNow = null;
+    let phaseT = 0;
+
     function animateHero(now) {
-      const t = now * 0.0016;
+      if (lastNow === null) lastNow = now;
+      const dt = Math.min(0.1, Math.max(0, (now - lastNow) * 0.001));
+      lastNow = now;
+      phaseT += dt * SPEED_FACTORS[speedIdx];
+
       const pal = HERO_PALETTES[paletteIdx].colors;
 
-      for (let i = 0; i < ledNodes.length; i++) {
-        const node = ledNodes[i];
-        let r;
-        let g;
-        let b;
-        if (node.seg === 4) {
-          // Warm gold star shimmer
-          const pulse = 0.72 + 0.28 * Math.sin(t * 2.1 + i * 0.9);
-          r = Math.round(248 * pulse);
-          g = Math.round(202 * pulse);
-          b = Math.round(88 * pulse);
-        } else {
-          const base = pal[(i * 7 + node.seg) % pal.length];
-          const wave = 0.55 + 0.45 * Math.sin(t * 1.4 + i * 1.37);
-          r = Math.round(base[0] * wave);
-          g = Math.round(base[1] * wave);
-          b = Math.round(base[2] * wave);
+      if (modeIdx === 1) {
+        // Mode 1: Lauflicht
+        const head = Math.floor(phaseT * 22) % ledNodes.length;
+        if (head !== lastHead) {
+          for (let i = 0; i < trail.length; i++) {
+            trail[i] *= 0.62;
+          }
+          trail[head] = 1.0;
+          lastHead = head;
         }
-        const hex = `rgb(${r},${g},${b})`;
-        node.chip.setAttribute("fill", hex);
-        node.glow.setAttribute("fill", hex);
-        node.glow.setAttribute("opacity", hoveredIdx === i ? "0.85" : "0.55");
+        for (let i = 0; i < ledNodes.length; i++) {
+          const node = ledNodes[i];
+          const base = pal[(i + node.seg) % pal.length];
+          const v = trail[i];
+          const r = Math.round(base[0] * v);
+          const g = Math.round(base[1] * v);
+          const b = Math.round(base[2] * v);
+          const hex = `rgb(${r},${g},${b})`;
+          node.chip.setAttribute("fill", hex);
+          node.glow.setAttribute("fill", hex);
+          node.glow.setAttribute("opacity", hoveredIdx === i ? "0.9" : (v * 0.7).toFixed(2));
+        }
+      } else if (modeIdx === 2) {
+        // Mode 2: Radial Welle
+        const waveR = (phaseT * 38) % 52;
+        const waveW = 10;
+        for (let i = 0; i < ledNodes.length; i++) {
+          const node = ledNodes[i];
+          const d = Math.abs(pixelGeom[i].r - waveR);
+          const intensity = d < waveW ? Math.pow(1 - d / waveW, 1.6) : 0.05;
+          const base = pal[node.seg % pal.length];
+          const r = Math.round(base[0] * intensity);
+          const g = Math.round(base[1] * intensity);
+          const b = Math.round(base[2] * intensity);
+          const hex = `rgb(${r},${g},${b})`;
+          node.chip.setAttribute("fill", hex);
+          node.glow.setAttribute("fill", hex);
+          node.glow.setAttribute("opacity", hoveredIdx === i ? "0.88" : (intensity * 0.68).toFixed(2));
+        }
+      } else if (modeIdx === 3) {
+        // Mode 3: Polar-Wirbel
+        const sweep = phaseT * 3.2;
+        for (let i = 0; i < ledNodes.length; i++) {
+          const node = ledNodes[i];
+          const { r: rad, theta } = pixelGeom[i];
+          const wave = 0.5 + 0.5 * Math.sin(theta * 2.0 - sweep + rad * 0.14);
+          const base = pal[Math.floor(((theta + Math.PI) / (2 * Math.PI)) * pal.length + phaseT * 0.4) % pal.length];
+          const r = Math.round(base[0] * wave);
+          const g = Math.round(base[1] * wave);
+          const b = Math.round(base[2] * wave);
+          const hex = `rgb(${r},${g},${b})`;
+          node.chip.setAttribute("fill", hex);
+          node.glow.setAttribute("fill", hex);
+          node.glow.setAttribute("opacity", hoveredIdx === i ? "0.85" : (wave * 0.62).toFixed(2));
+        }
+      } else if (modeIdx === 4) {
+        // Mode 4: Segmente
+        const activeSeg = Math.floor(phaseT * 1.4) % 5;
+        for (let i = 0; i < ledNodes.length; i++) {
+          const node = ledNodes[i];
+          const isActive = node.seg === activeSeg;
+          const level = isActive ? 0.95 : 0.08;
+          const base = pal[(node.seg + i % 2) % pal.length];
+          const r = Math.round(base[0] * level);
+          const g = Math.round(base[1] * level);
+          const b = Math.round(base[2] * level);
+          const hex = `rgb(${r},${g},${b})`;
+          node.chip.setAttribute("fill", hex);
+          node.glow.setAttribute("fill", hex);
+          node.glow.setAttribute("opacity", hoveredIdx === i ? "0.9" : (isActive ? "0.68" : "0.08"));
+        }
+      } else {
+        // Mode 0: Funkeln (default)
+        const t = phaseT * 1.6;
+        for (let i = 0; i < ledNodes.length; i++) {
+          const node = ledNodes[i];
+          let r;
+          let g;
+          let b;
+          if (node.seg === 4) {
+            // Warm gold star shimmer
+            const pulse = 0.72 + 0.28 * Math.sin(t * 2.1 + i * 0.9);
+            r = Math.round(248 * pulse);
+            g = Math.round(202 * pulse);
+            b = Math.round(88 * pulse);
+          } else {
+            const base = pal[(i * 7 + node.seg) % pal.length];
+            const wave = 0.55 + 0.45 * Math.sin(t * 1.4 + i * 1.37);
+            r = Math.round(base[0] * wave);
+            g = Math.round(base[1] * wave);
+            b = Math.round(base[2] * wave);
+          }
+          const hex = `rgb(${r},${g},${b})`;
+          node.chip.setAttribute("fill", hex);
+          node.glow.setAttribute("fill", hex);
+          node.glow.setAttribute("opacity", hoveredIdx === i ? "0.85" : "0.55");
+        }
       }
       requestAnimationFrame(animateHero);
     }

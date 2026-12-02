@@ -115,6 +115,21 @@
         <div id="hero-led-inspector" class="hero-stage-inspector">
           Maus über eine der 60 LEDs bewegen, um Index &amp; Segment zu prüfen
         </div>
+        <div class="hero-buttons-panel" aria-label="Hardware-Taster D5 und D6">
+          <div class="hero-buttons-row">
+            <button id="btn-hero-d5" class="hero-hw-btn" type="button" aria-pressed="false" title="Taster D5 (board.D5): Klick = Modus zurück · Halten = Palette zurück · 2× = Langsamer">
+              <span class="hero-hw-btn-cap"></span>
+              <span class="hero-hw-btn-label">TASTER <strong>D5</strong></span>
+              <span id="hero-state-d5" class="hero-hw-btn-state">HIGH</span>
+            </button>
+            <button id="btn-hero-d6" class="hero-hw-btn" type="button" aria-pressed="false" title="Taster D6 (board.D6): Klick = Nächster Modus · Halten = Nächste Palette · 2× = Schneller">
+              <span class="hero-hw-btn-cap"></span>
+              <span class="hero-hw-btn-label">TASTER <strong>D6</strong></span>
+              <span id="hero-state-d6" class="hero-hw-btn-state">HIGH</span>
+            </button>
+          </div>
+          <p class="hero-buttons-hint">Klick: Modus ◀/▶ · Halten: Palette · 2× Klick: Tempo</p>
+        </div>
       </aside>
     </section>
 
