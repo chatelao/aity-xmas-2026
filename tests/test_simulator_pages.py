@@ -359,7 +359,7 @@ class TestPagesStructure(unittest.TestCase):
     def test_examples_match_source_files_verbatim(self):
         ex_js = (DOCS / "examples.js").read_text(encoding="utf-8")
         examples = json.loads(ex_js.split("window.XMAS_EXAMPLES = ", 1)[1].rsplit(";", 1)[0])
-        self.assertEqual(len(examples), 8, "Expected all 8 examples")
+        self.assertEqual(len(examples), 9, "Expected all 9 examples")
 
         for ex in examples:
             src_path = ROOT / ex["file"]
@@ -718,6 +718,76 @@ pixels.show()
         self.assertIn("Modus: 12: Stille Nacht Atemzug", out)
         self.assertIn("Tempo: 1.4x", out)
         self.assertIn("Tempo: 1.0x", out)
+        self.assertNotIn("Ingress Resistance", out)
+
+    def test_unified_hidden_ingress_resistance(self):
+        import contextlib
+        import io
+
+        buf = io.StringIO()
+        resistance_snapshot = {}
+
+        async def scenario(bridge):
+            await asyncio.sleep(0.12)
+            # Quad tap D6 (4x schnell druecken) -> verstecktes Ingress Resistance Motiv
+            for _ in range(4):
+                bridge.buttons["D6"] = True
+                await asyncio.sleep(0.07)
+                bridge.buttons["D6"] = False
+                await asyncio.sleep(0.08)
+            # Wait through intro into steady animation
+            await asyncio.sleep(1.9)
+            resistance_snapshot["leds"] = list(bridge.leds)
+
+            # Single tap D5 -> exit back to normal mode
+            bridge.buttons["D5"] = True
+            await asyncio.sleep(0.06)
+            bridge.buttons["D5"] = False
+            await asyncio.sleep(0.45)
+
+        with contextlib.redirect_stdout(buf):
+            bridge = self._run_sim(self.examples["unified"], scenario)
+
+        self.assertEqual(bridge.stderr, [])
+        out = buf.getvalue()
+        self.assertIn("Verstecktes Motiv: Ingress Resistance", out)
+        self.assertEqual(out.count("Tempo:"), 1)
+        self.assertIn("Modus: 0: TwinkleFOX", out)
+
+        leds = resistance_snapshot["leds"]
+        self.assertEqual(len(leds), 60)
+        # Key & shield LEDs should be bright blue/cyan (b >= g and b > r)
+        self.assertTrue(any(b >= 200 and b >= g and b > r for (r, g, b) in leds))
+
+    def test_example_11_ingress_resistance(self):
+        import contextlib
+        import io
+
+        buf = io.StringIO()
+
+        async def scenario(bridge):
+            await asyncio.sleep(0.3)
+            # D6 cycles speed
+            bridge.buttons["D6"] = True
+            await asyncio.sleep(0.05)
+            bridge.buttons["D6"] = False
+            await asyncio.sleep(0.2)
+            # D5 replays intro
+            bridge.buttons["D5"] = True
+            await asyncio.sleep(0.05)
+            bridge.buttons["D5"] = False
+            await asyncio.sleep(0.2)
+
+        with contextlib.redirect_stdout(buf):
+            bridge = self._run_sim(self.examples["ex11"], scenario)
+
+        self.assertEqual(bridge.stderr, [])
+        self.assertGreater(bridge.led_frames, 5)
+        self.assertTrue(any(b >= 200 and b > r for (r, g, b) in bridge.leds))
+        out = buf.getvalue()
+        self.assertIn("Ingress Resistance Logo Animation gestartet", out)
+        self.assertIn("Ingress Resistance Tempo: 1.5x", out)
+        self.assertIn("Ingress Resistance: Intro neu gestartet", out)
 
 
 class TestLocalHttpServing(unittest.TestCase):

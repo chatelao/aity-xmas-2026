@@ -75,9 +75,9 @@ NUM_MODES = len(MODE_NAMES)
 SPEED_FACTORS = (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0)
 DEFAULT_SPEED_IDX = 4  # 1.0x
 
-# --- Gesten-Erkennung (Single Tap, Double Tap, Long Hold) ---
+# --- Gesten-Erkennung (Single Tap, Double Tap, Quad Tap, Long Hold) ---
 DEBOUNCE_S = 0.025
-DOUBLE_TAP_S = 0.35
+TAP_WINDOW_S = 0.35
 LONG_HOLD_S = 0.55
 HOLD_REPEAT_S = 0.25
 
@@ -90,7 +90,7 @@ class ButtonGesture:
         self.last_raw_change = 0.0
         self.press_time = 0.0
         self.release_time = 0.0
-        self.pending_tap = False
+        self.tap_count = 0
         self.long_active = False
         self.last_repeat = 0.0
         self.suppress_release = False
@@ -108,16 +108,20 @@ class ButtonGesture:
                 # Gedrueckt
                 self.press_time = now
                 self.long_active = False
-                if self.pending_tap and (now - self.release_time) <= DOUBLE_TAP_S:
-                    self.pending_tap = False
-                    self.suppress_release = True
-                    events.append("double_tap")
+                if self.tap_count > 0 and (now - self.release_time) <= TAP_WINDOW_S:
+                    if self.tap_count == 3:
+                        self.tap_count = 0
+                        self.suppress_release = True
+                        events.append("quad_tap")
+                    else:
+                        self.suppress_release = False
                 else:
+                    self.tap_count = 0
                     self.suppress_release = False
             else:
                 # Losgelassen
                 if not self.suppress_release and not self.long_active:
-                    self.pending_tap = True
+                    self.tap_count += 1
                     self.release_time = now
                 self.long_active = False
                 self.suppress_release = False
@@ -125,16 +129,19 @@ class ButtonGesture:
         if self.debounced_pressed and not self.suppress_release:
             if not self.long_active and (now - self.press_time) >= LONG_HOLD_S:
                 self.long_active = True
-                self.pending_tap = False
+                self.tap_count = 0
                 self.last_repeat = now
                 events.append("long_hold")
             elif self.long_active and (now - self.last_repeat) >= HOLD_REPEAT_S:
                 self.last_repeat = now
                 events.append("long_hold")
 
-        if self.pending_tap and (now - self.release_time) > DOUBLE_TAP_S:
-            self.pending_tap = False
-            events.append("single_tap")
+        if not self.debounced_pressed and self.tap_count > 0 and (now - self.release_time) > TAP_WINDOW_S:
+            if self.tap_count == 1:
+                events.append("single_tap")
+            elif self.tap_count == 2:
+                events.append("double_tap")
+            self.tap_count = 0
 
         return events
 
@@ -192,6 +199,8 @@ class _State:
         self.chase_accum = 0.0
         self.seg_accum = 0.0
         self.wave_radius = 0.0
+        self.secret_active = False
+        self.secret_t = 0.0
 
 
 st = _State()
@@ -219,6 +228,7 @@ def reset_mode_state():
 
 
 def change_mode(step):
+    st.secret_active = False
     st.save_due = time.monotonic() + SAVE_DELAY_S
     st.mode_idx = (st.mode_idx + step) % NUM_MODES
     reset_mode_state()
@@ -238,6 +248,116 @@ def change_speed(step):
         st.speed_idx = n
         st.save_due = time.monotonic() + SAVE_DELAY_S
         print(f"Tempo: {SPEED_FACTORS[st.speed_idx]}x (Stufe {st.speed_idx}/8)")
+
+
+# --- Verstecktes Motiv: Ingress Resistance Logo ---
+RES_SHIELD = (8, 11, 13, 15, 17, 31, 44, 49, 32, 18, 0, 2, 4)
+RES_KEY_BOW_OUTER = (51, 52, 55, 56, 59)
+RES_KEY_BOW_INNER = (50, 53, 54, 57, 58)
+RES_KEY_SHAFT = (46, 45, 38, 39, 24, 9)
+RES_KEY_TEETH = (23, 22, 21, 7, 6, 5)
+RES_KEY_ALL = RES_KEY_BOW_INNER + RES_KEY_BOW_OUTER + RES_KEY_SHAFT + RES_KEY_TEETH
+
+
+def toggle_secret_mode():
+    if st.secret_active:
+        exit_secret_mode()
+    else:
+        st.secret_active = True
+        st.secret_t = 0.0
+        pixels.fill(BLACK)
+        print("Verstecktes Motiv: Ingress Resistance")
+
+
+def exit_secret_mode():
+    st.secret_active = False
+    reset_mode_state()
+    print(f"Modus: {MODE_NAMES[st.mode_idx]}")
+
+
+def render_ingress_resistance(t):
+    # Hintergrund: tiefes XM-Blau mit dezentem Schimmer
+    bg_pulse = 0.5 + 0.5 * math.sin(t * 1.4)
+    bg_b = int(10 + 8 * bg_pulse)
+    pixels.fill((0, 2, bg_b))
+
+    # Phase 1 (0.0 .. 1.8s): Aufbau Schild -> Schluessel -> Portal-Flash
+    if t < 1.8:
+        if t < 0.6:
+            lit_n = int((t / 0.6) * len(RES_SHIELD)) + 1
+            for idx in range(min(lit_n, len(RES_SHIELD))):
+                pixels[RES_SHIELD[idx]] = (0, 95, 255)
+            return
+        for i in RES_SHIELD:
+            pixels[i] = (0, 85, 255)
+
+        if t < 1.2:
+            p = (t - 0.6) / 0.6
+            for i in RES_KEY_BOW_OUTER:
+                pixels[i] = (0, int(190 * min(1.0, p * 2.2)), 255)
+            for i in RES_KEY_BOW_INNER:
+                v = min(1.0, p * 2.0)
+                pixels[i] = (int(150 * v), int(245 * v), 255)
+            shaft_n = int(p * len(RES_KEY_SHAFT)) + 1
+            for idx in range(min(shaft_n, len(RES_KEY_SHAFT))):
+                pixels[RES_KEY_SHAFT[idx]] = (40, 225, 255)
+            if p > 0.45:
+                teeth_n = int(((p - 0.45) / 0.55) * len(RES_KEY_TEETH)) + 1
+                for idx in range(min(teeth_n, len(RES_KEY_TEETH))):
+                    pixels[RES_KEY_TEETH[idx]] = (80, 235, 255)
+            return
+
+        # Portal-Hack Flash (1.2 .. 1.8s)
+        flash = math.sin(((t - 1.2) / 0.6) * math.pi)
+        sr = int(130 * flash)
+        sg = int(90 + 165 * flash)
+        for i in RES_SHIELD:
+            pixels[i] = (sr, sg, 255)
+        kr = int(80 + 175 * flash)
+        kg = int(225 + 30 * flash)
+        for i in RES_KEY_ALL:
+            pixels[i] = (kr, kg, 255)
+        return
+
+    # Phase 2: Dauer-Animation (Resistance Schild + XM-Energiewelle durch den Schluessel)
+    shield_breath = 0.65 + 0.35 * math.sin(t * 2.2)
+    scan_pos = (t * 8.5) % len(RES_SHIELD)
+    for idx, i in enumerate(RES_SHIELD):
+        dist = abs(idx - scan_pos)
+        if dist > len(RES_SHIELD) * 0.5:
+            dist = len(RES_SHIELD) - dist
+        glow = max(0.0, 1.0 - dist / 2.2)
+        r = int(40 * glow * glow)
+        g = int(75 * shield_breath + 160 * glow)
+        b = int(210 * shield_breath + 45 * glow)
+        pixels[i] = (r, min(255, g), min(255, b))
+
+    # XM-Welle wandert vom Stern-Kopf (ny=1.0) den Schaft hinunter bis zum Schluesselbart (ny=0.0)
+    wave_y = 1.15 - ((t * 0.65) % 1.45)
+    for i in RES_KEY_BOW_OUTER:
+        ny = NORM_COORDS[i][1]
+        w = max(0.0, 1.0 - abs(ny - wave_y) / 0.28)
+        pixels[i] = (int(120 * w), int(185 + 70 * w), 255)
+
+    bow_pulse = 0.75 + 0.25 * math.sin(t * 3.6)
+    for i in RES_KEY_BOW_INNER:
+        ny = NORM_COORDS[i][1]
+        w = max(0.0, 1.0 - abs(ny - wave_y) / 0.28)
+        pixels[i] = (
+            min(255, int(130 * bow_pulse + 125 * w)),
+            min(255, int(235 * bow_pulse + 20 * w)),
+            255,
+        )
+
+    for i in RES_KEY_SHAFT:
+        ny = NORM_COORDS[i][1]
+        w = max(0.0, 1.0 - abs(ny - wave_y) / 0.24)
+        pixels[i] = (int(35 + 215 * w), int(210 + 45 * w), 255)
+
+    for i in RES_KEY_TEETH:
+        ny = NORM_COORDS[i][1]
+        w = max(0.0, 1.0 - abs(ny - wave_y) / 0.26)
+        pixels[i] = (int(70 + 185 * w), int(225 + 30 * w), 255)
 
 
 def handle_serial_key(ch):
@@ -296,16 +416,26 @@ while True:
     ev6 = gest_d6.update(now)
 
     for ev in ev5:
-        if ev == "single_tap":
-            change_mode(-1)
+        if ev == "quad_tap":
+            toggle_secret_mode()
+        elif ev == "single_tap":
+            if st.secret_active:
+                exit_secret_mode()
+            else:
+                change_mode(-1)
         elif ev == "long_hold":
             change_palette(-1)
         elif ev == "double_tap":
             change_speed(-1)
 
     for ev in ev6:
-        if ev == "single_tap":
-            change_mode(1)
+        if ev == "quad_tap":
+            toggle_secret_mode()
+        elif ev == "single_tap":
+            if st.secret_active:
+                exit_secret_mode()
+            else:
+                change_mode(1)
         elif ev == "long_hold":
             change_palette(1)
         elif ev == "double_tap":
@@ -324,7 +454,11 @@ while True:
     phase_t += dt * speed_factor
 
     # --- Aktiven Modus rendern ---
-    if st.mode_idx == 0:
+    if st.secret_active:
+        st.secret_t += dt * speed_factor
+        render_ingress_resistance(st.secret_t)
+
+    elif st.mode_idx == 0:
         # 0: TwinkleFOX
         render_twinkle_tree(
             pixels,
