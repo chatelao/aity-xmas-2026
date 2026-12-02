@@ -250,7 +250,7 @@ def change_speed(step):
         print(f"Tempo: {SPEED_FACTORS[st.speed_idx]}x (Stufe {st.speed_idx}/8)")
 
 
-# --- Verstecktes Motiv: Ingress Resistance Logo (Unicolor unten L -> R, helleres Ingress-Blau am Stern) ---
+# --- Verstecktes Motiv: Ingress Resistance Logo (Unicolor unten Oben -> Unten, helleres Ingress-Blau am Stern) ---
 RES_LOGO_BLUE = (0, 145, 230)  # Unicolor Resistance-Blau (wie im Logo)
 
 
@@ -281,12 +281,13 @@ def render_ingress_resistance(t):
         k = face * sweep
         pixels[i] = (int(lr * k), int(lg * k), int(lb * k))
 
-    # Untere Segmente (0..49): Unicolor Resistance-Logo scrollt L -> R
-    scroll_x = -0.45 + ((t * 0.45) % 1.90)
+    # Untere Segmente (0..49): Unicolor Resistance-Logo scrollt in exakten mm-Koordinaten Oben -> Unten
+    scroll_y = 58.0 - ((t * 22.0) % 74.0)
+    scale = 42.0
     for i in range(50):
-        nx, ny = NORM_COORDS[i]
-        lx = nx - scroll_x
-        ly = ny - 0.26
+        x, y, _ = PIXEL_COORDS[i]
+        lx = (x - CX) / scale
+        ly = (y - scroll_y) / scale
 
         # Aeusserer Schild (oben flach mit Luecke, Seiten senkrecht, unten V-Spitze)
         in_shield_top = abs(lx) <= 0.30 and 0.23 <= ly <= 0.30 and abs(lx) >= 0.04

@@ -771,10 +771,13 @@ pixels.show()
         import io
 
         buf = io.StringIO()
+        early_snapshot = {}
         mid_snapshot = {}
 
         async def scenario(bridge):
-            await asyncio.sleep(1.9)
+            await asyncio.sleep(0.55)
+            early_snapshot["leds"] = list(bridge.leds)
+            await asyncio.sleep(1.35)
             mid_snapshot["leds"] = list(bridge.leds)
             # D6 cycles speed
             bridge.buttons["D6"] = True
@@ -792,6 +795,12 @@ pixels.show()
 
         self.assertEqual(bridge.stderr, [])
         self.assertGreater(bridge.led_frames, 5)
+        early_lit_idx = [i for i, c in enumerate(early_snapshot["leds"][:50]) if c != (0, 0, 0)]
+        mid_lit_idx = [i for i, c in enumerate(mid_snapshot["leds"][:50]) if c != (0, 0, 0)]
+        self.assertTrue(early_lit_idx)
+        self.assertTrue(mid_lit_idx)
+        # Top-to-bottom motion: higher LED indices (upper segments) lit earlier than lower indices
+        self.assertGreater(sum(early_lit_idx) / len(early_lit_idx), sum(mid_lit_idx) / len(mid_lit_idx))
         leds = mid_snapshot["leds"]
         star_leds = leds[50:]
         self.assertGreater(len(set(star_leds)), 1)

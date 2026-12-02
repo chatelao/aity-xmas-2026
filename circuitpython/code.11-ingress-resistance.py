@@ -1,22 +1,23 @@
 # code.11-ingress-resistance.py
-# Eigenstaendiges Beispiel: Ingress Resistance Logo (Unicolor unten L -> R, helleres Ingress-Blau am Stern)
+# Eigenstaendiges Beispiel: Ingress Resistance Logo (Unicolor unten Oben -> Unten, helleres Ingress-Blau am Stern)
 # Hardware: Standard (Seeed XIAO RP2040) / Pro (XIAO ESP32-C6)
 # Abhaengigkeiten: /lib/neopixel.mpy, /lib/tannenbaum_layout.py, /lib/tannenbaum_palettes.py
 #
 # Steuerung:
-# - D5: Scroll von links neu starten
+# - D5: Scroll von oben neu starten
 # - D6: Geschwindigkeit wechseln (0.5x / 1.0x / 1.5x / 2.5x)
 
 import time
 import math
 from tannenbaum_layout import (
-    NUM_PIXELS, PIXEL_COORDS, NORM_COORDS, CENTER_STAR, init_pixels, init_buttons,
+    NUM_PIXELS, PIXEL_COORDS, CENTER_TREE, CENTER_STAR, init_pixels, init_buttons,
 )
 from tannenbaum_palettes import BLACK
 
 pixels = init_pixels(brightness=1.0)
 btn_d5, btn_d6 = init_buttons()
 
+TREE_CX = CENTER_TREE[0]
 STAR_CX = CENTER_STAR[0]
 RES_LOGO_BLUE = (0, 145, 230)  # Unicolor Resistance-Blau (wie im Logo)
 
@@ -37,12 +38,13 @@ def render_ingress_resistance(t):
         k = face * sweep
         pixels[i] = (int(lr * k), int(lg * k), int(lb * k))
 
-    # Untere Segmente (0..49): Unicolor Resistance-Logo scrollt L -> R
-    scroll_x = -0.45 + ((t * 0.45) % 1.90)
+    # Untere Segmente (0..49): Unicolor Resistance-Logo scrollt in exakten mm-Koordinaten Oben -> Unten
+    scroll_y = 58.0 - ((t * 22.0) % 74.0)
+    scale = 42.0
     for i in range(50):
-        nx, ny = NORM_COORDS[i]
-        lx = nx - scroll_x
-        ly = ny - 0.26
+        x, y, _ = PIXEL_COORDS[i]
+        lx = (x - TREE_CX) / scale
+        ly = (y - scroll_y) / scale
 
         # Aeusserer Schild (oben flach mit Luecke, Seiten senkrecht, unten V-Spitze)
         in_shield_top = abs(lx) <= 0.30 and 0.23 <= ly <= 0.30 and abs(lx) >= 0.04
