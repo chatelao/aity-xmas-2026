@@ -86,6 +86,45 @@ jobs:
             cp circuitpython/web_ui.html.gz staging/web_ui.html.gz
           fi
 
+          # Create BEKB variant staging trees patching tannenbaum_palettes.py on the fly
+          # so PAL_BEKB / "BEKB (Berner Kantonalbank)" is first (index 0) in all animations.
+          rm -rf staging-bekb staging-rp2040-bekb
+          cp -a staging staging-bekb
+          cp -a staging-rp2040 staging-rp2040-bekb
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          def move_bekb_first(path: Path) -> None:
+              src = path.read_text(encoding="utf-8")
+              src_new, n1 = re.subn(
+                  r"(PALETTES\s*=\s*\(\s*\n)(.*?)(\n\s*PAL_BEKB,\s*\n)",
+                  r"\1    PAL_BEKB,\n\2\n",
+                  src,
+                  count=1,
+                  flags=re.DOTALL,
+              )
+              assert n1 == 1, f"Failed to move PAL_BEKB first in {path}"
+              src_new, n2 = re.subn(
+                  r'(PALETTE_NAMES\s*=\s*\(\s*\n)(.*?)(\n\s*"BEKB \(Berner Kantonalbank\)",\s*\n)',
+                  r'\1    "BEKB (Berner Kantonalbank)",\n\2\n',
+                  src_new,
+                  count=1,
+                  flags=re.DOTALL,
+              )
+              assert n2 == 1, f"Failed to move BEKB name first in {path}"
+              ns = {}
+              exec(compile(src_new, str(path), "exec"), ns)
+              assert ns["PALETTES"][0] == ns["PAL_BEKB"]
+              assert ns["PALETTE_NAMES"][0] == "BEKB (Berner Kantonalbank)"
+              assert len(ns["PALETTES"]) == len(ns["PALETTE_NAMES"])
+              path.write_text(src_new, encoding="utf-8")
+
+          move_bekb_first(Path("staging-bekb/lib/tannenbaum_palettes.py"))
+          move_bekb_first(Path("staging-rp2040-bekb/lib/tannenbaum_palettes.py"))
+          print("Patched BEKB staging trees: PAL_BEKB is now PALETTES[0]")
+          PY
+
           echo "=== RP2040 staging ==="
           find staging-rp2040 -type f | sort
           du -sh staging-rp2040
@@ -134,7 +173,6 @@ jobs:
           if len(rp_candidates) != 1:
               sys.exit(f"Expected exactly 1 RP2040 base .uf2, found: {rp_candidates}")
           rp_src = rp_candidates[0]
-          rp_out = os.path.join("dist", os.path.basename(rp_src).replace(".uf2", f"-patched{tag_suffix}.uf2"))
 
           with open(rp_src, "rb") as f:
               base_uf2 = f.read()
@@ -163,47 +201,59 @@ jobs:
           assert fw_end <= 0x100FF000, f"Padded firmware (0x{fw_end:08x}) reaches internal NVM (0x100ff000)"
           assert len(fw_blocks) % 16 == 0, f"fw_blocks ({len(fw_blocks)}) must be a multiple of 16 for RP2040 bootrom"
 
-          rp_fat_data = build_fat12_image("dist/rp2040.fat", RP2040_FATFS_SIZE, "staging-rp2040")
-          os.remove("dist/rp2040.fat")
+          def write_rp2040_uf2(rp_out: str, staging_dir: str) -> None:
+              fat_tmp = f"{rp_out}.fat"
+              rp_fat_data = build_fat12_image(fat_tmp, RP2040_FATFS_SIZE, staging_dir)
+              os.remove(fat_tmp)
 
-          # Omit trailing all-zero 4 KB flash sectors so the .uf2 stays compact for XIAO RP2040
-          last_nz = next((i for i in range(len(rp_fat_data) - 1, -1, -1) if rp_fat_data[i] != 0), 0)
-          rp_fat_used_end = min(len(rp_fat_data), ((last_nz + 4096) // 4096) * 4096)
+              # Omit trailing all-zero 4 KB flash sectors so the .uf2 stays compact for XIAO RP2040
+              last_nz = next((i for i in range(len(rp_fat_data) - 1, -1, -1) if rp_fat_data[i] != 0), 0)
+              rp_fat_used_end = min(len(rp_fat_data), ((last_nz + 4096) // 4096) * 4096)
 
-          fs_blocks = [
-              (RP2040_FATFS_START + off, rp_fat_data[off:off+256], RP2040_FAMILY_ID)
-              for off in range(0, rp_fat_used_end, 256)
-          ]
-          all_blocks = fw_blocks + fs_blocks
-          total_blocks = len(all_blocks)
+              fs_blocks = [
+                  (RP2040_FATFS_START + off, rp_fat_data[off:off+256], RP2040_FAMILY_ID)
+                  for off in range(0, rp_fat_used_end, 256)
+              ]
+              all_blocks = fw_blocks + fs_blocks
+              total_blocks = len(all_blocks)
 
-          # Verify every 4 KB flash sector maps 1:1 to a unique bootrom page_no (idx // 16)
-          page_to_sector = {}
-          for idx, (addr, _, _) in enumerate(all_blocks):
-              page_no = idx // 16
-              sector_addr = addr & ~0xFFF
-              prev = page_to_sector.setdefault(page_no, sector_addr)
-              assert prev == sector_addr, (
-                  f"RP2040 bootrom page {page_no} spans sectors 0x{prev:08x} and 0x{sector_addr:08x}"
+              # Verify every 4 KB flash sector maps 1:1 to a unique bootrom page_no (idx // 16)
+              page_to_sector = {}
+              for idx, (addr, _, _) in enumerate(all_blocks):
+                  page_no = idx // 16
+                  sector_addr = addr & ~0xFFF
+                  prev = page_to_sector.setdefault(page_no, sector_addr)
+                  assert prev == sector_addr, (
+                      f"RP2040 bootrom page {page_no} spans sectors 0x{prev:08x} and 0x{sector_addr:08x}"
+                  )
+
+              with open(rp_out, "wb") as out:
+                  for idx, (addr, payload, fam_id) in enumerate(all_blocks):
+                      header = struct.pack(
+                          "<IIIIIIII",
+                          UF2_MAGIC_START0,
+                          UF2_MAGIC_START1,
+                          UF2_FLAG_FAMILY,
+                          addr,
+                          len(payload),
+                          idx,
+                          total_blocks,
+                          fam_id,
+                      )
+                      out.write(header + payload + b"\x00" * (476 - len(payload)) + struct.pack("<I", UF2_MAGIC_END))
+              print(
+                  f"Built {rp_out}: {total_blocks} UF2 blocks "
+                  f"(FATFS used {rp_fat_used_end:,}/{len(rp_fat_data):,} bytes, {os.path.getsize(rp_out):,} bytes total)"
               )
 
-          with open(rp_out, "wb") as out:
-              for idx, (addr, payload, fam_id) in enumerate(all_blocks):
-                  header = struct.pack(
-                      "<IIIIIIII",
-                      UF2_MAGIC_START0,
-                      UF2_MAGIC_START1,
-                      UF2_FLAG_FAMILY,
-                      addr,
-                      len(payload),
-                      idx,
-                      total_blocks,
-                      fam_id,
-                  )
-                  out.write(header + payload + b"\x00" * (476 - len(payload)) + struct.pack("<I", UF2_MAGIC_END))
-          print(
-              f"Built {rp_out}: {total_blocks} UF2 blocks "
-              f"(FATFS used {rp_fat_used_end:,}/{len(rp_fat_data):,} bytes, {os.path.getsize(rp_out):,} bytes total)"
+          rp_base_name = os.path.basename(rp_src)
+          write_rp2040_uf2(
+              os.path.join("dist", rp_base_name.replace(".uf2", f"-patched{tag_suffix}.uf2")),
+              "staging-rp2040",
+          )
+          write_rp2040_uf2(
+              os.path.join("dist", rp_base_name.replace(".uf2", f"-patched-bekb{tag_suffix}.uf2")),
+              "staging-rp2040-bekb",
           )
 
           # --- 2. Patch XIAO ESP32-C6 (.bin) ---
@@ -211,7 +261,6 @@ jobs:
           if len(esp_candidates) != 1:
               sys.exit(f"Expected exactly 1 ESP32-C6 base .bin, found: {esp_candidates}")
           esp_src = esp_candidates[0]
-          esp_out = os.path.join("dist", os.path.basename(esp_src).replace(".bin", f"-patched{tag_suffix}.bin"))
 
           with open(esp_src, "rb") as f:
               esp_bin = f.read()
@@ -231,14 +280,26 @@ jobs:
               f"Base binary (0x{len(esp_bin):x}) overlaps user_fs (0x{user_fs_offset:x})"
           )
 
-          esp_fat_data = build_fat12_image("dist/esp32c6.fat", user_fs_size, "staging")
-          os.remove("dist/esp32c6.fat")
+          def write_esp32c6_bin(esp_out: str, staging_dir: str) -> None:
+              fat_tmp = f"{esp_out}.fat"
+              esp_fat_data = build_fat12_image(fat_tmp, user_fs_size, staging_dir)
+              os.remove(fat_tmp)
 
-          with open(esp_out, "wb") as out:
-              out.write(esp_bin)
-              out.write(b"\xff" * (user_fs_offset - len(esp_bin)))
-              out.write(esp_fat_data)
-          print(f"Built {esp_out}: user_fs @ 0x{user_fs_offset:x} ({os.path.getsize(esp_out):,} bytes)")
+              with open(esp_out, "wb") as out:
+                  out.write(esp_bin)
+                  out.write(b"\xff" * (user_fs_offset - len(esp_bin)))
+                  out.write(esp_fat_data)
+              print(f"Built {esp_out}: user_fs @ 0x{user_fs_offset:x} ({os.path.getsize(esp_out):,} bytes)")
+
+          esp_base_name = os.path.basename(esp_src)
+          write_esp32c6_bin(
+              os.path.join("dist", esp_base_name.replace(".bin", f"-patched{tag_suffix}.bin")),
+              "staging",
+          )
+          write_esp32c6_bin(
+              os.path.join("dist", esp_base_name.replace(".bin", f"-patched-bekb{tag_suffix}.bin")),
+              "staging-bekb",
+          )
           PY
 
       - name: Tier 1 — Verify Patched FAT12 Integrity, Partition Map & Python Syntax
@@ -252,50 +313,12 @@ jobs:
           for py_file in sorted(
               set(glob.glob("staging/**/*.py", recursive=True))
               | set(glob.glob("staging-rp2040/**/*.py", recursive=True))
+              | set(glob.glob("staging-bekb/**/*.py", recursive=True))
+              | set(glob.glob("staging-rp2040-bekb/**/*.py", recursive=True))
           ):
               py_compile.compile(py_file, doraise=True)
 
-          # Simulate exact RP2040 bootrom UF2 writer (page_no = blkno * 256 // 4096,
-          # 4 KB erase to 0xFF on first write per page_no, NOR flash bitwise-AND write)
-          # starting from dirty flash (0xAA) to catch any sector-alignment/erase bugs.
-          rp_uf2 = sorted(glob.glob("dist/*xiao_rp2040*-patched*.uf2"))[0]
-          with open(rp_uf2, "rb") as f:
-              data = f.read()
-          flash = bytearray([0xAA] * 0x200000)
-          cleared_pages = set()
-          for off in range(0, len(data), 512):
-              m0, m1, _, addr, sz, blkno, numblks, _ = struct.unpack("<IIIIIIII", data[off:off+32])
-              assert m0 == 0x0A324655 and m1 == 0x9E5D5157 and sz == 256
-              page_no = (blkno * 256) // 4096
-              if page_no not in cleared_pages:
-                  erase_off = (addr & ~0xFFF) - 0x10000000
-                  flash[erase_off:erase_off+4096] = b"\xff" * 4096
-                  cleared_pages.add(page_no)
-              rel = addr - 0x10000000
-              payload = data[off+32:off+32+sz]
-              for i in range(sz):
-                  flash[rel + i] &= payload[i]
-          with open("/tmp/check_rp2040.fat", "wb") as f:
-              f.write(flash[0x100000:0x200000])
-
-          esp_bin = sorted(glob.glob("dist/*xiao_esp32c6*-patched*.bin"))[0]
-          with open(esp_bin, "rb") as f:
-              raw_esp = f.read()
-          user_fs_off = user_fs_sz = None
-          for i in range(95):
-              entry = raw_esp[0x8000 + i*32 : 0x8000 + (i+1)*32]
-              magic, ptype, subtype, off, sz = struct.unpack("<2sBBII", entry[:12])
-              if magic != b"\xaa\x50":
-                  break
-              label = entry[12:28].split(b"\x00")[0].decode("ascii", errors="ignore")
-              if label == "user_fs" and ptype == 0x01 and subtype == 0x81:
-                  user_fs_off, user_fs_sz = off, sz
-                  break
-          assert user_fs_off is not None and user_fs_sz is not None
-          with open("/tmp/check_esp32c6.fat", "wb") as f:
-              f.write(raw_esp[user_fs_off : user_fs_off + user_fs_sz])
-
-          for img in ("/tmp/check_rp2040.fat", "/tmp/check_esp32c6.fat"):
+          def check_fat(img: str, expect_bekb_first: bool) -> None:
               subprocess.run(["fsck.fat", "-n", "-v", img], check=True)
               for required in (
                   "::/code.py",
@@ -304,7 +327,64 @@ jobs:
                   "::/lib/tannenbaum_palettes.py",
               ):
                   subprocess.run(["mdir", "-i", img, required], check=True, stdout=subprocess.DEVNULL)
-          print("Tier 1 PASS: Python syntax, RP2040 bootrom flash simulation, ESP32-C6 partition map, and both FAT12 images verified.")
+              pal_src = subprocess.check_output(["mtype", "-i", img, "::/lib/tannenbaum_palettes.py"], text=True)
+              ns = {}
+              exec(compile(pal_src, "tannenbaum_palettes.py", "exec"), ns)
+              if expect_bekb_first:
+                  assert ns["PALETTES"][0] == ns["PAL_BEKB"], f"Expected PAL_BEKB first in {img}"
+                  assert ns["PALETTE_NAMES"][0] == "BEKB (Berner Kantonalbank)"
+              else:
+                  assert ns["PALETTES"][0] == ns["PAL_RETRO_C9"], f"Expected PAL_RETRO_C9 first in {img}"
+
+          # Simulate exact RP2040 bootrom UF2 writer (page_no = blkno * 256 // 4096,
+          # 4 KB erase to 0xFF on first write per page_no, NOR flash bitwise-AND write)
+          # starting from dirty flash (0xAA) to catch any sector-alignment/erase bugs.
+          rp_uf2s = sorted(glob.glob("dist/*xiao_rp2040*-patched*.uf2"))
+          assert len(rp_uf2s) == 2, f"Expected 2 RP2040 UF2s (standard + bekb), found: {rp_uf2s}"
+          for idx, rp_uf2 in enumerate(rp_uf2s):
+              with open(rp_uf2, "rb") as f:
+                  data = f.read()
+              flash = bytearray([0xAA] * 0x200000)
+              cleared_pages = set()
+              for off in range(0, len(data), 512):
+                  m0, m1, _, addr, sz, blkno, numblks, _ = struct.unpack("<IIIIIIII", data[off:off+32])
+                  assert m0 == 0x0A324655 and m1 == 0x9E5D5157 and sz == 256
+                  page_no = (blkno * 256) // 4096
+                  if page_no not in cleared_pages:
+                      erase_off = (addr & ~0xFFF) - 0x10000000
+                      flash[erase_off:erase_off+4096] = b"\xff" * 4096
+                      cleared_pages.add(page_no)
+                  rel = addr - 0x10000000
+                  payload = data[off+32:off+32+sz]
+                  for i in range(sz):
+                      flash[rel + i] &= payload[i]
+              fat_img = f"/tmp/check_rp2040_{idx}.fat"
+              with open(fat_img, "wb") as f:
+                  f.write(flash[0x100000:0x200000])
+              check_fat(fat_img, expect_bekb_first="-patched-bekb" in rp_uf2)
+
+          esp_bins = sorted(glob.glob("dist/*xiao_esp32c6*-patched*.bin"))
+          assert len(esp_bins) == 2, f"Expected 2 ESP32-C6 BINs (standard + bekb), found: {esp_bins}"
+          for idx, esp_bin in enumerate(esp_bins):
+              with open(esp_bin, "rb") as f:
+                  raw_esp = f.read()
+              user_fs_off = user_fs_sz = None
+              for i in range(95):
+                  entry = raw_esp[0x8000 + i*32 : 0x8000 + (i+1)*32]
+                  magic, ptype, subtype, off, sz = struct.unpack("<2sBBII", entry[:12])
+                  if magic != b"\xaa\x50":
+                      break
+                  label = entry[12:28].split(b"\x00")[0].decode("ascii", errors="ignore")
+                  if label == "user_fs" and ptype == 0x01 and subtype == 0x81:
+                      user_fs_off, user_fs_sz = off, sz
+                      break
+              assert user_fs_off is not None and user_fs_sz is not None
+              fat_img = f"/tmp/check_esp32c6_{idx}.fat"
+              with open(fat_img, "wb") as f:
+                  f.write(raw_esp[user_fs_off : user_fs_off + user_fs_sz])
+              check_fat(fat_img, expect_bekb_first="-patched-bekb" in esp_bin)
+
+          print("Tier 1 PASS: Python syntax, RP2040 bootrom flash simulation, ESP32-C6 partition map, and all 4 FAT12 images verified.")
           PY
 
       - name: Tier 2a — Emulate Patched XIAO RP2040 (.uf2) Boot Smoke Test via rp2040js
@@ -344,18 +424,19 @@ jobs:
             const pc = mcu.core.PC >>> 0;
             const inRuntime = (pc >= 0x10000100 && pc < 0x10100000) || (pc >= 0x20000000 && pc < 0x20042000);
             if (inRuntime) {
-              console.log(`Tier 2a PASS: RP2040 booted patched UF2 into active CircuitPython runtime (PC=0x${pc.toString(16)}).`);
+              console.log(`Tier 2a PASS: RP2040 booted ${uf2Path} into active CircuitPython runtime (PC=0x${pc.toString(16)}).`);
               process.exit(0);
             }
-            console.error(`Tier 2a FAIL: RP2040 did not reach runtime (PC=0x${pc.toString(16)}).`);
+            console.error(`Tier 2a FAIL: RP2040 did not reach runtime for ${uf2Path} (PC=0x${pc.toString(16)}).`);
             process.exit(1);
           }, 3000);
 
           simulator.execute();
           MJS
 
-          RP_UF2="$(ls "$GITHUB_WORKSPACE"/dist/*xiao_rp2040*-patched*.uf2)"
-          timeout 15s node verify_rp2040.mjs "$RP_UF2"
+          for RP_UF2 in "$GITHUB_WORKSPACE"/dist/*xiao_rp2040*-patched*.uf2; do
+            timeout 15s node verify_rp2040.mjs "$RP_UF2"
+          done
 
       - name: Tier 2b — Emulate Patched XIAO ESP32-C6 (.bin) via Espressif esp-emu
         run: |
@@ -366,29 +447,31 @@ jobs:
           mkdir -p /tmp/esp-emu
           tar -xf "/tmp/${EMU_TAR}" -C /tmp/esp-emu
 
-          ESP_BIN="$(ls dist/*xiao_esp32c6*-patched*.bin)"
           EMU_BIN="$(find /tmp/esp-emu -type f -name "esp-emu" | head -n1)"
           echo "Using esp-emu binary: $EMU_BIN"
 
-          set +e
-          "$EMU_BIN" \
-            --chip esp32c6 \
-            --firmware "$ESP_BIN" \
-            --console uart0 \
-            --timeout 15s > /tmp/esp32c6_emu.log 2>&1
-          RC=$?
-          set -e
+          for ESP_BIN in dist/*xiao_esp32c6*-patched*.bin; do
+            echo "=== Emulating $ESP_BIN ==="
+            set +e
+            "$EMU_BIN" \
+              --chip esp32c6 \
+              --firmware "$ESP_BIN" \
+              --console uart0 \
+              --timeout 15s > /tmp/esp32c6_emu.log 2>&1
+            RC=$?
+            set -e
 
-          cat /tmp/esp32c6_emu.log
-          if [[ "$RC" -ne 0 ]]; then
-            echo "Tier 2b FAIL: esp-emu exited with code $RC"
-            exit 1
-          fi
-          if grep -iq -e "Guru Meditation Error" -e "Traceback (most recent call last)" -e "assert failed" /tmp/esp32c6_emu.log; then
-            echo "Tier 2b FAIL: Crash or Python Traceback detected in ESP32-C6 esp-emu log."
-            exit 1
-          fi
-          echo "Tier 2b PASS: ESP32-C6 ran in esp-emu without panic or Python traceback."
+            cat /tmp/esp32c6_emu.log
+            if [[ "$RC" -ne 0 ]]; then
+              echo "Tier 2b FAIL: esp-emu exited with code $RC for $ESP_BIN"
+              exit 1
+            fi
+            if grep -iq -e "Guru Meditation Error" -e "Traceback (most recent call last)" -e "assert failed" /tmp/esp32c6_emu.log; then
+              echo "Tier 2b FAIL: Crash or Python Traceback detected in ESP32-C6 esp-emu log for $ESP_BIN."
+              exit 1
+            fi
+          done
+          echo "Tier 2b PASS: All ESP32-C6 images ran in esp-emu without panic or Python traceback."
 
       - name: Generate SHA-256 Checksums
         run: (cd dist && sha256sum *.uf2 *.bin > SHA256SUMS.txt && cat SHA256SUMS.txt)
