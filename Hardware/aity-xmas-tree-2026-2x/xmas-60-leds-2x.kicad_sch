@@ -157,7 +157,7 @@
 					(justify right bottom)
 				)
 			)
-			(property "Value" "SK6805"
+			(property "Value" "WS2812B-MINI-V3J"
 				(at 1.27 -5.715 0)
 				(effects
 					(font
@@ -166,7 +166,7 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "LED_SMD:LED_SK6805_PLCC4_2.4x2.7mm_P1.3mm"
+			(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 				(at 1.27 -7.62 0)
 				(effects
 					(font
@@ -4585,7 +4585,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 81.28 119.4114 0)
 			(effects
 				(font
@@ -4593,7 +4593,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 72.39 130.81 0)
 			(effects
 				(font
@@ -4662,7 +4662,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 81.28 149.8286 0)
 			(effects
 				(font
@@ -4670,7 +4670,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 72.39 138.43 0)
 			(effects
 				(font
@@ -4739,7 +4739,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 102.87 104.1086 0)
 			(effects
 				(font
@@ -4747,7 +4747,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 93.98 92.71 0)
 			(effects
 				(font
@@ -4973,7 +4973,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 102.87 73.6914 0)
 			(effects
 				(font
@@ -4981,7 +4981,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 93.98 85.09 0)
 			(effects
 				(font
@@ -5049,7 +5049,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 232.41 119.4114 0)
 			(effects
 				(font
@@ -5057,7 +5057,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 223.52 130.81 0)
 			(effects
 				(font
@@ -5204,7 +5204,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 167.64 58.3886 0)
 			(effects
 				(font
@@ -5212,7 +5212,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 158.75 46.99 0)
 			(effects
 				(font
@@ -5280,7 +5280,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 232.41 58.3886 0)
 			(effects
 				(font
@@ -5288,7 +5288,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 223.52 46.99 0)
 			(effects
 				(font
@@ -5357,7 +5357,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 102.87 149.8286 0)
 			(effects
 				(font
@@ -5365,7 +5365,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 93.98 138.43 0)
 			(effects
 				(font
@@ -5433,7 +5433,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 59.69 119.4114 0)
 			(effects
 				(font
@@ -5441,7 +5441,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 50.8 130.81 0)
 			(effects
 				(font
@@ -5508,7 +5508,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 179.07 27.9714 0)
 			(effects
 				(font
@@ -5516,7 +5516,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 170.18 39.37 0)
 			(effects
 				(font
@@ -5584,7 +5584,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 254 119.4114 0)
 			(effects
 				(font
@@ -5592,7 +5592,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 245.11 130.81 0)
 			(effects
 				(font
@@ -5660,7 +5660,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 124.46 58.3886 0)
 			(effects
 				(font
@@ -5668,7 +5668,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 115.57 46.99 0)
 			(effects
 				(font
@@ -5736,7 +5736,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 210.82 73.6914 0)
 			(effects
 				(font
@@ -5744,7 +5744,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 201.93 85.09 0)
 			(effects
 				(font
@@ -5812,7 +5812,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 146.05 73.6914 0)
 			(effects
 				(font
@@ -5820,7 +5820,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 137.16 85.09 0)
 			(effects
 				(font
@@ -5887,7 +5887,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 147.32 149.8286 0)
 			(effects
 				(font
@@ -5895,7 +5895,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 156.21 138.43 0)
 			(effects
 				(font
@@ -5964,7 +5964,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 232.41 104.1086 0)
 			(effects
 				(font
@@ -5972,7 +5972,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 223.52 92.71 0)
 			(effects
 				(font
@@ -6040,7 +6040,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 210.82 119.4114 0)
 			(effects
 				(font
@@ -6048,7 +6048,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 201.93 130.81 0)
 			(effects
 				(font
@@ -6116,7 +6116,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 254 73.6914 0)
 			(effects
 				(font
@@ -6124,7 +6124,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 245.11 85.09 0)
 			(effects
 				(font
@@ -6193,7 +6193,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 146.05 149.8286 0)
 			(effects
 				(font
@@ -6201,7 +6201,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 137.16 138.43 0)
 			(effects
 				(font
@@ -6270,7 +6270,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 59.69 104.1086 0)
 			(effects
 				(font
@@ -6278,7 +6278,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 50.8 92.71 0)
 			(effects
 				(font
@@ -6411,7 +6411,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 49.53 27.9714 0)
 			(effects
 				(font
@@ -6419,7 +6419,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 40.64 39.37 0)
 			(effects
 				(font
@@ -6565,7 +6565,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 209.55 27.9714 0)
 			(effects
 				(font
@@ -6573,7 +6573,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 200.66 39.37 0)
 			(effects
 				(font
@@ -6641,7 +6641,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 102.87 119.4114 0)
 			(effects
 				(font
@@ -6649,7 +6649,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 93.98 130.81 0)
 			(effects
 				(font
@@ -6717,7 +6717,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 146.05 119.4114 0)
 			(effects
 				(font
@@ -6725,7 +6725,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 137.16 130.81 0)
 			(effects
 				(font
@@ -6794,7 +6794,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 254 104.1086 0)
 			(effects
 				(font
@@ -6802,7 +6802,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 245.11 92.71 0)
 			(effects
 				(font
@@ -6871,7 +6871,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 124.46 149.8286 0)
 			(effects
 				(font
@@ -6879,7 +6879,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 115.57 138.43 0)
 			(effects
 				(font
@@ -6947,7 +6947,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 72.39 27.9714 0)
 			(effects
 				(font
@@ -6955,7 +6955,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 63.5 39.37 0)
 			(effects
 				(font
@@ -7023,7 +7023,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 124.46 119.4114 0)
 			(effects
 				(font
@@ -7031,7 +7031,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 115.57 130.81 0)
 			(effects
 				(font
@@ -7099,7 +7099,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 81.28 73.6914 0)
 			(effects
 				(font
@@ -7107,7 +7107,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 72.39 85.09 0)
 			(effects
 				(font
@@ -7175,7 +7175,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 104.14 27.9714 0)
 			(effects
 				(font
@@ -7184,7 +7184,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 95.25 39.37 0)
 			(effects
 				(font
@@ -7252,7 +7252,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 59.69 73.6914 0)
 			(effects
 				(font
@@ -7260,7 +7260,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 50.8 85.09 0)
 			(effects
 				(font
@@ -7328,7 +7328,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 158.75 27.9714 0)
 			(effects
 				(font
@@ -7336,7 +7336,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_SK6805_PLCC4_2.4x2.7mm_P1.3mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 149.86 39.37 0)
 			(effects
 				(font
@@ -7404,7 +7404,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 210.82 58.3886 0)
 			(effects
 				(font
@@ -7412,7 +7412,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 201.93 46.99 0)
 			(effects
 				(font
@@ -7481,7 +7481,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 81.28 104.1086 0)
 			(effects
 				(font
@@ -7489,7 +7489,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 72.39 92.71 0)
 			(effects
 				(font
@@ -7557,7 +7557,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 102.87 58.3886 0)
 			(effects
 				(font
@@ -7565,7 +7565,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 93.98 46.99 0)
 			(effects
 				(font
@@ -7712,7 +7712,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 189.23 58.3886 0)
 			(effects
 				(font
@@ -7720,7 +7720,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 180.34 46.99 0)
 			(effects
 				(font
@@ -7788,7 +7788,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 81.28 58.3886 0)
 			(effects
 				(font
@@ -7796,7 +7796,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 72.39 46.99 0)
 			(effects
 				(font
@@ -7864,7 +7864,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 167.64 119.4114 0)
 			(effects
 				(font
@@ -7872,7 +7872,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 158.75 130.81 0)
 			(effects
 				(font
@@ -7940,7 +7940,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 254 58.3886 0)
 			(effects
 				(font
@@ -7948,7 +7948,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 245.11 46.99 0)
 			(effects
 				(font
@@ -8015,7 +8015,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 168.91 149.8286 0)
 			(effects
 				(font
@@ -8023,7 +8023,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 177.8 138.43 0)
 			(effects
 				(font
@@ -8170,7 +8170,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 167.64 73.6914 0)
 			(effects
 				(font
@@ -8178,7 +8178,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 158.75 85.09 0)
 			(effects
 				(font
@@ -8246,7 +8246,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 124.46 73.6914 0)
 			(effects
 				(font
@@ -8254,7 +8254,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 115.57 85.09 0)
 			(effects
 				(font
@@ -8323,7 +8323,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 124.46 104.1086 0)
 			(effects
 				(font
@@ -8331,7 +8331,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 115.57 92.71 0)
 			(effects
 				(font
@@ -8399,7 +8399,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 124.46 27.9714 0)
 			(effects
 				(font
@@ -8407,7 +8407,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 115.57 39.37 0)
 			(effects
 				(font
@@ -8475,7 +8475,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 59.69 58.3886 0)
 			(effects
 				(font
@@ -8483,7 +8483,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 50.8 46.99 0)
 			(effects
 				(font
@@ -8550,7 +8550,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 190.5 149.8286 0)
 			(effects
 				(font
@@ -8558,7 +8558,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 199.39 138.43 0)
 			(effects
 				(font
@@ -8626,7 +8626,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 146.05 58.3886 0)
 			(effects
 				(font
@@ -8634,7 +8634,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 137.16 46.99 0)
 			(effects
 				(font
@@ -8703,7 +8703,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 146.05 104.1086 0)
 			(effects
 				(font
@@ -8711,7 +8711,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 137.16 92.71 0)
 			(effects
 				(font
@@ -8780,7 +8780,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 210.82 104.1086 0)
 			(effects
 				(font
@@ -8788,7 +8788,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 201.93 92.71 0)
 			(effects
 				(font
@@ -8856,7 +8856,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 256.54 27.9714 0)
 			(effects
 				(font
@@ -8864,7 +8864,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 247.65 39.37 0)
 			(effects
 				(font
@@ -8933,7 +8933,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 59.69 149.8286 0)
 			(effects
 				(font
@@ -8941,7 +8941,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 50.8 138.43 0)
 			(effects
 				(font
@@ -9009,7 +9009,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 276.86 27.9714 0)
 			(effects
 				(font
@@ -9017,7 +9017,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 267.97 39.37 0)
 			(effects
 				(font
@@ -9085,7 +9085,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 189.23 119.4114 0)
 			(effects
 				(font
@@ -9093,7 +9093,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 180.34 130.81 0)
 			(effects
 				(font
@@ -9160,7 +9160,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 233.68 149.8286 0)
 			(effects
 				(font
@@ -9168,7 +9168,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 242.57 138.43 0)
 			(effects
 				(font
@@ -9315,7 +9315,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 189.23 73.6914 0)
 			(effects
 				(font
@@ -9323,7 +9323,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 180.34 85.09 0)
 			(effects
 				(font
@@ -9391,7 +9391,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 232.41 73.6914 0)
 			(effects
 				(font
@@ -9399,7 +9399,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 223.52 85.09 0)
 			(effects
 				(font
@@ -9626,7 +9626,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 189.23 104.1086 0)
 			(effects
 				(font
@@ -9634,7 +9634,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 180.34 92.71 0)
 			(effects
 				(font
@@ -9702,7 +9702,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 220.98 37.465 0)
 			(effects
 				(font
@@ -9711,7 +9711,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_SK6805_PLCC4_2.4x2.7mm_P1.3mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 220.98 39.37 0)
 			(effects
 				(font
@@ -9923,7 +9923,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 212.09 149.8286 0)
 			(effects
 				(font
@@ -9931,7 +9931,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 220.98 138.43 0)
 			(effects
 				(font
@@ -10000,7 +10000,7 @@
 				)
 			)
 		)
-		(property "Value" "SK6805"
+		(property "Value" "WS2812B-MINI-V3J"
 			(at 167.64 104.1086 0)
 			(effects
 				(font
@@ -10008,7 +10008,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_SK6812_1.5x1.5mm"
+		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
 			(at 158.75 92.71 0)
 			(effects
 				(font

@@ -272,12 +272,13 @@ def render_svg(data: dict, side: str) -> str:
                     el.append(f'<polygon points="{pts_str(wpts)}" fill="#d8b458"/>')
                 elif ply == "F.SilkS":
                     el.append(f'<polygon points="{pts_str(wpts)}" fill="none" stroke="#f5f5f5" stroke-width="0.12"/>')
-            if "LED_SK6812" in fp["name"]:
-                s = 1.6
+            if "LED_SK6812" in fp["name"] or "LED_WS2812B" in fp["name"]:
+                s = 3.5 if "3.5x3.5" in fp["name"] else 1.6
+                r_die = s * 0.27
                 el.append(
                     f'<g transform="translate({fp["x"]:.2f},{fp["y"]:.2f}) rotate({-fp["rot"]:.1f})">'
-                    f'<rect x="{-s/2:.2f}" y="{-s/2:.2f}" width="{s:.2f}" height="{s:.2f}" fill="#ffffff" stroke="#d8b458" stroke-width="0.18" rx="0.15"/>'
-                    f'<circle cx="0" cy="0" r="0.42" fill="#ffe680" stroke="#999" stroke-width="0.08"/>'
+                    f'<rect x="{-s/2:.2f}" y="{-s/2:.2f}" width="{s:.2f}" height="{s:.2f}" fill="#ffffff" stroke="#d8b458" stroke-width="{s*0.1:.2f}" rx="{s*0.09:.2f}"/>'
+                    f'<circle cx="0" cy="0" r="{r_die:.2f}" fill="#ffe680" stroke="#999" stroke-width="{s*0.05:.2f}"/>'
                     f'</g>'
                 )
             elif "C_0603" in fp["name"]:
