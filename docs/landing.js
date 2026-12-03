@@ -101,6 +101,20 @@
         [218, 92, 22],
       ],
     },
+    {
+      name: "BEKB",
+      slug: "bekb",
+      colors: [
+        [228, 0, 58],
+        [138, 23, 37],
+        [244, 248, 233],
+        [167, 201, 187],
+        [245, 214, 153],
+        [228, 151, 118],
+        [178, 120, 149],
+        [200, 182, 208],
+      ],
+    },
   ];
 
   const WOOD_EDITIONS = {
@@ -202,8 +216,8 @@
     let modeIdx = 0;
     let speedIdx = 2; // 1.0x
 
-    const HERO_MODES = ["Funkeln", "Lauflicht", "Welle", "Polar-Wirbel", "Segmente"];
-    const HERO_MODE_SLUGS = ["funkeln", "lauflicht", "welle", "polar-wirbel", "segmente"];
+    const HERO_MODES = ["Funkeln", "Lauflicht", "Welle", "Polar-Wirbel", "Segmente", "Berner Kantonalbank"];
+    const HERO_MODE_SLUGS = ["funkeln", "lauflicht", "welle", "polar-wirbel", "segmente", "bekb"];
     const SPEED_FACTORS = [0.4, 0.7, 1.0, 1.5, 2.2];
 
     function normalizeToken(val) {
@@ -221,6 +235,7 @@
       "1": 1, holly: 1, "holly-gold": 1, hollygold: 1,
       "2": 2, polarlicht: 2, polar: 2, aurora: 2,
       "3": 3, kerzenschein: 3, kerzen: 3, candle: 3,
+      "4": 4, bekb: 4, "berner-kantonalbank": 4, kantonalbank: 4, himbeer: 4,
     };
 
     const MODE_ALIASES = {
@@ -229,6 +244,7 @@
       "2": 2, welle: 2, wave: 2,
       "3": 3, "polar-wirbel": 3, polarwirbel: 3, wirbel: 3, vortex: 3,
       "4": 4, segmente: 4, segments: 4, segment: 4,
+      "5": 5, bekb: 5, "berner-kantonalbank": 5, kantonalbank: 5,
     };
 
     function resolvePaletteToken(raw) {
@@ -646,6 +662,81 @@
           node.chip.setAttribute("fill", hex);
           node.glow.setAttribute("fill", hex);
           node.glow.setAttribute("opacity", hoveredIdx === i ? "0.9" : (isActive ? "0.68" : "0.08"));
+        }
+      } else if (modeIdx === 5) {
+        // Mode 5: Berner Kantonalbank (BEKB Himbeer & Icon_Dunkelrot + Refutura Sekundaerfarben)
+        const bekbSec = [
+          [244, 248, 233], [231, 238, 221], [207, 214, 194], [167, 201, 187],
+          [181, 201, 213], [105, 119, 134], [179, 167, 131], [245, 214, 153],
+          [228, 151, 118], [178, 120, 149], [200, 182, 208], [233, 233, 233],
+          [231, 238, 221], [167, 201, 187], [245, 214, 153], [200, 182, 208],
+        ];
+        const starInner = new Set([50, 53, 54, 57, 58]);
+        const breath = 0.62 + 0.38 * Math.sin(phaseT * 2.4);
+        const glintPos = (phaseT * 1.8) % 5.0;
+        const bandY = 68.551 - ((phaseT * 18.0) % (68.551 + 22.0)) + 8.0;
+
+        for (let i = 0; i < ledNodes.length; i++) {
+          const node = ledNodes[i];
+          let r;
+          let g;
+          let b;
+          let glowOp = 0.65;
+
+          if (i >= 50) {
+            if (starInner.has(i)) {
+              r = Math.round(228 * breath);
+              g = 0;
+              b = Math.round(58 * breath);
+            } else {
+              const idxInStar = i - 50;
+              const mix = 0.5 + 0.5 * Math.sin(phaseT * 2.4 + idxInStar * 0.6);
+              const br = 138 + (228 - 138) * mix;
+              const bg = 23 + (0 - 23) * mix;
+              const bb = 37 + (58 - 37) * mix;
+              const pt = Math.floor(idxInStar / 2);
+              const d = Math.min(Math.abs(pt - glintPos), 5.0 - Math.abs(pt - glintPos));
+              const glint = Math.pow(Math.max(0, 1 - d / 1.1), 2) * 0.55;
+              r = Math.round(br + (233 - br) * glint);
+              g = Math.round(bg + (233 - bg) * glint);
+              b = Math.round(bb + (233 - bb) * glint);
+            }
+            glowOp = 0.78;
+          } else {
+            const [px, py] = PIXEL_COORDS[i];
+            const nx = px / 38.862;
+            const ny = py / 68.551;
+            const palPos = ((nx * 0.35 + ny * 0.55 + phaseT * 0.14) * 16) % 16;
+            const slot = ((Math.floor(palPos) % 16) + 16) % 16;
+            const nextSlot = (slot + 1) % 16;
+            const frac = palPos - Math.floor(palPos);
+            const c1 = bekbSec[slot];
+            const c2 = bekbSec[nextSlot];
+            const sr = (c1[0] + (c2[0] - c1[0]) * frac) * 0.76;
+            const sg = (c1[1] + (c2[1] - c1[1]) * frac) * 0.76;
+            const sb = (c1[2] + (c2[2] - c1[2]) * frac) * 0.76;
+            const dist = Math.abs(py - bandY);
+            if (dist < 11.0) {
+              const ribbon = Math.pow(1 - dist / 11.0, 1.5);
+              const at = Math.min(1, ribbon * 1.25);
+              const ar = 138 + (228 - 138) * at;
+              const ag = 23 + (0 - 23) * at;
+              const ab = 37 + (58 - 37) * at;
+              r = Math.round(sr + (ar - sr) * ribbon);
+              g = Math.round(sg + (ag - sg) * ribbon);
+              b = Math.round(sb + (ab - sb) * ribbon);
+              glowOp = 0.55 + 0.3 * ribbon;
+            } else {
+              r = Math.round(sr);
+              g = Math.round(sg);
+              b = Math.round(sb);
+            }
+          }
+
+          const hex = `rgb(${r},${g},${b})`;
+          node.chip.setAttribute("fill", hex);
+          node.glow.setAttribute("fill", hex);
+          node.glow.setAttribute("opacity", hoveredIdx === i ? "0.9" : glowOp.toFixed(2));
         }
       } else {
         // Mode 0: Funkeln (default)
