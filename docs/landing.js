@@ -1076,11 +1076,17 @@
     if (elTiles) elTiles.textContent = cfg.tiles;
     if (btnPdf) {
       btnPdf.href = cfg.pdfAsset;
-      btnPdf.textContent = `↓ A4-Schnittmuster (${sizeKey} PDF)`;
+      const lbl = btnPdf.querySelector(".btn-label");
+      if (lbl) lbl.textContent = `↓ A4-Schnittmuster (${sizeKey} PDF)`;
+      else btnPdf.textContent = `↓ A4-Schnittmuster (${sizeKey} PDF)`;
+      const thumb = document.getElementById("btn-wood-pdf-thumb");
+      if (thumb) thumb.src = `thumbs/tree_cutout_a4_${sizeKey}.webp`;
     }
     if (btnSvg) {
       btnSvg.href = cfg.svgAsset;
-      btnSvg.textContent = `↓ 1:1 Laser/CNC (${sizeKey} SVG)`;
+      const lbl = btnSvg.querySelector(".btn-label");
+      if (lbl) lbl.textContent = `↓ 1:1 Laser/CNC (${sizeKey} SVG)`;
+      else btnSvg.textContent = `↓ 1:1 Laser/CNC (${sizeKey} SVG)`;
     }
     if (btnZip) {
       const match = Array.isArray(cachedReleaseAssets)
@@ -1089,7 +1095,9 @@
       btnZip.href =
         match?.downloadUrl ||
         `https://github.com/chatelao/aity-xmas-2026/releases/latest/download/${cfg.zipName}`;
-      btnZip.textContent = `↓ Komplett-ZIP (${cfg.zipName})`;
+      const lbl = btnZip.querySelector(".btn-label");
+      if (lbl) lbl.textContent = `↓ Komplett-ZIP (${cfg.zipName})`;
+      else btnZip.textContent = `↓ Komplett-ZIP (${cfg.zipName})`;
     }
 
     const tabs = document.querySelectorAll("[data-wood-size]");

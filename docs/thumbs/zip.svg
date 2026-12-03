@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <rect width="24" height="24" rx="5" fill="#1b1f27" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="10.5" y="4" width="3" height="2" fill="#d4a853"/>
+  <rect x="10.5" y="7" width="3" height="2" fill="#d4a853"/>
+  <rect x="10.5" y="10" width="3" height="2" fill="#d4a853"/>
+  <rect x="6.5" y="13" width="11" height="6.5" rx="1.5" fill="#334155" stroke="#d4a853" stroke-width="1"/>
+  <text x="12" y="17.8" text-anchor="middle" font-family="monospace" font-size="4.8" font-weight="bold" fill="#f8fafc">ZIP</text>
+</svg>

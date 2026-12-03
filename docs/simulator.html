@@ -12,6 +12,19 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("aity_theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
+      } catch (_) {}
+    })();
+  </script>
+  <script src="theme.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -21,7 +34,7 @@
       </svg>
       <div>
         <h1>AITY Weihnachtsbaum 2026</h1>
-        <span class="brand-sub"><a href="./" style="color:var(--accent-gold);text-decoration:none;font-weight:500;">← Startseite</a> · CircuitPython 60-LED Simulator · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">CC-BY-NC-4.0</a><span id="sim-build-version"></span></span>
+        <span class="brand-sub"><a class="link-with-thumb" href="./" style="color:var(--accent-gold);text-decoration:none;font-weight:500;"><img class="link-thumb" src="thumbs/home.svg" alt="" /><span>← Startseite</span></a> · CircuitPython 60-LED Simulator · <a class="link-with-thumb" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;"><img class="link-thumb" src="thumbs/license.svg" alt="" /><span>CC-BY-NC-4.0</span></a><span id="sim-build-version"></span></span>
       </div>
     </div>
 
@@ -40,6 +53,16 @@
       </label>
       <button id="btn-firmware-modal" class="action-btn action-secondary topbar-firmware-btn" type="button" title="Firmware, Captive Portal und Pakete aus dem neuesten GitHub-Release laden oder flashen">
         ↓ Firmware &amp; Portal
+      </button>
+      <button id="btn-theme-toggle" class="theme-toggle-btn" type="button" aria-pressed="false" title="Zu Light Mode wechseln" aria-label="Zu Light Mode wechseln">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <span class="theme-toggle-text">Dunkel</span>
       </button>
       <div id="status-badge" class="status-badge status-loading" role="status" aria-live="polite">
         <span class="status-dot"></span>
@@ -185,8 +208,9 @@
           <button class="mode-tab is-active" type="button" data-show-panel="controls">Steuerung &amp; Layout</button>
           <button class="mode-tab" type="button" data-show-panel="code">Render-Formel (code.10-show)</button>
         </div>
-        <a class="action-btn action-ghost" href="https://github.com/chatelao/aity-xmas-2026/blob/main/circuitpython/code.10-show.py" target="_blank" rel="noopener noreferrer" title="Original CircuitPython Show-Firmware auf GitHub ansehen">
-          ↗ code.10-show.py
+        <a class="action-btn action-ghost link-with-thumb" href="https://github.com/chatelao/aity-xmas-2026/blob/main/circuitpython/code.10-show.py" target="_blank" rel="noopener noreferrer" title="Original CircuitPython Show-Firmware auf GitHub ansehen">
+          <img class="link-thumb" src="thumbs/github.svg" alt="" />
+          <span>↗ code.10-show.py</span>
         </a>
       </div>
 
@@ -375,8 +399,9 @@
               <button id="btn-install-libs" class="action-btn action-secondary" type="button" title="CIRCUITPY-Laufwerk wählen, um nur /lib/ zu installieren">
                 ⚡ Nur /lib/ installieren
               </button>
-              <a id="btn-download-libs-zip" class="action-btn action-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                ↓ libs.zip
+              <a id="btn-download-libs-zip" class="action-btn action-secondary link-with-thumb" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                <img class="link-thumb" src="thumbs/zip.svg" alt="" />
+                <span>↓ libs.zip</span>
               </a>
             </div>
           </div>

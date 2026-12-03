@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <rect width="24" height="24" rx="5" fill="#1a1812" stroke="#d4a853" stroke-width="1.2"/>
+  <rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="#2b261b" stroke="#e5be6b" stroke-width="1.2"/>
+  <text x="12" y="14" text-anchor="middle" font-family="monospace" font-size="5.5" font-weight="bold" fill="#f5d28a">UF2</text>
+</svg>

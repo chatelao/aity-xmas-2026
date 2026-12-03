@@ -11,6 +11,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="landing.css" />
   <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("aity_theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
+      } catch (_) {}
+    })();
+  </script>
+  <script src="theme.js"></script>
+  <script>
     // Immediate deep-link forwarding so existing QR codes & bookmarks (#ex1..#ex5, #unified, #show, ?mode=show) open simulator.html without delay
     (function () {
       var h = (window.location.hash || "").replace(/^#/, "");
@@ -46,17 +59,28 @@
       </a>
 
       <nav class="site-nav" aria-label="Hauptnavigation">
-        <a class="site-nav-link" href="#produkt">Funktionen</a>
-        <a class="site-nav-link" href="#simulation">Live testen</a>
-        <a class="site-nav-link" href="#makecode">MakeCode</a>
-        <a class="site-nav-link" href="#hintergrund">Story</a>
-        <a class="site-nav-link" href="#quickstart">Einrichten</a>
-        <a class="site-nav-link" href="#editionen">Editionen &amp; 12er-Show</a>
+        <a class="site-nav-link link-with-thumb" href="#produkt"><img class="link-thumb link-thumb-sm" src="thumbs/nav-pcb.svg" alt="" /><span>Funktionen</span></a>
+        <a class="site-nav-link link-with-thumb" href="#simulation"><img class="link-thumb link-thumb-sm" src="thumbs/nav-sim.svg" alt="" /><span>Live testen</span></a>
+        <a class="site-nav-link link-with-thumb" href="#makecode"><img class="link-thumb link-thumb-sm" src="thumbs/nav-makecode.svg" alt="" /><span>MakeCode</span></a>
+        <a class="site-nav-link link-with-thumb" href="#hintergrund"><img class="link-thumb link-thumb-sm" src="thumbs/nav-story.svg" alt="" /><span>Story</span></a>
+        <a class="site-nav-link link-with-thumb" href="#quickstart"><img class="link-thumb link-thumb-sm" src="thumbs/nav-flash.svg" alt="" /><span>Einrichten</span></a>
+        <a class="site-nav-link link-with-thumb" href="#editionen"><img class="link-thumb link-thumb-sm" src="thumbs/nav-swarm.svg" alt="" /><span>Editionen &amp; 12er-Show</span></a>
       </nav>
 
       <div class="site-header-actions">
+        <button id="btn-theme-toggle" class="theme-toggle-btn" type="button" aria-pressed="false" title="Zu Light Mode wechseln" aria-label="Zu Light Mode wechseln">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="theme-toggle-text">Dunkel</span>
+        </button>
         <a id="nav-btn-simulator" class="btn btn-primary btn-sm" href="simulator.html">
-          ▶ Live testen
+          <img class="link-thumb" src="thumbs/nav-sim.svg" alt="" />
+          <span>▶ Live testen</span>
         </a>
       </div>
     </div>
@@ -74,10 +98,12 @@
 
         <div class="hero-actions">
           <a id="hero-cta-sim-single" class="btn btn-gold btn-lg" href="simulator.html#single">
-            ▶ Im Browser live testen
+            <img class="link-thumb link-thumb-lg" src="thumbs/nav-sim.svg" alt="" />
+            <span>▶ Im Browser live testen</span>
           </a>
           <a id="hero-cta-flash" class="btn btn-secondary btn-lg" href="#produkt">
-            ✦ Was er alles kann
+            <img class="link-thumb link-thumb-lg" src="thumbs/pcb-top.webp" alt="" />
+            <span>✦ Was er alles kann</span>
           </a>
         </div>
 
@@ -282,49 +308,76 @@
         <summary>Handbücher, Faltblätter &amp; Workshop-PDFs herunterladen (9 druckbare A4-Vorlagen)</summary>
         <div class="downloads-strip" aria-label="Druckbare A4 Workshop-Unterlagen" style="margin-top:14px;">
           <a class="doc-tile" href="assets/pdfs/handbook_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 PDF · 16 SEITEN (DE)</span>
-            <span class="doc-tile-title">↓ Handbuch &amp; Kids-Kurs (RP2040)</span>
-            <span class="doc-tile-desc">Bedienungsanleitung (.99.), Mu-Editor, Zero-Install, MakeCode, Hello World, Farben &amp; QR-Verzeichnis.</span>
+            <img class="doc-tile-thumb" src="thumbs/handbook_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 PDF · 16 SEITEN (DE)</span>
+              <span class="doc-tile-title">↓ Handbuch &amp; Kids-Kurs (RP2040)</span>
+              <span class="doc-tile-desc">Bedienungsanleitung (.99.), Mu-Editor, Zero-Install, MakeCode, Hello World, Farben &amp; QR-Verzeichnis.</span>
+            </div>
           </a>
           <a class="doc-tile" href="assets/pdfs/leaflet_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 FALTBLATT · 4 SEITEN (DE)</span>
-            <span class="doc-tile-title">↓ Produkt-Faltblatt (RP2040)</span>
-            <span class="doc-tile-desc">Kompakte Beilage: Schnellstart, .99.-Bedienung, 13 Modi, 10 Paletten, 3 Coding-Wege &amp; QR-Codes.</span>
+            <img class="doc-tile-thumb" src="thumbs/leaflet_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 FALTBLATT · 4 SEITEN (DE)</span>
+              <span class="doc-tile-title">↓ Produkt-Faltblatt (RP2040)</span>
+              <span class="doc-tile-desc">Kompakte Beilage: Schnellstart, .99.-Bedienung, 13 Modi, 10 Paletten, 3 Coding-Wege &amp; QR-Codes.</span>
+            </div>
           </a>
           <a class="doc-tile" href="assets/pdfs/leaflet_booklet_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 QUER · BROSCHÜRE → A5 (DE)</span>
-            <span class="doc-tile-title">↓ Broschüre zum Drucken &amp; Falten (RP2040)</span>
-            <span class="doc-tile-desc">2 Seiten A4 Querformat (Duplexdruck kurze Kante, 1× falten zur A5-Broschüre · S. 4/1 &amp; 2/3).</span>
+            <img class="doc-tile-thumb" src="thumbs/leaflet_booklet_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 QUER · BROSCHÜRE → A5 (DE)</span>
+              <span class="doc-tile-title">↓ Broschüre zum Drucken &amp; Falten (RP2040)</span>
+              <span class="doc-tile-desc">2 Seiten A4 Querformat (Duplexdruck kurze Kante, 1× falten zur A5-Broschüre · S. 4/1 &amp; 2/3).</span>
+            </div>
           </a>
           <a class="doc-tile" href="assets/pdfs/cheatsheet_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 PDF · 2 SEITEN (DE)</span>
-            <span class="doc-tile-title">↓ CircuitPython &amp; Layout Cheatsheet</span>
-            <span class="doc-tile-desc">Python-Grundlagen, Taster D5/D6, Segmente, Koordinaten &amp; <code>tannenbaum_layout.py</code> für Workshops (11–15 J.).</span>
+            <img class="doc-tile-thumb" src="thumbs/cheatsheet_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 PDF · 2 SEITEN (DE)</span>
+              <span class="doc-tile-title">↓ CircuitPython &amp; Layout Cheatsheet</span>
+              <span class="doc-tile-desc">Python-Grundlagen, Taster D5/D6, Segmente, Koordinaten &amp; <code>tannenbaum_layout.py</code> für Workshops (11–15 J.).</span>
+            </div>
           </a>
           <a class="doc-tile" href="assets/pdfs/cheatsheet_colors_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 PDF · 2 SEITEN (DE)</span>
-            <span class="doc-tile-title">↓ Farben &amp; TwinkleFOX-Paletten</span>
-            <span class="doc-tile-desc">Alle 27 benannten RGB-Farben, HSV-Regenbogen, 10 TwinkleFOX-Paletten &amp; eigene 16-Farben-Verläufe.</span>
+            <img class="doc-tile-thumb" src="thumbs/cheatsheet_colors_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 PDF · 2 SEITEN (DE)</span>
+              <span class="doc-tile-title">↓ Farben &amp; TwinkleFOX-Paletten</span>
+              <span class="doc-tile-desc">Alle 27 benannten RGB-Farben, HSV-Regenbogen, 10 TwinkleFOX-Paletten &amp; eigene 16-Farben-Verläufe.</span>
+            </div>
           </a>
           <a class="doc-tile" href="assets/pdfs/animation_planner_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 PDF · 3 SEITEN</span>
-            <span class="doc-tile-title">↓ Animations-Planer Arbeitsblatt</span>
-            <span class="doc-tile-desc">Druckbares 60-LED-Baumraster zum Skizzieren eigener Lichtmuster und Farbpaletten vor dem Coden.</span>
+            <img class="doc-tile-thumb" src="thumbs/animation_planner_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 PDF · 3 SEITEN</span>
+              <span class="doc-tile-title">↓ Animations-Planer Arbeitsblatt</span>
+              <span class="doc-tile-desc">Druckbares 60-LED-Baumraster zum Skizzieren eigener Lichtmuster und Farbpaletten vor dem Coden.</span>
+            </div>
           </a>
           <a class="doc-tile" href="assets/pdfs/handbook_pro_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 PDF · 16 SEITEN (DE · PRO)</span>
-            <span class="doc-tile-title">↓ Handbuch &amp; Kids-Kurs (Pro · ESP32-C6)</span>
-            <span class="doc-tile-desc">Bedienungsanleitung (.99.), Thonny IDE, Web Serial/WLAN, MakeCode, Hello World, Farben &amp; QR-Verzeichnis.</span>
+            <img class="doc-tile-thumb" src="thumbs/handbook_pro_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 PDF · 16 SEITEN (DE · PRO)</span>
+              <span class="doc-tile-title">↓ Handbuch &amp; Kids-Kurs (Pro · ESP32-C6)</span>
+              <span class="doc-tile-desc">Bedienungsanleitung (.99.), Thonny IDE, Web Serial/WLAN, MakeCode, Hello World, Farben &amp; QR-Verzeichnis.</span>
+            </div>
           </a>
           <a class="doc-tile" href="assets/pdfs/leaflet_pro_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 FALTBLATT · 4 SEITEN (DE · PRO)</span>
-            <span class="doc-tile-title">↓ Produkt-Faltblatt (Pro · ESP32-C6)</span>
-            <span class="doc-tile-desc">Kompakte Beilage: Schnellstart, .99.-Bedienung, 13 Modi, 10 Paletten, 3 Coding-Wege &amp; QR-Codes.</span>
+            <img class="doc-tile-thumb" src="thumbs/leaflet_pro_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 FALTBLATT · 4 SEITEN (DE · PRO)</span>
+              <span class="doc-tile-title">↓ Produkt-Faltblatt (Pro · ESP32-C6)</span>
+              <span class="doc-tile-desc">Kompakte Beilage: Schnellstart, .99.-Bedienung, 13 Modi, 10 Paletten, 3 Coding-Wege &amp; QR-Codes.</span>
+            </div>
           </a>
           <a class="doc-tile" href="assets/pdfs/leaflet_pro_booklet_a4.pdf" target="_blank" rel="noopener noreferrer">
-            <span class="doc-tile-tag">A4 QUER · BROSCHÜRE → A5 (DE · PRO)</span>
-            <span class="doc-tile-title">↓ Broschüre zum Drucken &amp; Falten (Pro · ESP32-C6)</span>
-            <span class="doc-tile-desc">2 Seiten A4 Querformat (Duplexdruck kurze Kante, 1× falten zur A5-Broschüre · S. 4/1 &amp; 2/3).</span>
+            <img class="doc-tile-thumb" src="thumbs/leaflet_pro_booklet_a4.webp" alt="" loading="lazy" />
+            <div class="doc-tile-body">
+              <span class="doc-tile-tag">A4 QUER · BROSCHÜRE → A5 (DE · PRO)</span>
+              <span class="doc-tile-title">↓ Broschüre zum Drucken &amp; Falten (Pro · ESP32-C6)</span>
+              <span class="doc-tile-desc">2 Seiten A4 Querformat (Duplexdruck kurze Kante, 1× falten zur A5-Broschüre · S. 4/1 &amp; 2/3).</span>
+            </div>
           </a>
         </div>
       </details>
@@ -362,20 +415,21 @@
           <div class="preset-chips-block">
             <span class="preset-chips-label">Direkt mit einem Beispiel starten:</span>
             <div class="preset-chips">
-              <a class="preset-chip" href="simulator.html#unified">99: Alle 13 Modi (Standard)</a>
-              <a class="preset-chip" href="simulator.html#ex1">4: Sechs LEDs</a>
-              <a class="preset-chip" href="simulator.html#ex2">5: Lauflicht</a>
-              <a class="preset-chip" href="simulator.html#ex3">6: Segmente</a>
-              <a class="preset-chip" href="simulator.html#ex4">7: Koordinaten-Welle</a>
-              <a class="preset-chip" href="simulator.html#ex5">8: 2D-Plasma &amp; Vortex</a>
-              <a class="preset-chip" href="simulator.html#ex7">9: TwinkleFOX</a>
-              <a class="preset-chip" href="simulator.html#default">0: Diagnose-Scanner</a>
+              <a class="preset-chip" href="simulator.html#unified"><img class="chip-thumb" src="thumbs/preset-99.svg" alt="" /><span>99: Alle 13 Modi (Standard)</span></a>
+              <a class="preset-chip" href="simulator.html#ex1"><img class="chip-thumb" src="thumbs/preset-ex1.svg" alt="" /><span>4: Sechs LEDs</span></a>
+              <a class="preset-chip" href="simulator.html#ex2"><img class="chip-thumb" src="thumbs/preset-ex2.svg" alt="" /><span>5: Lauflicht</span></a>
+              <a class="preset-chip" href="simulator.html#ex3"><img class="chip-thumb" src="thumbs/preset-ex3.svg" alt="" /><span>6: Segmente</span></a>
+              <a class="preset-chip" href="simulator.html#ex4"><img class="chip-thumb" src="thumbs/preset-ex4.svg" alt="" /><span>7: Koordinaten-Welle</span></a>
+              <a class="preset-chip" href="simulator.html#ex5"><img class="chip-thumb" src="thumbs/preset-ex5.svg" alt="" /><span>8: 2D-Plasma &amp; Vortex</span></a>
+              <a class="preset-chip" href="simulator.html#ex7"><img class="chip-thumb" src="thumbs/preset-ex7.svg" alt="" /><span>9: TwinkleFOX</span></a>
+              <a class="preset-chip" href="simulator.html#default"><img class="chip-thumb" src="thumbs/preset-diag.svg" alt="" /><span>0: Diagnose-Scanner</span></a>
             </div>
           </div>
 
           <div style="margin-top:16px;">
             <a id="btn-launch-sim-single" class="btn btn-gold flash-primary-btn" href="simulator.html#single">
-              ▶ Baum-Simulator jetzt starten
+              <img class="link-thumb" src="thumbs/nav-sim.svg" alt="" />
+              <span>▶ Baum-Simulator jetzt starten</span>
             </a>
           </div>
         </div>
@@ -388,7 +442,7 @@
         <span class="section-kicker">03 · Spielerisch selbst gestalten</span>
         <h2 id="title-makecode" class="section-title">Eigene Lichtshow bauen — so einfach wie Lego</h2>
         <p class="section-lead">
-          Wer vom Micro:bit kommt oder einfach bunte Bausteine zusammenstecken möchte, startet unter <a href="https://chatelao.github.io/pxt-maker/" target="_blank" rel="noopener noreferrer">chatelao.github.io/pxt-maker/</a> direkt im visuellen MakeCode-Editor.
+          Wer vom Micro:bit kommt oder einfach bunte Bausteine zusammenstecken möchte, startet unter <a class="inline-thumb-link" href="https://chatelao.github.io/pxt-maker/" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/nav-makecode.svg" alt="" /><span>chatelao.github.io/pxt-maker/</span></a> direkt im visuellen MakeCode-Editor.
         </p>
       </div>
 
@@ -420,10 +474,12 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
             <a id="btn-open-makecode" class="btn btn-gold btn-lg" href="https://chatelao.github.io/pxt-maker/" target="_blank" rel="noopener noreferrer">
-              🧩 MakeCode Editor öffnen (pxt-maker) ↗
+              <img class="link-thumb link-thumb-lg" src="thumbs/nav-makecode.svg" alt="" />
+              <span>🧩 MakeCode Editor öffnen (pxt-maker) ↗</span>
             </a>
             <a class="btn btn-secondary btn-lg" href="https://github.com/chatelao/pxt-maker/tree/master/libs/christmas-tree" target="_blank" rel="noopener noreferrer">
-              christmas-tree Extension Doku ↗
+              <img class="link-thumb link-thumb-lg" src="thumbs/github.svg" alt="" />
+              <span>christmas-tree Extension Doku ↗</span>
             </a>
           </div>
         </div>
@@ -457,7 +513,7 @@ forever(function () {
 })</code></pre>
           </div>
           <p style="margin:14px 0 0;font-size:12.5px;color:var(--text-secondary);">
-            In 3 Schritten starten: <strong>1.</strong> Auf <a href="https://chatelao.github.io/pxt-maker/" target="_blank" rel="noopener noreferrer">pxt-maker</a> neues Projekt anlegen → <strong>2.</strong> Erweiterung <code>christmas-tree</code> wählen → <strong>3.</strong> Blöcke zusammenstecken &amp; losleuchten.
+            In 3 Schritten starten: <strong>1.</strong> Auf <a class="inline-thumb-link" href="https://chatelao.github.io/pxt-maker/" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/nav-makecode.svg" alt="" /><span>pxt-maker</span></a> neues Projekt anlegen → <strong>2.</strong> Erweiterung <code>christmas-tree</code> wählen → <strong>3.</strong> Blöcke zusammenstecken &amp; losleuchten.
           </p>
         </div>
       </div>
@@ -573,10 +629,12 @@ forever(function () {
             <div id="entry-rp2040-status" class="flash-status-box" aria-live="polite" hidden></div>
             <div class="flash-meta-row">
               <a id="link-entry-rp2040-dl" href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/adafruit-circuitpython-seeeduino_xiao_rp2040-de_DE-10.3.1-patched.uf2" download>
-                ↓ Direkt-Download (.uf2)
+                <img class="link-thumb link-thumb-sm" src="thumbs/firmware-uf2.svg" alt="" />
+                <span>↓ Direkt-Download (.uf2)</span>
               </a>
               <a href="https://github.com/chatelao/aity-xmas-2026/blob/main/HOWTO_RP2040.md" target="_blank" rel="noopener noreferrer">
-                HOWTO_RP2040.md ↗
+                <img class="link-thumb link-thumb-sm" src="thumbs/github.svg" alt="" />
+                <span>HOWTO_RP2040.md ↗</span>
               </a>
             </div>
           </div>
@@ -614,13 +672,15 @@ forever(function () {
                 <input type="checkbox" id="entry-esp-erase" checked />
                 <span>Flash vorher komplett löschen</span>
               </label>
-              <span>
+              <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <a id="link-entry-esp32c6-dl" href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/adafruit-circuitpython-seeed_xiao_esp32c6-de_DE-10.3.1-patched.bin" download>
-                  ↓ .bin Datei
+                  <img class="link-thumb link-thumb-sm" src="thumbs/firmware-bin.svg" alt="" />
+                  <span>↓ .bin Datei</span>
                 </a>
                 ·
                 <a href="https://github.com/chatelao/aity-xmas-2026/blob/main/HOWTO_ESP32-C6.md" target="_blank" rel="noopener noreferrer">
-                  HOWTO_ESP32-C6.md ↗
+                  <img class="link-thumb link-thumb-sm" src="thumbs/github.svg" alt="" />
+                  <span>HOWTO_ESP32-C6.md ↗</span>
                 </a>
               </span>
             </div>
@@ -645,10 +705,12 @@ forever(function () {
             ⚡ Captive Portal + /lib/ installieren
           </button>
           <a class="btn btn-ghost btn-sm" href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/software_xiao_rp2040.zip">
-            ↓ software_xiao_rp2040.zip
+            <img class="link-thumb" src="thumbs/zip.svg" alt="" />
+            <span>↓ software_xiao_rp2040.zip</span>
           </a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/software_xiao_esp32c6.zip">
-            ↓ software_xiao_esp32c6.zip
+            <img class="link-thumb" src="thumbs/zip.svg" alt="" />
+            <span>↓ software_xiao_esp32c6.zip</span>
           </a>
         </div>
       </div>
@@ -687,19 +749,20 @@ forever(function () {
             <div class="preset-chips-block">
               <span class="preset-chips-label">Direkt in einen Show-Akt springen:</span>
               <div class="preset-chips">
-                <a class="preset-chip" href="simulator.html#mode=show&amp;act=1">Akt 1: Erwachen</a>
-                <a class="preset-chip" href="simulator.html#mode=show&amp;act=2">Akt 2: 3D-Ebene</a>
-                <a class="preset-chip" href="simulator.html#mode=show&amp;act=3">Akt 3: Dialog</a>
-                <a class="preset-chip" href="simulator.html#mode=show&amp;act=4">Akt 4: Polarlicht</a>
-                <a class="preset-chip" href="simulator.html#mode=show&amp;act=6">Akt 6: Finale</a>
-                <a class="preset-chip" href="simulator.html#mode=show&amp;act=9">Akt 9: Stern von Bethlehem</a>
-                <a class="preset-chip" href="simulator.html#mode=show&amp;act=10">Akt 10: Schlittenfahrt</a>
+                <a class="preset-chip" href="simulator.html#mode=show&amp;act=1"><img class="chip-thumb" src="thumbs/act-1.svg" alt="" /><span>Akt 1: Erwachen</span></a>
+                <a class="preset-chip" href="simulator.html#mode=show&amp;act=2"><img class="chip-thumb" src="thumbs/act-2.svg" alt="" /><span>Akt 2: 3D-Ebene</span></a>
+                <a class="preset-chip" href="simulator.html#mode=show&amp;act=3"><img class="chip-thumb" src="thumbs/act-3.svg" alt="" /><span>Akt 3: Dialog</span></a>
+                <a class="preset-chip" href="simulator.html#mode=show&amp;act=4"><img class="chip-thumb" src="thumbs/act-4.svg" alt="" /><span>Akt 4: Polarlicht</span></a>
+                <a class="preset-chip" href="simulator.html#mode=show&amp;act=6"><img class="chip-thumb" src="thumbs/act-6.svg" alt="" /><span>Akt 6: Finale</span></a>
+                <a class="preset-chip" href="simulator.html#mode=show&amp;act=9"><img class="chip-thumb" src="thumbs/act-9.svg" alt="" /><span>Akt 9: Stern von Bethlehem</span></a>
+                <a class="preset-chip" href="simulator.html#mode=show&amp;act=10"><img class="chip-thumb" src="thumbs/act-10.svg" alt="" /><span>Akt 10: Schlittenfahrt</span></a>
               </div>
             </div>
 
             <div style="margin-top:16px;">
               <a id="btn-launch-sim-show" class="btn btn-gold flash-primary-btn" href="simulator.html#show">
-                ✦ 10+2 Schwarm-Show in 3D öffnen
+                <img class="link-thumb" src="thumbs/nav-swarm.svg" alt="" />
+                <span>✦ 10+2 Schwarm-Show in 3D öffnen</span>
               </a>
             </div>
           </div>
@@ -787,13 +850,16 @@ forever(function () {
 
           <div class="wood-selected-actions">
             <a id="btn-wood-pdf" class="btn btn-gold btn-sm" href="assets/cutout/pdfs/tree_cutout_a4_85cm.pdf" target="_blank" rel="noopener noreferrer">
-              ↓ A4-Schnittmuster (85cm PDF)
+              <img id="btn-wood-pdf-thumb" class="link-thumb-pdf" src="thumbs/tree_cutout_a4_85cm.webp" alt="" />
+              <span class="btn-label">↓ A4-Schnittmuster (85cm PDF)</span>
             </a>
             <a id="btn-wood-svg" class="btn btn-secondary btn-sm" href="assets/cutout/laser_stencils/85cm/tree_85cm_1to1.svg" target="_blank" rel="noopener noreferrer">
-              ↓ 1:1 Laser/CNC (85cm SVG)
+              <img class="link-thumb" src="thumbs/wood-svg.svg" alt="" />
+              <span class="btn-label">↓ 1:1 Laser/CNC (85cm SVG)</span>
             </a>
             <a id="btn-wood-zip" class="btn btn-secondary btn-sm" href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/aity-xmas-tree-2026_85cm.zip">
-              ↓ Komplett-ZIP (aity-xmas-tree-2026_85cm.zip)
+              <img class="link-thumb" src="thumbs/zip.svg" alt="" />
+              <span class="btn-label">↓ Komplett-ZIP (aity-xmas-tree-2026_85cm.zip)</span>
             </a>
           </div>
         </div>
@@ -880,26 +946,26 @@ forever(function () {
                 <tr>
                   <td><strong>40 cm Edition</strong></td>
                   <td class="mono">40.0 × 27.9 cm</td>
-                  <td><a href="assets/cutout/pdfs/tree_cutout_a4_40cm.pdf" target="_blank" rel="noopener noreferrer"><code>tree_cutout_a4_40cm.pdf</code></a></td>
-                  <td><a href="assets/cutout/laser_stencils/40cm/tree_40cm_1to1.svg" target="_blank" rel="noopener noreferrer"><code>tree_40cm_1to1.svg</code></a></td>
-                  <td><a href="https://github.com/chatelao/aity-xmas-2026/tree/main/cutout_patterns/laser_stencils/40cm" target="_blank" rel="noopener noreferrer"><code>laser_stencils/40cm/</code> (7 SVGs)</a></td>
-                  <td><a href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/aity-xmas-tree-2026_40cm.zip"><code>aity-xmas-tree-2026_40cm.zip</code></a></td>
+                  <td><a href="assets/cutout/pdfs/tree_cutout_a4_40cm.pdf" target="_blank" rel="noopener noreferrer"><img class="link-thumb-pdf" src="thumbs/tree_cutout_a4_40cm.webp" alt="" loading="lazy" /><code>tree_cutout_a4_40cm.pdf</code></a></td>
+                  <td><a href="assets/cutout/laser_stencils/40cm/tree_40cm_1to1.svg" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/wood-svg.svg" alt="" /><code>tree_40cm_1to1.svg</code></a></td>
+                  <td><a href="https://github.com/chatelao/aity-xmas-2026/tree/main/cutout_patterns/laser_stencils/40cm" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/github.svg" alt="" /><code>laser_stencils/40cm/</code> (7 SVGs)</a></td>
+                  <td><a href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/aity-xmas-tree-2026_40cm.zip"><img class="link-thumb link-thumb-sm" src="thumbs/zip.svg" alt="" /><code>aity-xmas-tree-2026_40cm.zip</code></a></td>
                 </tr>
                 <tr>
                   <td><strong>85 cm Edition</strong></td>
                   <td class="mono">85.0 × 59.2 cm</td>
-                  <td><a href="assets/cutout/pdfs/tree_cutout_a4_85cm.pdf" target="_blank" rel="noopener noreferrer"><code>tree_cutout_a4_85cm.pdf</code></a></td>
-                  <td><a href="assets/cutout/laser_stencils/85cm/tree_85cm_1to1.svg" target="_blank" rel="noopener noreferrer"><code>tree_85cm_1to1.svg</code></a></td>
-                  <td><a href="https://github.com/chatelao/aity-xmas-2026/tree/main/cutout_patterns/laser_stencils/85cm" target="_blank" rel="noopener noreferrer"><code>laser_stencils/85cm/</code> (7 SVGs)</a></td>
-                  <td><a href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/aity-xmas-tree-2026_85cm.zip"><code>aity-xmas-tree-2026_85cm.zip</code></a></td>
+                  <td><a href="assets/cutout/pdfs/tree_cutout_a4_85cm.pdf" target="_blank" rel="noopener noreferrer"><img class="link-thumb-pdf" src="thumbs/tree_cutout_a4_85cm.webp" alt="" loading="lazy" /><code>tree_cutout_a4_85cm.pdf</code></a></td>
+                  <td><a href="assets/cutout/laser_stencils/85cm/tree_85cm_1to1.svg" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/wood-svg.svg" alt="" /><code>tree_85cm_1to1.svg</code></a></td>
+                  <td><a href="https://github.com/chatelao/aity-xmas-2026/tree/main/cutout_patterns/laser_stencils/85cm" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/github.svg" alt="" /><code>laser_stencils/85cm/</code> (7 SVGs)</a></td>
+                  <td><a href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/aity-xmas-tree-2026_85cm.zip"><img class="link-thumb link-thumb-sm" src="thumbs/zip.svg" alt="" /><code>aity-xmas-tree-2026_85cm.zip</code></a></td>
                 </tr>
                 <tr>
                   <td><strong>105 cm Edition</strong></td>
                   <td class="mono">105.0 × 73.2 cm</td>
-                  <td><a href="assets/cutout/pdfs/tree_cutout_a4_105cm.pdf" target="_blank" rel="noopener noreferrer"><code>tree_cutout_a4_105cm.pdf</code></a></td>
-                  <td><a href="assets/cutout/laser_stencils/105cm/tree_105cm_1to1.svg" target="_blank" rel="noopener noreferrer"><code>tree_105cm_1to1.svg</code></a></td>
-                  <td><a href="https://github.com/chatelao/aity-xmas-2026/tree/main/cutout_patterns/laser_stencils/105cm" target="_blank" rel="noopener noreferrer"><code>laser_stencils/105cm/</code> (7 SVGs)</a></td>
-                  <td><a href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/aity-xmas-tree-2026_105cm.zip"><code>aity-xmas-tree-2026_105cm.zip</code></a></td>
+                  <td><a href="assets/cutout/pdfs/tree_cutout_a4_105cm.pdf" target="_blank" rel="noopener noreferrer"><img class="link-thumb-pdf" src="thumbs/tree_cutout_a4_105cm.webp" alt="" loading="lazy" /><code>tree_cutout_a4_105cm.pdf</code></a></td>
+                  <td><a href="assets/cutout/laser_stencils/105cm/tree_105cm_1to1.svg" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/wood-svg.svg" alt="" /><code>tree_105cm_1to1.svg</code></a></td>
+                  <td><a href="https://github.com/chatelao/aity-xmas-2026/tree/main/cutout_patterns/laser_stencils/105cm" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/github.svg" alt="" /><code>laser_stencils/105cm/</code> (7 SVGs)</a></td>
+                  <td><a href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/aity-xmas-tree-2026_105cm.zip"><img class="link-thumb link-thumb-sm" src="thumbs/zip.svg" alt="" /><code>aity-xmas-tree-2026_105cm.zip</code></a></td>
                 </tr>
               </tbody>
             </table>
@@ -908,10 +974,12 @@ forever(function () {
 
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;">
           <a class="btn btn-secondary btn-sm" href="https://github.com/chatelao/aity-xmas-2026/blob/main/cutout_patterns/README.md" target="_blank" rel="noopener noreferrer">
-            Vollständige Bau- &amp; Bohranleitung (cutout_patterns/README.md) ↗
+            <img class="link-thumb" src="thumbs/github.svg" alt="" />
+            <span>Vollständige Bau- &amp; Bohranleitung (cutout_patterns/README.md) ↗</span>
           </a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/chatelao/aity-xmas-2026/releases/latest/download/packaging_10cm.zip">
-            ↓ 10-cm-Aufsteller &amp; Geschenkbox-Vorlagen (packaging_10cm.zip)
+            <img class="link-thumb" src="thumbs/zip.svg" alt="" />
+            <span>↓ 10-cm-Aufsteller &amp; Geschenkbox-Vorlagen (packaging_10cm.zip)</span>
           </a>
         </div>
       </div>
@@ -921,14 +989,14 @@ forever(function () {
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div>
-        <strong>AITY Weihnachtsbaum 2026</strong> · Bern, Schweiz · Entworfen von Olivier Chatelain · Lizenz: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC-BY-NC-4.0</a><span id="site-build-version"></span>
+        <strong>AITY Weihnachtsbaum 2026</strong> · Bern, Schweiz · Entworfen von Olivier Chatelain · Lizenz: <a class="inline-thumb-link" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/license.svg" alt="" /><span>CC-BY-NC-4.0</span></a><span id="site-build-version"></span>
       </div>
       <div class="site-footer-links">
-        <a href="simulator.html#single">60-LED Simulator</a>
-        <a href="simulator.html#show">10+2 Show (3D)</a>
-        <a href="https://chatelao.github.io/pxt-maker/" target="_blank" rel="noopener noreferrer">MakeCode (pxt-maker)</a>
-        <a href="https://github.com/chatelao/aity-xmas-2026" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-        <a href="https://github.com/chatelao/aity-xmas-2026/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="simulator.html#single"><img class="link-thumb link-thumb-sm" src="thumbs/nav-sim.svg" alt="" /><span>60-LED Simulator</span></a>
+        <a href="simulator.html#show"><img class="link-thumb link-thumb-sm" src="thumbs/nav-swarm.svg" alt="" /><span>10+2 Show (3D)</span></a>
+        <a href="https://chatelao.github.io/pxt-maker/" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/nav-makecode.svg" alt="" /><span>MakeCode (pxt-maker)</span></a>
+        <a href="https://github.com/chatelao/aity-xmas-2026" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/github.svg" alt="" /><span>GitHub Repo</span></a>
+        <a href="https://github.com/chatelao/aity-xmas-2026/releases/latest" target="_blank" rel="noopener noreferrer"><img class="link-thumb link-thumb-sm" src="thumbs/release.svg" alt="" /><span>Releases</span></a>
       </div>
     </div>
   </footer>

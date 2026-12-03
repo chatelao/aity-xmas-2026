@@ -368,11 +368,16 @@
   let editor = null;
   const fallbackArea = document.getElementById("code-fallback");
 
+  function getCodeMirrorTheme() {
+    const t = window.aityTheme ? window.aityTheme.get() : document.documentElement.getAttribute("data-theme");
+    return t === "light" ? "default" : "material-darker";
+  }
+
   function initEditor() {
     if (typeof CodeMirror === "function") {
       editor = CodeMirror(document.getElementById("editor-container"), {
         mode: "python",
-        theme: "material-darker",
+        theme: getCodeMirrorTheme(),
         lineNumbers: true,
         indentUnit: 4,
         tabSize: 4,
@@ -383,6 +388,11 @@
           Tab: (cm) => cm.replaceSelection("    ", "end"),
         },
       });
+      if (window.aityTheme && typeof window.aityTheme.onChange === "function") {
+        window.aityTheme.onChange((t) => {
+          if (editor) editor.setOption("theme", t === "light" ? "default" : "material-darker");
+        });
+      }
       fallbackArea.style.display = "none";
     }
   }

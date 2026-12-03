@@ -3,6 +3,20 @@
   --bg-pane: #131920;
   --bg-elevated: #1b222c;
   --bg-input: #0e1319;
+  --bg-editor: #14191f;
+  --bg-editor-gutter: #10151b;
+  --bg-log: #090d12;
+  --text-log: #c9d1d9;
+  --bg-hover-subtle: rgba(255, 255, 255, 0.06);
+  --bg-hw-btn: linear-gradient(180deg, #252e3a 0%, #1b222c 100%);
+  --bg-hw-btn-pressed: linear-gradient(180deg, #1d2530 0%, #161c24 100%);
+  --shadow-hw-btn: 0 3px 0 #0a0d12, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-hw-btn-pressed: 0 1px 0 #0a0d12, inset 0 2px 4px rgba(0, 0, 0, 0.45);
+  --bg-hw-cap: #3a4452;
+  --border-hw-cap: #566273;
+  --bg-hw-state: rgba(255, 255, 255, 0.06);
+  --bg-hw-state-pressed: rgba(212, 168, 83, 0.2);
+  --text-hw-state-pressed: #f3d28a;
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --text-primary: #e6edf3;
@@ -15,6 +29,75 @@
   --accent-amber: #d29922;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg-workbench: #f4f6f4;
+  --bg-pane: #ffffff;
+  --bg-elevated: #edf0ed;
+  --bg-input: #f1f4f1;
+  --bg-editor: #ffffff;
+  --bg-editor-gutter: #f6f8fa;
+  --bg-log: #f6f8fa;
+  --text-log: #1f2328;
+  --bg-hover-subtle: rgba(15, 23, 42, 0.06);
+  --bg-hw-btn: linear-gradient(180deg, #ffffff 0%, #eaeef0 100%);
+  --bg-hw-btn-pressed: linear-gradient(180deg, #e5eaec 0%, #dce2e5 100%);
+  --shadow-hw-btn: 0 3px 0 #cbd5e1, inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-hw-btn-pressed: 0 1px 0 #cbd5e1, inset 0 2px 4px rgba(15, 23, 42, 0.14);
+  --bg-hw-cap: #cbd5e1;
+  --border-hw-cap: #94a3b8;
+  --bg-hw-state: rgba(15, 23, 42, 0.06);
+  --bg-hw-state-pressed: rgba(166, 118, 23, 0.16);
+  --text-hw-state-pressed: #7a5209;
+  --border-subtle: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.20);
+  --text-primary: #141c18;
+  --text-secondary: #47544d;
+  --text-muted: #64716a;
+  --accent-gold: #9a6d13;
+  --accent-green: #1f883d;
+  --accent-green-hover: #259c47;
+  --accent-red: #cf222e;
+  --accent-amber: #9a6700;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--accent-gold);
+}
+
+.link-with-thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.link-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  object-fit: cover;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 *,
@@ -315,9 +398,9 @@ input {
   min-width: 0;
   padding: 10px 14px;
   border-radius: 8px;
-  background: linear-gradient(180deg, #252e3a 0%, #1b222c 100%);
+  background: var(--bg-hw-btn);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 3px 0 #0a0d12, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-hw-btn);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -333,9 +416,9 @@ input {
 
 .hw-btn.is-pressed {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #0a0d12, inset 0 2px 4px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-hw-btn-pressed);
   border-color: var(--accent-gold);
-  background: linear-gradient(180deg, #1d2530 0%, #161c24 100%);
+  background: var(--bg-hw-btn-pressed);
 }
 
 .hw-btn-cap {
@@ -343,9 +426,9 @@ input {
   height: 14px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #3a4452;
-  border: 2px solid #566273;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  background: var(--bg-hw-cap);
+  border: 2px solid var(--border-hw-cap);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
   transition: background 0.08s, border-color 0.08s;
 }
 
@@ -372,13 +455,13 @@ input {
   font-size: 11px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-hw-state);
   color: var(--text-secondary);
 }
 
 .hw-btn.is-pressed .hw-btn-state {
-  background: rgba(212, 168, 83, 0.2);
-  color: #f3d28a;
+  background: var(--bg-hw-state-pressed);
+  color: var(--text-hw-state-pressed);
 }
 
 .hw-btn-meta {
@@ -491,7 +574,7 @@ kbd {
   min-height: 0;
   position: relative;
   overflow: hidden;
-  background: #14191f;
+  background: var(--bg-editor);
 }
 
 .editor-container .CodeMirror {
@@ -499,11 +582,11 @@ kbd {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.5;
-  background: #14191f;
+  background: var(--bg-editor);
 }
 
 .editor-container .CodeMirror-gutters {
-  background: #10151b;
+  background: var(--bg-editor-gutter);
   border-right: 1px solid var(--border-subtle);
 }
 
@@ -513,7 +596,7 @@ kbd {
   border: none;
   resize: none;
   padding: 12px;
-  background: #14191f;
+  background: var(--bg-editor);
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 13px;
@@ -543,7 +626,7 @@ kbd {
   letter-spacing: 0.04em;
   color: var(--text-secondary);
   border-bottom: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-hover-subtle);
 }
 
 .console-clear {
@@ -558,7 +641,7 @@ kbd {
 
 .console-clear:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-hover-subtle);
 }
 
 .serial-console {
@@ -569,17 +652,17 @@ kbd {
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.45;
-  color: #c9d1d9;
+  color: var(--text-log);
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .serial-console .log-err {
-  color: #ff7b72;
+  color: var(--accent-red);
 }
 
 .serial-console .log-sys {
-  color: #8b949e;
+  color: var(--text-secondary);
   font-style: italic;
 }
 
@@ -1158,12 +1241,12 @@ kbd {
   max-height: 110px;
   overflow-y: auto;
   border-radius: 6px;
-  background: #090d12;
+  background: var(--bg-log);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.4;
-  color: #c9d1d9;
+  color: var(--text-log);
   white-space: pre-wrap;
   word-break: break-word;
 }
