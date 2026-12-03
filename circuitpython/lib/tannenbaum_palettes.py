@@ -36,7 +36,23 @@ LIGHT_GREEN = (100, 255, 120)
 MINT_CYAN   = (0, 220, 255)
 SOFT_VIOLET = (170, 80, 255)
 
-# --- 2. Die 10 TwinkleFOX 16-Eintrags-Paletten ---
+# BEKB – Druckreferenz CMYK auf Refutura GSM (Polyconsult, 30.08.2021)
+BEKB_HIMBEER        = (228, 0, 58)     # #e4003a | CMYK 0/100/70/0  | Primaerfarbe & Icon-Akzent
+BEKB_ICON_DUNKELROT = (138, 23, 37)    # #8a1725 | CMYK 28/100/79/34 | Icon-Akzent
+BEKB_ICON_GRAU      = (233, 233, 233)  # #e9e9e9 | CMYK 0/0/0/12    | Icon-Hintergrund
+BEKB_LINDENGRUEN_1  = (244, 248, 233)  # #f4f8e9 | CMYK 6/0/12/0    | 1. Lindengruen
+BEKB_LINDENGRUEN_2  = (231, 238, 221)  # #e7eedd | CMYK 10/0/18/5   | 2. Lindengruen (Orig.-Hex #e4ead6)
+BEKB_LINDENGRUEN_3  = (207, 214, 194)  # #cfd6c2 | CMYK 11/0/20/16  | 3. Lindengruen
+BEKB_ANTRAZIT       = (105, 119, 134)  # #697786 | CMYK 62/44/35/15 | 4. Antrazit (sic)
+BEKB_SILBER         = (181, 201, 213)  # #b5c9d5 | CMYK 30/10/10/7  | 5. Silber
+BEKB_OLIVE          = (179, 167, 131)  # #b3a783 | CMYK 20/20/45/22 | 6. Olive
+BEKB_SAND           = (245, 214, 153)  # #f5d699 | CMYK 0/15/45/5   | 7. Sand
+BEKB_AUBERGINE      = (178, 120, 149)  # #b27895 | CMYK 35/60/25/0  | 8. Aubergine
+BEKB_PETROL         = (167, 201, 187)  # #a7c9bb | CMYK 38/6/29/4   | 9. Petrol
+BEKB_LACHS          = (228, 151, 118)  # #e49776 | CMYK 0/45/50/9   | 10. Lachs
+BEKB_FLIEDER        = (200, 182, 208)  # #c8b6d0 | CMYK 25/31/7/0   | 11. Flieder
+
+# --- 2. Die TwinkleFOX 16-Eintrags-Paletten ---
 # Jede Palette hat exakt 16 Stuetzstellen fuer schnelles Bit-Shift-Indexing (0..15)
 
 # 0: Klassische amerikanische C9-Weihnachtsbaumkerzen (5 Farben)
@@ -119,6 +135,14 @@ PAL_MAGENTA_GREEN = (
     LIGHT_GREEN, MINT_CYAN,   MINT_CYAN,   MINT_CYAN
 )
 
+# 10: BEKB (Berner Kantonalbank) – Himbeer, Icon-Akzente & Refutura Sekundaerfarben
+PAL_BEKB = (
+    BEKB_HIMBEER,       BEKB_HIMBEER,       BEKB_ICON_DUNKELROT, BEKB_LINDENGRUEN_1,
+    BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,         BEKB_SILBER,
+    BEKB_HIMBEER,       BEKB_ANTRAZIT,      BEKB_OLIVE,          BEKB_SAND,
+    BEKB_LACHS,         BEKB_AUBERGINE,     BEKB_FLIEDER,        BEKB_ICON_GRAU,
+)
+
 # Alle Paletten in einer Liste zum Durchschalten per Taster D5/D6
 PALETTES = (
     PAL_RETRO_C9,
@@ -131,6 +155,7 @@ PALETTES = (
     PAL_BLUE_WHITE,
     PAL_RAINBOW,
     PAL_MAGENTA_GREEN,
+    PAL_BEKB,
 )
 
 PALETTE_NAMES = (
@@ -144,6 +169,7 @@ PALETTE_NAMES = (
     "Blaue Winternacht",
     "Regenbogen",
     "Magenta-Hellgruen",
+    "BEKB (Berner Kantonalbank)",
 )
 
 # Dezente Hintergrundfarbe fuer nicht aktive Funkel-Pixel (wie in TwinkleFOX)

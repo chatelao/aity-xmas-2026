@@ -37,6 +37,10 @@ from tannenbaum_layout import (
 )
 from tannenbaum_palettes import (
     BLACK, PALETTES, PALETTE_NAMES, PAL_FAIRY_LIGHT,
+    BEKB_HIMBEER, BEKB_ICON_DUNKELROT, BEKB_ICON_GRAU,
+    BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3,
+    BEKB_ANTRAZIT, BEKB_SILBER, BEKB_OLIVE, BEKB_SAND,
+    BEKB_AUBERGINE, BEKB_PETROL, BEKB_LACHS, BEKB_FLIEDER,
     color_from_palette, blend_palette_toward, render_twinkle_tree,
 )
 
@@ -69,6 +73,7 @@ MODE_NAMES = (
     "10: Stern von Bethlehem",
     "11: Kaminfeuer & Eis",
     "12: Stille Nacht Atemzug",
+    "13: Berner Kantonalbank",
 )
 NUM_MODES = len(MODE_NAMES)
 
@@ -607,7 +612,7 @@ while True:
                     72 + int(183 * tw),
                 )
 
-    else:
+    elif st.mode_idx == 12:
         # 12: Stille Nacht Atemzug (4s Einatmen, 1s Halten, 6s Ausatmen + Gamma via MappedPixels)
         c = phase_t % 11.0
         if c < 4.0:
@@ -632,6 +637,57 @@ while True:
                     int((88 + 95 * g_b) * g_b),
                     int((12 + 48 * g_b) * g_b),
                 )
+
+    else:
+        # 13: Berner Kantonalbank (BEKB Himbeer & Icon_Dunkelrot + Refutura Sekundaerfarben)
+        bekb_sec = (
+            BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,
+            BEKB_SILBER,        BEKB_ANTRAZIT,      BEKB_OLIVE,         BEKB_SAND,
+            BEKB_LACHS,         BEKB_AUBERGINE,     BEKB_FLIEDER,       BEKB_ICON_GRAU,
+            BEKB_LINDENGRUEN_2, BEKB_PETROL,        BEKB_SAND,          BEKB_FLIEDER,
+        )
+        breath = 0.62 + 0.38 * math.sin(phase_t * 2.4)
+        hr, hg, hb = BEKB_HIMBEER
+        dr, dg, db = BEKB_ICON_DUNKELROT
+        gr, gg, gb = BEKB_ICON_GRAU
+        glint_pos = (phase_t * 1.8) % 5.0
+        star_inner = VIRTUAL_SEGMENTS[4]
+        for idx_in_star, i in enumerate(range(50, NUM_PIXELS)):
+            if i in star_inner:
+                pixels[i] = (int(hr * breath), int(hg * breath), int(hb * breath))
+            else:
+                mix = 0.5 + 0.5 * math.sin(phase_t * 2.4 + idx_in_star * 0.6)
+                br = dr + (hr - dr) * mix
+                bg = dg + (hg - dg) * mix
+                bb = db + (hb - db) * mix
+                pt = idx_in_star // 2
+                d = min(abs(pt - glint_pos), 5.0 - abs(pt - glint_pos))
+                glint = max(0.0, 1.0 - d / 1.1) ** 2 * 0.55
+                pixels[i] = (
+                    int(br + (gr - br) * glint),
+                    int(bg + (gg - bg) * glint),
+                    int(bb + (gb - bb) * glint),
+                )
+        band_y = Y_MAX - ((phase_t * 18.0) % (Y_MAX + 22.0)) + 8.0
+        for i in range(50):
+            nx, ny = NORM_COORDS[i]
+            y = PIXEL_COORDS[i][1]
+            pal_idx = int((nx * 0.35 + ny * 0.55 + phase_t * 0.14) * 255) & 0xFF
+            sr, sg, sb = color_from_palette(bekb_sec, pal_idx, brightness=195)
+            dist = abs(y - band_y)
+            if dist < 11.0:
+                ribbon = (1.0 - dist / 11.0) ** 1.5
+                at = min(1.0, ribbon * 1.25)
+                ar = dr + (hr - dr) * at
+                ag = dg + (hg - dg) * at
+                ab = db + (hb - db) * at
+                pixels[i] = (
+                    int(sr + (ar - sr) * ribbon),
+                    int(sg + (ag - sg) * ribbon),
+                    int(sb + (ab - sb) * ribbon),
+                )
+            else:
+                pixels[i] = (sr, sg, sb)
 
     pixels.show()
     time.sleep(0.015)

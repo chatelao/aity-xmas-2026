@@ -359,7 +359,7 @@ class TestPagesStructure(unittest.TestCase):
     def test_examples_match_source_files_verbatim(self):
         ex_js = (DOCS / "examples.js").read_text(encoding="utf-8")
         examples = json.loads(ex_js.split("window.XMAS_EXAMPLES = ", 1)[1].rsplit(";", 1)[0])
-        self.assertEqual(len(examples), 9, "Expected all 9 examples")
+        self.assertEqual(len(examples), 10, "Expected all 10 examples")
 
         for ex in examples:
             src_path = ROOT / ex["file"]
@@ -684,8 +684,8 @@ pixels.show()
                 await asyncio.sleep(0.08)
             await asyncio.sleep(0.06)
 
-            # Cycle through all 13 modes via single tap D6
-            for _ in range(13):
+            # Cycle through all 14 modes via single tap D6
+            for _ in range(14):
                 bridge.buttons["D6"] = True
                 await asyncio.sleep(0.06)
                 bridge.buttons["D6"] = False
@@ -716,6 +716,7 @@ pixels.show()
         self.assertIn("Modus: 10: Stern von Bethlehem", out)
         self.assertIn("Modus: 11: Kaminfeuer & Eis", out)
         self.assertIn("Modus: 12: Stille Nacht Atemzug", out)
+        self.assertIn("Modus: 13: Berner Kantonalbank", out)
         self.assertIn("Tempo: 1.4x", out)
         self.assertIn("Tempo: 1.0x", out)
         self.assertNotIn("Ingress Resistance", out)
@@ -813,6 +814,64 @@ pixels.show()
         self.assertIn("Ingress Resistance Logo Animation gestartet", out)
         self.assertIn("Ingress Resistance Tempo: 1.5x", out)
         self.assertIn("Ingress Resistance: Scroll neu gestartet", out)
+
+    def test_bekb_palette_and_example_12(self):
+        import contextlib
+        import io
+
+        sys.path.insert(0, str(ROOT / "circuitpython" / "lib"))
+        try:
+            import tannenbaum_palettes as tp
+            self.assertEqual(len(tp.PAL_BEKB), 16)
+            self.assertIn(tp.PAL_BEKB, tp.PALETTES)
+            self.assertIn("BEKB (Berner Kantonalbank)", tp.PALETTE_NAMES)
+            self.assertEqual(tp.BEKB_HIMBEER, (228, 0, 58))
+            self.assertEqual(tp.BEKB_ICON_DUNKELROT, (138, 23, 37))
+            self.assertEqual(tp.BEKB_ICON_GRAU, (233, 233, 233))
+            self.assertEqual(tp.BEKB_LINDENGRUEN_1, (244, 248, 233))
+            self.assertEqual(tp.BEKB_LINDENGRUEN_2, (231, 238, 221))
+            self.assertEqual(tp.BEKB_LINDENGRUEN_3, (207, 214, 194))
+            self.assertEqual(tp.BEKB_ANTRAZIT, (105, 119, 134))
+            self.assertEqual(tp.BEKB_SILBER, (181, 201, 213))
+            self.assertEqual(tp.BEKB_OLIVE, (179, 167, 131))
+            self.assertEqual(tp.BEKB_SAND, (245, 214, 153))
+            self.assertEqual(tp.BEKB_AUBERGINE, (178, 120, 149))
+            self.assertEqual(tp.BEKB_PETROL, (167, 201, 187))
+            self.assertEqual(tp.BEKB_LACHS, (228, 151, 118))
+            self.assertEqual(tp.BEKB_FLIEDER, (200, 182, 208))
+        finally:
+            sys.path.pop(0)
+
+        buf = io.StringIO()
+        snapshot = {}
+
+        async def scenario(bridge):
+            await asyncio.sleep(0.6)
+            snapshot["leds"] = list(bridge.leds)
+            bridge.buttons["D6"] = True
+            await asyncio.sleep(0.05)
+            bridge.buttons["D6"] = False
+            await asyncio.sleep(0.2)
+            bridge.buttons["D5"] = True
+            await asyncio.sleep(0.05)
+            bridge.buttons["D5"] = False
+            await asyncio.sleep(0.2)
+
+        with contextlib.redirect_stdout(buf):
+            bridge = self._run_sim(self.examples["ex12"], scenario)
+
+        self.assertEqual(bridge.stderr, [])
+        self.assertGreater(bridge.led_frames, 5)
+        leds = snapshot["leds"]
+        self.assertEqual(len(leds), 60)
+        # Star LEDs (50..59) should be lit in BEKB Himbeer / Dunkelrot / Grau tones (red-dominant)
+        self.assertTrue(all(r > g and r > 0 for (r, g, b) in leds[50:]))
+        # Lower tree LEDs (0..49) should be lit
+        self.assertTrue(all(c != (0, 0, 0) for c in leds[:50]))
+        out = buf.getvalue()
+        self.assertIn("Berner Kantonalbank (BEKB) Animation gestartet", out)
+        self.assertIn("Berner Kantonalbank Tempo: 1.5x", out)
+        self.assertIn("Berner Kantonalbank: Animation neu gestartet", out)
 
 
 class TestLocalHttpServing(unittest.TestCase):
