@@ -1080,7 +1080,7 @@
       if (lbl) lbl.textContent = `↓ A4-Schnittmuster (${sizeKey} PDF)`;
       else btnPdf.textContent = `↓ A4-Schnittmuster (${sizeKey} PDF)`;
       const thumb = document.getElementById("btn-wood-pdf-thumb");
-      if (thumb) thumb.src = `thumbs/tree_cutout_a4_${sizeKey}.webp`;
+      if (thumb) thumb.src = `thumbs/tree_cutout_a4_${sizeKey}.svg`;
     }
     if (btnSvg) {
       btnSvg.href = cfg.svgAsset;
