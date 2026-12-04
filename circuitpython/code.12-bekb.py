@@ -23,19 +23,19 @@ from tannenbaum_palettes import (
     BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3,
     BEKB_ANTRAZIT, BEKB_SILBER, BEKB_OLIVE, BEKB_SAND,
     BEKB_AUBERGINE, BEKB_PETROL, BEKB_LACHS, BEKB_FLIEDER,
-    color_from_palette,
+    color_from_palette, bekb_led,
 )
 
 pixels = init_pixels(brightness=1.0)
 btn_d5, btn_d6 = init_buttons()
 
 # 16-Eintrags-Palette der BEKB Refutura-Sekundaerfarben fuer weiche Zweig-Verlaeufe
-BEKB_SEC_PAL = (
+BEKB_SEC_PAL = tuple(bekb_led(c) for c in (
     BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,
     BEKB_SILBER,        BEKB_ANTRAZIT,      BEKB_OLIVE,         BEKB_SAND,
     BEKB_LACHS,         BEKB_AUBERGINE,     BEKB_FLIEDER,       BEKB_ICON_GRAU,
     BEKB_LINDENGRUEN_2, BEKB_PETROL,        BEKB_SAND,          BEKB_FLIEDER,
-)
+))
 
 STAR_INNER = VIRTUAL_SEGMENTS[4]
 SPEEDS = (0.5, 1.0, 1.5, 2.5)

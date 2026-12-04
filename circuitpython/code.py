@@ -41,7 +41,7 @@ from tannenbaum_palettes import (
     BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3,
     BEKB_ANTRAZIT, BEKB_SILBER, BEKB_OLIVE, BEKB_SAND,
     BEKB_AUBERGINE, BEKB_PETROL, BEKB_LACHS, BEKB_FLIEDER,
-    color_from_palette, blend_palette_toward, render_twinkle_tree,
+    color_from_palette, blend_palette_toward, render_twinkle_tree, bekb_led,
 )
 
 # --- Hardware-Setup ---
@@ -640,12 +640,12 @@ while True:
 
     else:
         # 13: Berner Kantonalbank (BEKB Himbeer & Icon_Dunkelrot + Refutura Sekundaerfarben)
-        bekb_sec = (
+        bekb_sec = tuple(bekb_led(c) for c in (
             BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,
             BEKB_SILBER,        BEKB_ANTRAZIT,      BEKB_OLIVE,         BEKB_SAND,
             BEKB_LACHS,         BEKB_AUBERGINE,     BEKB_FLIEDER,       BEKB_ICON_GRAU,
             BEKB_LINDENGRUEN_2, BEKB_PETROL,        BEKB_SAND,          BEKB_FLIEDER,
-        )
+        ))
         breath = 0.62 + 0.38 * math.sin(phase_t * 2.4)
         hr, hg, hb = BEKB_HIMBEER
         dr, dg, db = BEKB_ICON_DUNKELROT
