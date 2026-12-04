@@ -1479,6 +1479,11 @@ input {
   .hero-specs-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Phone mode: simulation first */
+  .hero-stage-card {
+    order: -1;
+  }
 }
 
 @media (max-width: 600px) {
