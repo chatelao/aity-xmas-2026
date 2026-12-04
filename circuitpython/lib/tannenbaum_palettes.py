@@ -52,6 +52,21 @@ BEKB_PETROL         = (167, 201, 187)  # #a7c9bb | CMYK 38/6/29/4   | 9. Petrol
 BEKB_LACHS          = (228, 151, 118)  # #e49776 | CMYK 0/45/50/9   | 10. Lachs
 BEKB_FLIEDER        = (200, 182, 208)  # #c8b6d0 | CMYK 25/31/7/0   | 11. Flieder
 
+
+def bekb_led(c):
+    """
+    Druckfarben (reflektierend, pastell) -> LED-Farben (selbstleuchtend).
+    Auf Papier wirken helle Toene wie Lindengruen/Silber/Petrol farbig, als
+    LED-Licht verwaschen sie zu Weiss. Der Neutral-Anteil (kleinster Kanal)
+    wird daher weitgehend entfernt, der Farbton bleibt erhalten.
+    """
+    r, g, b = c
+    sub = (min(r, g, b) * 9) // 10
+    top = max(r, g, b) - sub
+    if top <= 0:
+        return c
+    return ((r - sub) * 255 // top, (g - sub) * 255 // top, (b - sub) * 255 // top)
+
 # --- 2. Die TwinkleFOX 16-Eintrags-Paletten ---
 # Jede Palette hat exakt 16 Stuetzstellen fuer schnelles Bit-Shift-Indexing (0..15)
 
@@ -136,12 +151,12 @@ PAL_MAGENTA_GREEN = (
 )
 
 # 10: BEKB (Berner Kantonalbank) – Himbeer, Icon-Akzente & Refutura Sekundaerfarben
-PAL_BEKB = (
+PAL_BEKB = tuple(bekb_led(c) for c in (
     BEKB_HIMBEER,       BEKB_HIMBEER,       BEKB_ICON_DUNKELROT, BEKB_LINDENGRUEN_1,
     BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,         BEKB_SILBER,
     BEKB_HIMBEER,       BEKB_ANTRAZIT,      BEKB_OLIVE,          BEKB_SAND,
     BEKB_LACHS,         BEKB_AUBERGINE,     BEKB_FLIEDER,        BEKB_ICON_GRAU,
-)
+))
 
 # Alle Paletten in einer Liste zum Durchschalten per Taster D5/D6
 PALETTES = (
