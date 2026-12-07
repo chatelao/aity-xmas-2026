@@ -26,6 +26,7 @@ cp -f "${ROOT_DIR}/circuitpython/docs/leaflet_pro_booklet_a4.pdf" "${ASSETS_DIR}
 cp -f "${ROOT_DIR}/circuitpython/docs/cheatsheet_a4.pdf" "${ASSETS_DIR}/pdfs/"
 cp -f "${ROOT_DIR}/circuitpython/docs/cheatsheet_colors_a4.pdf" "${ASSETS_DIR}/pdfs/"
 cp -f "${ROOT_DIR}/circuitpython/docs/animation_planner_a4.pdf" "${ASSETS_DIR}/pdfs/"
+cp -f "${ROOT_DIR}/circuitpython/docs/soldering_guide_a4.pdf" "${ASSETS_DIR}/pdfs/"
 
 # 3. Cutout patterns: ornament SVGs, A4 cutout PDFs, and 1:1 laser stencils
 cp -f "${ROOT_DIR}/cutout_patterns/svg/"*.svg "${ASSETS_DIR}/cutout/svg/"
