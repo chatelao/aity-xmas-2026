@@ -1,0 +1,325 @@
+(footprint "LED_SK6812SMINI_3.7x3.5mm"
+	(version 20240108)
+	(generator "pcbnew")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "OPSCO SK6812SMINI-001 addressable RGB LED, 3.7x3.5x1.1mm, LCSC C7423118 (1=DIN, 2=VDD, 3=DOUT, 4=GND)")
+	(tags "LED RGB NeoPixel SK6812 SK6812SMINI 3735 3535 C7423118")
+	(property "Reference" "REF**"
+		(at 0 -2.3 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "1a23b247-c9cf-43f5-a7ae-6b1ff4bdb52a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SK6812SMINI"
+		(at 0 2.5 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "24919a8d-2502-49ca-b37b-c348ee6e708c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4ca564d7-4f81-4c2c-9429-6609a57d26a5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9b739684-14d2-447f-865e-28e21576139a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f9b424d4-51a1-40e0-8eb1-1b9097af9811")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C7423118"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "897b5a9b-25c7-4c20-bd6a-c13ea4397a6a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start 1.15 1.58)
+		(end 1.65 1.58)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3a041f1f-a2ac-4453-a057-829c89692083")
+	)
+	(fp_line
+		(start 1.65 1.58)
+		(end 1.75 1.48)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "67a0279b-3337-4bc2-aa79-56c802eaa72f")
+	)
+	(fp_line
+		(start -1.87 -1.77)
+		(end 1.87 -1.77)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "343c5f9c-35d1-4f4b-a04b-bf246fa1a19c")
+	)
+	(fp_line
+		(start 1.87 -1.77)
+		(end 1.87 -1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9815a65a-dd46-44b9-a088-819c3d10c058")
+	)
+	(fp_line
+		(start 1.87 -1.33)
+		(end 2.17 -1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "79910cd7-cd3a-415f-9ce5-a178a44eb618")
+	)
+	(fp_line
+		(start 2.17 -1.33)
+		(end 2.17 1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "43f6bc7b-7cd0-464c-bbad-5b25a5e89027")
+	)
+	(fp_line
+		(start 2.17 1.33)
+		(end 1.87 1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d10a688d-fc94-4a70-a0b5-bf1d66b2f43c")
+	)
+	(fp_line
+		(start 1.87 1.33)
+		(end 1.87 1.77)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f9b2f089-b8f8-45e1-8c2b-b516a34e49c0")
+	)
+	(fp_line
+		(start 1.87 1.77)
+		(end -1.87 1.77)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a60e07d4-4a81-49f2-9f2e-3ed4478ef375")
+	)
+	(fp_line
+		(start -1.87 1.77)
+		(end -1.87 1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a83ac778-0ddc-4528-a784-0a6540732ecf")
+	)
+	(fp_line
+		(start -1.87 1.33)
+		(end -2.17 1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ee412154-1818-4847-a252-ff80d5c9a593")
+	)
+	(fp_line
+		(start -2.17 1.33)
+		(end -2.17 -1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1b8bf967-f3aa-415c-9e91-78d2cb6bb088")
+	)
+	(fp_line
+		(start -2.17 -1.33)
+		(end -1.87 -1.33)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "07467bcc-19d9-427f-ab4d-6d7e92ec259c")
+	)
+	(fp_line
+		(start -1.87 -1.33)
+		(end -1.87 -1.77)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "aa30b1df-1f48-4b3e-9c8d-e2b43848e7e8")
+	)
+	(fp_line
+		(start -1.85 -1.75)
+		(end 1.85 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ddb06ce1-0300-4b40-b496-033983d02e42")
+	)
+	(fp_line
+		(start 1.85 -1.75)
+		(end 1.85 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d8391032-ac4d-4b15-a0e0-9f0abd7447dd")
+	)
+	(fp_line
+		(start 1.85 1)
+		(end 1.1 1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "64654f40-a353-41c1-b16e-ae78d06d540d")
+	)
+	(fp_line
+		(start 1.1 1.75)
+		(end -1.85 1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "dced7f61-2943-412e-902a-e1b9a807116a")
+	)
+	(fp_line
+		(start -1.85 1.75)
+		(end -1.85 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d917ac9e-c26a-48be-9d7d-caad151dc8b2")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 1.35 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "aa4bbd2e-b393-4778-830b-3f0bd1bf002b")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "a5dd98a3-aaf5-48c2-bf9f-48f4c8fd64ce")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at 1.5 0.85)
+		(size 1.3 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "5217cd7d-00ab-4381-ae14-5139a6585a7d")
+	)
+	(pad "2" smd roundrect
+		(at 1.05 -0.7)
+		(size 2.2 1.2)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "dc51d9d8-61de-4e40-92bb-82da7ddd036b")
+	)
+	(pad "3" smd roundrect
+		(at -1.4 -0.65)
+		(size 1.5 1.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "16c56af6-2635-45e7-9fd5-1321d4206b01")
+	)
+	(pad "4" smd roundrect
+		(at -0.95 0.9)
+		(size 2.4 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "94c78544-0eb0-4a4b-9ae9-6f2ded500b78")
+	)
+)
