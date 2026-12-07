@@ -70,6 +70,10 @@ jobs:
         run: |
           python3 -m pip install --quiet playwright
           python3 tools/generate_pcb_previews.py --dir "${{ matrix.target.dir }}" --force
+          if [ -d assets ]; then
+            sudo chown -R "$(id -u):$(id -g)" assets
+          fi
+          mkdir -p "assets/${{ matrix.target.project }}"
           cp -f "${{ matrix.target.dir }}/${{ matrix.target.project }}-Vorschau.pdf" "assets/${{ matrix.target.project }}/"
 
       - name: Upload Artifacts
