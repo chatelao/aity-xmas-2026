@@ -502,7 +502,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "C:/Dropbox/Privat-2023/2023-11-11_DCC-EX-Shield/xDuinoRail-Decoder/kicad/xDuinoRailShield.orig/__prod/__prod_aity-Xmas-2026.v09",
+      "plot": "../__prod-xmas2x-v0.5/",
       "pos_files": "C:/Dropbox/Privat-2023/2023-11-11_DCC-EX-Shield/xDuinoRail-Decoder/kicad/xDuinoRailShield.orig/__prod/__prod_aity-Xmas-2026.v09",
       "specctra_dsn": "",
       "step": "__prod/__prod_aity-Xmas-2026/aity-xmas-tree-2026.step",
