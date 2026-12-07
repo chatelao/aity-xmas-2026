@@ -141,7 +141,7 @@
 				)
 			)
 		)
-		(symbol "LED:SK6805"
+		(symbol "xmas:SK6812SMINI"
 			(pin_names
 				(offset 0.254)
 			)
@@ -157,7 +157,7 @@
 					(justify right bottom)
 				)
 			)
-			(property "Value" "WS2812B-MINI-V3J"
+			(property "Value" "SK6812SMINI"
 				(at 1.27 -5.715 0)
 				(effects
 					(font
@@ -166,7 +166,7 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+			(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 				(at 1.27 -7.62 0)
 				(effects
 					(font
@@ -176,7 +176,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+			(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 				(at 2.54 -9.525 0)
 				(effects
 					(font
@@ -186,7 +186,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "RGB LED with integrated controller"
+			(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -195,7 +195,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "RGB LED NeoPixel Nano addressable"
+			(property "LCSC" "C7423118"
 				(at 0 0 0)
 				(effects
 					(font
@@ -204,7 +204,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "LED*SK6805*PLCC*2.4x2.7mm*P1.3mm*"
+			(property "ki_keywords" "RGB LED SK6812 SK6812SMINI NeoPixel addressable C7423118"
 				(at 0 0 0)
 				(effects
 					(font
@@ -213,7 +213,16 @@
 					(hide yes)
 				)
 			)
-			(symbol "SK6805_0_0"
+			(property "ki_fp_filters" "LED*SK6812SMINI*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SK6812SMINI_0_0"
 				(text "RGB"
 					(at 2.286 -4.191 0)
 					(effects
@@ -223,7 +232,7 @@
 					)
 				)
 			)
-			(symbol "SK6805_0_1"
+			(symbol "SK6812SMINI_0_1"
 				(polyline
 					(pts
 						(xy 1.27 -3.556) (xy 1.778 -3.556)
@@ -320,11 +329,11 @@
 					)
 				)
 			)
-			(symbol "SK6805_1_1"
-				(pin output line
-					(at 7.62 0 180)
+			(symbol "SK6812SMINI_1_1"
+				(pin input line
+					(at -7.62 0 0)
 					(length 2.54)
-					(name "DOUT"
+					(name "DIN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -340,9 +349,9 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -7.62 90)
+					(at 0 7.62 270)
 					(length 2.54)
-					(name "VSS"
+					(name "VDD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -357,10 +366,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -7.62 0 0)
+				(pin output line
+					(at 7.62 0 180)
 					(length 2.54)
-					(name "DIN"
+					(name "DOUT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -376,9 +385,9 @@
 					)
 				)
 				(pin power_in line
-					(at 0 7.62 270)
+					(at 0 -7.62 90)
 					(length 2.54)
-					(name "VDD"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4568,7 +4577,7 @@
 		(uuid "97006822-f021-485c-8ce6-708e1e3bf3d6")
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 71.12 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4585,7 +4594,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 81.28 119.4114 0)
 			(effects
 				(font
@@ -4593,7 +4602,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 72.39 130.81 0)
 			(effects
 				(font
@@ -4603,7 +4612,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 73.66 132.715 0)
 			(effects
 				(font
@@ -4613,7 +4622,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 71.12 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 71.12 123.19 0)
 			(effects
 				(font
@@ -4644,7 +4662,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 71.12 146.05 0)
 		(mirror x)
 		(unit 1)
@@ -4662,7 +4680,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 81.28 149.8286 0)
 			(effects
 				(font
@@ -4670,7 +4688,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 72.39 138.43 0)
 			(effects
 				(font
@@ -4680,7 +4698,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 73.66 136.525 0)
 			(effects
 				(font
@@ -4690,7 +4708,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 71.12 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 71.12 146.05 0)
 			(effects
 				(font
@@ -4721,7 +4748,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 92.71 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -4739,7 +4766,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 102.87 104.1086 0)
 			(effects
 				(font
@@ -4747,7 +4774,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 93.98 92.71 0)
 			(effects
 				(font
@@ -4757,7 +4784,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 95.25 90.805 0)
 			(effects
 				(font
@@ -4767,7 +4794,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 92.71 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 92.71 100.33 0)
 			(effects
 				(font
@@ -4956,7 +4992,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 92.71 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4973,7 +5009,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 102.87 73.6914 0)
 			(effects
 				(font
@@ -4981,7 +5017,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 93.98 85.09 0)
 			(effects
 				(font
@@ -4991,7 +5027,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 95.25 86.995 0)
 			(effects
 				(font
@@ -5001,7 +5037,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 92.71 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 92.71 77.47 0)
 			(effects
 				(font
@@ -5032,7 +5077,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 222.25 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5049,7 +5094,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 232.41 119.4114 0)
 			(effects
 				(font
@@ -5057,7 +5102,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 223.52 130.81 0)
 			(effects
 				(font
@@ -5067,7 +5112,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 224.79 132.715 0)
 			(effects
 				(font
@@ -5077,7 +5122,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 222.25 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 222.25 123.19 0)
 			(effects
 				(font
@@ -5187,7 +5241,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 157.48 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -5204,7 +5258,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 167.64 58.3886 0)
 			(effects
 				(font
@@ -5212,7 +5266,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 158.75 46.99 0)
 			(effects
 				(font
@@ -5222,7 +5276,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 160.02 45.085 0)
 			(effects
 				(font
@@ -5232,7 +5286,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 157.48 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 157.48 54.61 0)
 			(effects
 				(font
@@ -5263,7 +5326,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 222.25 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -5280,7 +5343,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 232.41 58.3886 0)
 			(effects
 				(font
@@ -5288,7 +5351,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 223.52 46.99 0)
 			(effects
 				(font
@@ -5298,7 +5361,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 224.79 45.085 0)
 			(effects
 				(font
@@ -5308,7 +5371,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 222.25 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 222.25 54.61 0)
 			(effects
 				(font
@@ -5339,7 +5411,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 92.71 146.05 0)
 		(mirror x)
 		(unit 1)
@@ -5357,7 +5429,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 102.87 149.8286 0)
 			(effects
 				(font
@@ -5365,7 +5437,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 93.98 138.43 0)
 			(effects
 				(font
@@ -5375,7 +5447,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 95.25 136.525 0)
 			(effects
 				(font
@@ -5385,7 +5457,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 92.71 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 92.71 146.05 0)
 			(effects
 				(font
@@ -5416,7 +5497,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 49.53 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5433,7 +5514,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 59.69 119.4114 0)
 			(effects
 				(font
@@ -5441,7 +5522,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 50.8 130.81 0)
 			(effects
 				(font
@@ -5451,7 +5532,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 52.07 132.715 0)
 			(effects
 				(font
@@ -5461,7 +5542,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 49.53 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 49.53 123.19 0)
 			(effects
 				(font
@@ -5492,7 +5582,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 168.91 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5508,7 +5598,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 179.07 27.9714 0)
 			(effects
 				(font
@@ -5516,7 +5606,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 170.18 39.37 0)
 			(effects
 				(font
@@ -5526,7 +5616,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 171.45 41.275 0)
 			(effects
 				(font
@@ -5536,7 +5626,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 168.91 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 168.91 31.75 0)
 			(effects
 				(font
@@ -5567,7 +5666,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 243.84 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5584,7 +5683,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 254 119.4114 0)
 			(effects
 				(font
@@ -5592,7 +5691,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 245.11 130.81 0)
 			(effects
 				(font
@@ -5602,7 +5701,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 246.38 132.715 0)
 			(effects
 				(font
@@ -5612,7 +5711,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 243.84 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 243.84 123.19 0)
 			(effects
 				(font
@@ -5643,7 +5751,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 114.3 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -5660,7 +5768,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 124.46 58.3886 0)
 			(effects
 				(font
@@ -5668,7 +5776,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 115.57 46.99 0)
 			(effects
 				(font
@@ -5678,7 +5786,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 116.84 45.085 0)
 			(effects
 				(font
@@ -5688,7 +5796,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 114.3 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 114.3 54.61 0)
 			(effects
 				(font
@@ -5719,7 +5836,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 200.66 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5736,7 +5853,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 210.82 73.6914 0)
 			(effects
 				(font
@@ -5744,7 +5861,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 201.93 85.09 0)
 			(effects
 				(font
@@ -5754,7 +5871,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 203.2 86.995 0)
 			(effects
 				(font
@@ -5764,7 +5881,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 200.66 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 200.66 77.47 0)
 			(effects
 				(font
@@ -5795,7 +5921,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 135.89 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5812,7 +5938,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 146.05 73.6914 0)
 			(effects
 				(font
@@ -5820,7 +5946,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 137.16 85.09 0)
 			(effects
 				(font
@@ -5830,7 +5956,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 138.43 86.995 0)
 			(effects
 				(font
@@ -5840,7 +5966,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 135.89 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 135.89 77.47 0)
 			(effects
 				(font
@@ -5871,7 +6006,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 157.48 146.05 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5887,7 +6022,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 147.32 149.8286 0)
 			(effects
 				(font
@@ -5895,7 +6030,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 156.21 138.43 0)
 			(effects
 				(font
@@ -5905,7 +6040,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 154.94 136.525 0)
 			(effects
 				(font
@@ -5915,7 +6050,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 157.48 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 157.48 146.05 0)
 			(effects
 				(font
@@ -5946,7 +6090,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 222.25 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -5964,7 +6108,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 232.41 104.1086 0)
 			(effects
 				(font
@@ -5972,7 +6116,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 223.52 92.71 0)
 			(effects
 				(font
@@ -5982,7 +6126,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 224.79 90.805 0)
 			(effects
 				(font
@@ -5992,7 +6136,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 222.25 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 222.25 100.33 0)
 			(effects
 				(font
@@ -6023,7 +6176,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 200.66 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6040,7 +6193,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 210.82 119.4114 0)
 			(effects
 				(font
@@ -6048,7 +6201,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 201.93 130.81 0)
 			(effects
 				(font
@@ -6058,7 +6211,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 203.2 132.715 0)
 			(effects
 				(font
@@ -6068,7 +6221,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 200.66 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 200.66 123.19 0)
 			(effects
 				(font
@@ -6099,7 +6261,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 243.84 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6116,7 +6278,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 254 73.6914 0)
 			(effects
 				(font
@@ -6124,7 +6286,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 245.11 85.09 0)
 			(effects
 				(font
@@ -6134,7 +6296,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 246.38 86.995 0)
 			(effects
 				(font
@@ -6144,7 +6306,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 243.84 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 243.84 77.47 0)
 			(effects
 				(font
@@ -6175,7 +6346,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 135.89 146.05 0)
 		(mirror x)
 		(unit 1)
@@ -6193,7 +6364,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 146.05 149.8286 0)
 			(effects
 				(font
@@ -6201,7 +6372,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 137.16 138.43 0)
 			(effects
 				(font
@@ -6211,7 +6382,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 138.43 136.525 0)
 			(effects
 				(font
@@ -6221,7 +6392,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 135.89 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 135.89 146.05 0)
 			(effects
 				(font
@@ -6252,7 +6432,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 49.53 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -6270,7 +6450,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 59.69 104.1086 0)
 			(effects
 				(font
@@ -6278,7 +6458,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 50.8 92.71 0)
 			(effects
 				(font
@@ -6288,7 +6468,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 52.07 90.805 0)
 			(effects
 				(font
@@ -6298,7 +6478,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 49.53 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 49.53 100.33 0)
 			(effects
 				(font
@@ -6395,7 +6584,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 39.37 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6411,7 +6600,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 49.53 27.9714 0)
 			(effects
 				(font
@@ -6419,7 +6608,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 40.64 39.37 0)
 			(effects
 				(font
@@ -6429,7 +6618,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 41.91 41.275 0)
 			(effects
 				(font
@@ -6439,7 +6628,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 39.37 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 39.37 31.75 0)
 			(effects
 				(font
@@ -6549,7 +6747,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 199.39 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6565,7 +6763,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 209.55 27.9714 0)
 			(effects
 				(font
@@ -6573,7 +6771,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 200.66 39.37 0)
 			(effects
 				(font
@@ -6583,7 +6781,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 201.93 41.275 0)
 			(effects
 				(font
@@ -6593,7 +6791,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 199.39 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 199.39 31.75 0)
 			(effects
 				(font
@@ -6624,7 +6831,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 92.71 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6641,7 +6848,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 102.87 119.4114 0)
 			(effects
 				(font
@@ -6649,7 +6856,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 93.98 130.81 0)
 			(effects
 				(font
@@ -6659,7 +6866,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 95.25 132.715 0)
 			(effects
 				(font
@@ -6669,7 +6876,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 92.71 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 92.71 123.19 0)
 			(effects
 				(font
@@ -6700,7 +6916,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 135.89 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6717,7 +6933,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 146.05 119.4114 0)
 			(effects
 				(font
@@ -6725,7 +6941,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 137.16 130.81 0)
 			(effects
 				(font
@@ -6735,7 +6951,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 138.43 132.715 0)
 			(effects
 				(font
@@ -6745,7 +6961,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 135.89 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 135.89 123.19 0)
 			(effects
 				(font
@@ -6776,7 +7001,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 243.84 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -6794,7 +7019,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 254 104.1086 0)
 			(effects
 				(font
@@ -6802,7 +7027,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 245.11 92.71 0)
 			(effects
 				(font
@@ -6812,7 +7037,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 246.38 90.805 0)
 			(effects
 				(font
@@ -6822,7 +7047,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 243.84 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 243.84 100.33 0)
 			(effects
 				(font
@@ -6853,7 +7087,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 114.3 146.05 0)
 		(mirror x)
 		(unit 1)
@@ -6871,7 +7105,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 124.46 149.8286 0)
 			(effects
 				(font
@@ -6879,7 +7113,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 115.57 138.43 0)
 			(effects
 				(font
@@ -6889,7 +7123,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 116.84 136.525 0)
 			(effects
 				(font
@@ -6899,7 +7133,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 114.3 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 114.3 146.05 0)
 			(effects
 				(font
@@ -6930,7 +7173,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 62.23 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6947,7 +7190,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 72.39 27.9714 0)
 			(effects
 				(font
@@ -6955,7 +7198,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 63.5 39.37 0)
 			(effects
 				(font
@@ -6965,7 +7208,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 64.77 41.275 0)
 			(effects
 				(font
@@ -6975,7 +7218,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 62.23 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 62.23 31.75 0)
 			(effects
 				(font
@@ -7006,7 +7258,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 114.3 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7023,7 +7275,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 124.46 119.4114 0)
 			(effects
 				(font
@@ -7031,7 +7283,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 115.57 130.81 0)
 			(effects
 				(font
@@ -7041,7 +7293,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 116.84 132.715 0)
 			(effects
 				(font
@@ -7051,7 +7303,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 114.3 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 114.3 123.19 0)
 			(effects
 				(font
@@ -7082,7 +7343,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 71.12 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7099,7 +7360,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 81.28 73.6914 0)
 			(effects
 				(font
@@ -7107,7 +7368,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 72.39 85.09 0)
 			(effects
 				(font
@@ -7117,7 +7378,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 73.66 86.995 0)
 			(effects
 				(font
@@ -7127,7 +7388,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 71.12 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 71.12 77.47 0)
 			(effects
 				(font
@@ -7158,7 +7428,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 93.98 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7175,7 +7445,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 104.14 27.9714 0)
 			(effects
 				(font
@@ -7184,7 +7454,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 95.25 39.37 0)
 			(effects
 				(font
@@ -7194,7 +7464,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 96.52 41.275 0)
 			(effects
 				(font
@@ -7204,7 +7474,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 93.98 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 93.98 31.75 0)
 			(effects
 				(font
@@ -7235,7 +7514,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 49.53 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7252,7 +7531,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 59.69 73.6914 0)
 			(effects
 				(font
@@ -7260,7 +7539,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 50.8 85.09 0)
 			(effects
 				(font
@@ -7270,7 +7549,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 52.07 86.995 0)
 			(effects
 				(font
@@ -7280,7 +7559,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 49.53 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 49.53 77.47 0)
 			(effects
 				(font
@@ -7311,7 +7599,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 148.59 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7328,7 +7616,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 158.75 27.9714 0)
 			(effects
 				(font
@@ -7336,7 +7624,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 149.86 39.37 0)
 			(effects
 				(font
@@ -7346,7 +7634,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 151.13 41.275 0)
 			(effects
 				(font
@@ -7356,7 +7644,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 148.59 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 148.59 31.75 0)
 			(effects
 				(font
@@ -7387,7 +7684,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 200.66 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -7404,7 +7701,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 210.82 58.3886 0)
 			(effects
 				(font
@@ -7412,7 +7709,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 201.93 46.99 0)
 			(effects
 				(font
@@ -7422,7 +7719,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 203.2 45.085 0)
 			(effects
 				(font
@@ -7432,7 +7729,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 200.66 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 200.66 54.61 0)
 			(effects
 				(font
@@ -7463,7 +7769,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 71.12 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -7481,7 +7787,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 81.28 104.1086 0)
 			(effects
 				(font
@@ -7489,7 +7795,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 72.39 92.71 0)
 			(effects
 				(font
@@ -7499,7 +7805,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 73.66 90.805 0)
 			(effects
 				(font
@@ -7509,7 +7815,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 71.12 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 71.12 100.33 0)
 			(effects
 				(font
@@ -7540,7 +7855,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 92.71 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -7557,7 +7872,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 102.87 58.3886 0)
 			(effects
 				(font
@@ -7565,7 +7880,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 93.98 46.99 0)
 			(effects
 				(font
@@ -7575,7 +7890,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 95.25 45.085 0)
 			(effects
 				(font
@@ -7585,7 +7900,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 92.71 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 92.71 54.61 0)
 			(effects
 				(font
@@ -7695,7 +8019,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 179.07 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -7712,7 +8036,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 189.23 58.3886 0)
 			(effects
 				(font
@@ -7720,7 +8044,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 180.34 46.99 0)
 			(effects
 				(font
@@ -7730,7 +8054,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 181.61 45.085 0)
 			(effects
 				(font
@@ -7740,7 +8064,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 179.07 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 179.07 54.61 0)
 			(effects
 				(font
@@ -7771,7 +8104,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 71.12 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -7788,7 +8121,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 81.28 58.3886 0)
 			(effects
 				(font
@@ -7796,7 +8129,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 72.39 46.99 0)
 			(effects
 				(font
@@ -7806,7 +8139,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 73.66 45.085 0)
 			(effects
 				(font
@@ -7816,7 +8149,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 71.12 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 71.12 54.61 0)
 			(effects
 				(font
@@ -7847,7 +8189,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 157.48 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7864,7 +8206,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 167.64 119.4114 0)
 			(effects
 				(font
@@ -7872,7 +8214,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 158.75 130.81 0)
 			(effects
 				(font
@@ -7882,7 +8224,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 160.02 132.715 0)
 			(effects
 				(font
@@ -7892,7 +8234,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 157.48 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 157.48 123.19 0)
 			(effects
 				(font
@@ -7923,7 +8274,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 243.84 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -7940,7 +8291,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 254 58.3886 0)
 			(effects
 				(font
@@ -7948,7 +8299,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 245.11 46.99 0)
 			(effects
 				(font
@@ -7958,7 +8309,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 246.38 45.085 0)
 			(effects
 				(font
@@ -7968,7 +8319,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 243.84 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 243.84 54.61 0)
 			(effects
 				(font
@@ -7999,7 +8359,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 179.07 146.05 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8015,7 +8375,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 168.91 149.8286 0)
 			(effects
 				(font
@@ -8023,7 +8383,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 177.8 138.43 0)
 			(effects
 				(font
@@ -8033,7 +8393,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 176.53 136.525 0)
 			(effects
 				(font
@@ -8043,7 +8403,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 179.07 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 179.07 146.05 0)
 			(effects
 				(font
@@ -8153,7 +8522,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 157.48 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8170,7 +8539,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 167.64 73.6914 0)
 			(effects
 				(font
@@ -8178,7 +8547,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 158.75 85.09 0)
 			(effects
 				(font
@@ -8188,7 +8557,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 160.02 86.995 0)
 			(effects
 				(font
@@ -8198,7 +8567,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 157.48 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 157.48 77.47 0)
 			(effects
 				(font
@@ -8229,7 +8607,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 114.3 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8246,7 +8624,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 124.46 73.6914 0)
 			(effects
 				(font
@@ -8254,7 +8632,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 115.57 85.09 0)
 			(effects
 				(font
@@ -8264,7 +8642,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 116.84 86.995 0)
 			(effects
 				(font
@@ -8274,7 +8652,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 114.3 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 114.3 77.47 0)
 			(effects
 				(font
@@ -8305,7 +8692,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 114.3 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -8323,7 +8710,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 124.46 104.1086 0)
 			(effects
 				(font
@@ -8331,7 +8718,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 115.57 92.71 0)
 			(effects
 				(font
@@ -8341,7 +8728,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 116.84 90.805 0)
 			(effects
 				(font
@@ -8351,7 +8738,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 114.3 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 114.3 100.33 0)
 			(effects
 				(font
@@ -8382,7 +8778,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 114.3 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8399,7 +8795,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 124.46 27.9714 0)
 			(effects
 				(font
@@ -8407,7 +8803,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 115.57 39.37 0)
 			(effects
 				(font
@@ -8417,7 +8813,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 116.84 41.275 0)
 			(effects
 				(font
@@ -8427,7 +8823,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 114.3 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 114.3 31.75 0)
 			(effects
 				(font
@@ -8458,7 +8863,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 49.53 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -8475,7 +8880,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 59.69 58.3886 0)
 			(effects
 				(font
@@ -8483,7 +8888,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 50.8 46.99 0)
 			(effects
 				(font
@@ -8493,7 +8898,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 52.07 45.085 0)
 			(effects
 				(font
@@ -8503,7 +8908,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 49.53 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 49.53 54.61 0)
 			(effects
 				(font
@@ -8534,7 +8948,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 200.66 146.05 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8550,7 +8964,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 190.5 149.8286 0)
 			(effects
 				(font
@@ -8558,7 +8972,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 199.39 138.43 0)
 			(effects
 				(font
@@ -8568,7 +8982,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 198.12 136.525 0)
 			(effects
 				(font
@@ -8578,7 +8992,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 200.66 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 200.66 146.05 0)
 			(effects
 				(font
@@ -8609,7 +9032,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 135.89 54.61 0)
 		(mirror x)
 		(unit 1)
@@ -8626,7 +9049,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 146.05 58.3886 0)
 			(effects
 				(font
@@ -8634,7 +9057,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 137.16 46.99 0)
 			(effects
 				(font
@@ -8644,7 +9067,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 138.43 45.085 0)
 			(effects
 				(font
@@ -8654,7 +9077,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 135.89 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 135.89 54.61 0)
 			(effects
 				(font
@@ -8685,7 +9117,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 135.89 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -8703,7 +9135,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 146.05 104.1086 0)
 			(effects
 				(font
@@ -8711,7 +9143,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 137.16 92.71 0)
 			(effects
 				(font
@@ -8721,7 +9153,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 138.43 90.805 0)
 			(effects
 				(font
@@ -8731,7 +9163,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 135.89 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 135.89 100.33 0)
 			(effects
 				(font
@@ -8762,7 +9203,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 200.66 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -8780,7 +9221,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 210.82 104.1086 0)
 			(effects
 				(font
@@ -8788,7 +9229,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 201.93 92.71 0)
 			(effects
 				(font
@@ -8798,7 +9239,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 203.2 90.805 0)
 			(effects
 				(font
@@ -8808,7 +9249,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 200.66 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 200.66 100.33 0)
 			(effects
 				(font
@@ -8839,7 +9289,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 246.38 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8856,7 +9306,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 256.54 27.9714 0)
 			(effects
 				(font
@@ -8864,7 +9314,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 247.65 39.37 0)
 			(effects
 				(font
@@ -8874,7 +9324,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 248.92 41.275 0)
 			(effects
 				(font
@@ -8884,7 +9334,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 246.38 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 246.38 31.75 0)
 			(effects
 				(font
@@ -8915,7 +9374,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 49.53 146.05 0)
 		(mirror x)
 		(unit 1)
@@ -8933,7 +9392,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 59.69 149.8286 0)
 			(effects
 				(font
@@ -8941,7 +9400,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 50.8 138.43 0)
 			(effects
 				(font
@@ -8951,7 +9410,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 52.07 136.525 0)
 			(effects
 				(font
@@ -8961,7 +9420,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 49.53 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 49.53 146.05 0)
 			(effects
 				(font
@@ -8992,7 +9460,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 266.7 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9009,7 +9477,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 276.86 27.9714 0)
 			(effects
 				(font
@@ -9017,7 +9485,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 267.97 39.37 0)
 			(effects
 				(font
@@ -9027,7 +9495,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 269.24 41.275 0)
 			(effects
 				(font
@@ -9037,7 +9505,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 266.7 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 266.7 31.75 0)
 			(effects
 				(font
@@ -9068,7 +9545,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 179.07 123.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9085,7 +9562,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 189.23 119.4114 0)
 			(effects
 				(font
@@ -9093,7 +9570,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 180.34 130.81 0)
 			(effects
 				(font
@@ -9103,7 +9580,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 181.61 132.715 0)
 			(effects
 				(font
@@ -9113,7 +9590,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 179.07 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 179.07 123.19 0)
 			(effects
 				(font
@@ -9144,7 +9630,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 243.84 146.05 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9160,7 +9646,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 233.68 149.8286 0)
 			(effects
 				(font
@@ -9168,7 +9654,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 242.57 138.43 0)
 			(effects
 				(font
@@ -9178,7 +9664,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 241.3 136.525 0)
 			(effects
 				(font
@@ -9188,7 +9674,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 243.84 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 243.84 146.05 0)
 			(effects
 				(font
@@ -9298,7 +9793,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 179.07 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9315,7 +9810,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 189.23 73.6914 0)
 			(effects
 				(font
@@ -9323,7 +9818,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 180.34 85.09 0)
 			(effects
 				(font
@@ -9333,7 +9828,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 181.61 86.995 0)
 			(effects
 				(font
@@ -9343,7 +9838,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 179.07 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 179.07 77.47 0)
 			(effects
 				(font
@@ -9374,7 +9878,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 222.25 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9391,7 +9895,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 232.41 73.6914 0)
 			(effects
 				(font
@@ -9399,7 +9903,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 223.52 85.09 0)
 			(effects
 				(font
@@ -9409,7 +9913,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 224.79 86.995 0)
 			(effects
 				(font
@@ -9419,7 +9923,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 222.25 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 222.25 77.47 0)
 			(effects
 				(font
@@ -9608,7 +10121,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 179.07 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -9626,7 +10139,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 189.23 104.1086 0)
 			(effects
 				(font
@@ -9634,7 +10147,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 180.34 92.71 0)
 			(effects
 				(font
@@ -9644,7 +10157,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 181.61 90.805 0)
 			(effects
 				(font
@@ -9654,7 +10167,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 179.07 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 179.07 100.33 0)
 			(effects
 				(font
@@ -9685,7 +10207,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 219.71 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9702,7 +10224,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 220.98 37.465 0)
 			(effects
 				(font
@@ -9711,7 +10233,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 220.98 39.37 0)
 			(effects
 				(font
@@ -9721,7 +10243,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 222.25 41.275 0)
 			(effects
 				(font
@@ -9731,7 +10253,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 219.71 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 219.71 31.75 0)
 			(effects
 				(font
@@ -9907,7 +10438,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 222.25 146.05 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9923,7 +10454,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 212.09 149.8286 0)
 			(effects
 				(font
@@ -9931,7 +10462,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 220.98 138.43 0)
 			(effects
 				(font
@@ -9941,7 +10472,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 219.71 136.525 0)
 			(effects
 				(font
@@ -9951,7 +10482,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 222.25 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 222.25 146.05 0)
 			(effects
 				(font
@@ -9982,7 +10522,7 @@
 		)
 	)
 	(symbol
-		(lib_id "LED:SK6805")
+		(lib_id "xmas:SK6812SMINI")
 		(at 157.48 100.33 0)
 		(mirror x)
 		(unit 1)
@@ -10000,7 +10540,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "SK6812SMINI"
 			(at 167.64 104.1086 0)
 			(effects
 				(font
@@ -10008,7 +10548,7 @@
 				)
 			)
 		)
-		(property "Footprint" "xmas:LED_WS2812B_3.5x3.5mm"
+		(property "Footprint" "xmas:LED_SK6812SMINI_3.7x3.5mm"
 			(at 158.75 92.71 0)
 			(effects
 				(font
@@ -10018,7 +10558,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/29d56dc76521bd695fd574c5a5e0d6f9.pdf"
 			(at 160.02 90.805 0)
 			(effects
 				(font
@@ -10028,7 +10568,16 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "OPSCO SK6812SMINI-001 3.7x3.5mm RGB LED with integrated IC (LCSC C7423118)"
+			(at 157.48 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C7423118"
 			(at 157.48 100.33 0)
 			(effects
 				(font

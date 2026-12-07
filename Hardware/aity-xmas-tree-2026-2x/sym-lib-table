@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "xmas")(type "KiCad")(uri "${KIPRJMOD}/__lib/xmas.kicad_sym")(options "")(descr ""))
+)
