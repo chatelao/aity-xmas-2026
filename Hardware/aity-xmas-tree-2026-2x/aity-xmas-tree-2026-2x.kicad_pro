@@ -125,9 +125,9 @@
         "min_track_width": 0.15,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
+        "min_via_drill": 0.3,
         "solder_mask_to_copper_clearance": 0.0,
-        "use_height_for_length_calcs": true,
-        "min_via_drill": 0.3
+        "use_height_for_length_calcs": true
       },
       "teardrop_options": [
         {
@@ -482,16 +482,10 @@
       "/xmas-60-leds/VDD": "rgb(115, 255, 131)",
       "Net-(U101-PA02_A0_D0)": "rgb(131, 254, 255)",
       "Net-(U101-PA9_A5_D5_SCL)": "rgb(78, 55, 255)",
-      "Net-(U101-PB08_A6_D6_TX)": "rgb(255, 39, 214)"
+      "Net-(U101-PB08_A6_D6_TX)": "rgb(255, 39, 214)",
+      "unconnected-(U101-PA02_A0_D0-Pad1)": "rgb(131, 254, 255)"
     },
-    "netclass_assignments": {
-      "/GND": [
-        "Power"
-      ],
-      "/xmas-60-leds/VDD": [
-        "Power"
-      ]
-    },
+    "netclass_assignments": null,
     "netclass_patterns": [
       {
         "netclass": "Power",

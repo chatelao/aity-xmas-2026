@@ -119,130 +119,6 @@
 				)
 			)
 		)
-		(symbol "Device:Speaker"
-			(pin_names
-				(offset 0) hide)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "LS"
-				(at 1.27 5.715 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right)
-				)
-			)
-			(property "Value" "Speaker"
-				(at 1.27 3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 -5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at -0.254 -1.27 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Speaker"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "speaker sound"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Speaker_0_0"
-				(rectangle
-					(start -2.54 1.27)
-					(end 1.016 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 1.27) (xy 3.556 3.81) (xy 3.556 -6.35) (xy 1.016 -3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Speaker_1_1"
-				(pin input line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -5.08 -2.54 0)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-		)
 		(symbol "Seeeduino-Xiao:MOUDLE-SEEEDUINO-XIAO"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -705,16 +581,16 @@
 		)
 	)
 	(junction
-		(at 133.35 62.23)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "64aa5b29-d7ca-4517-9921-b3f763c60646")
-	)
-	(junction
-		(at 24.13 85.09)
+		(at 41.91 85.09)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "83696fa6-cc3a-4d6b-b2f7-6a6365e1d433")
+	)
+	(junction
+		(at 119.38 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c4dc027a-31d9-4e9e-be5b-5f9d823e3ba8")
 	)
 	(no_connect
 		(at 99.06 69.85)
@@ -745,12 +621,16 @@
 		(uuid "96ba013c-25b1-4dc6-b315-ee480026ec64")
 	)
 	(no_connect
+		(at 58.42 59.69)
+		(uuid "a87fb11b-35f3-4f40-96a6-5769df5aa6b9")
+	)
+	(no_connect
 		(at 58.42 64.77)
 		(uuid "f6f9bd53-7c27-4ed3-8544-e2ce90812914")
 	)
 	(wire
 		(pts
-			(xy 160.02 49.53) (xy 127 49.53)
+			(xy 146.05 49.53) (xy 113.03 49.53)
 		)
 		(stroke
 			(width 0)
@@ -760,7 +640,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 67.31) (xy 140.97 67.31)
+			(xy 99.06 67.31) (xy 127 67.31)
 		)
 		(stroke
 			(width 0)
@@ -770,7 +650,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 91.44) (xy 160.02 83.82)
+			(xy 146.05 83.82) (xy 146.05 92.71)
 		)
 		(stroke
 			(width 0)
@@ -780,17 +660,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 46.99) (xy 109.22 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09f9487b-2927-4f18-a9c0-bb90de271d3e")
-	)
-	(wire
-		(pts
-			(xy 34.29 74.93) (xy 58.42 74.93)
+			(xy 52.07 74.93) (xy 58.42 74.93)
 		)
 		(stroke
 			(width 0)
@@ -800,27 +670,7 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 38.1) (xy 48.26 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "160aac88-2fae-40c8-a840-89edf52d6401")
-	)
-	(wire
-		(pts
-			(xy 99.06 62.23) (xy 133.35 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19bde898-0f2e-4ef8-b7d8-9ffc77047b3b")
-	)
-	(wire
-		(pts
-			(xy 133.35 62.23) (xy 133.35 91.44)
+			(xy 119.38 62.23) (xy 119.38 92.71)
 		)
 		(stroke
 			(width 0)
@@ -830,7 +680,7 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 85.09) (xy 24.13 92.71)
+			(xy 41.91 85.09) (xy 41.91 92.71)
 		)
 		(stroke
 			(width 0)
@@ -840,17 +690,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 91.44) (xy 160.02 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34b71592-3ce3-49cf-a6aa-ea932f5bcc3b")
-	)
-	(wire
-		(pts
-			(xy 160.02 57.15) (xy 160.02 49.53)
+			(xy 146.05 57.15) (xy 146.05 49.53)
 		)
 		(stroke
 			(width 0)
@@ -860,17 +700,7 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 38.1) (xy 48.26 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3f3d8562-c986-430c-97b1-1883ad0f714b")
-	)
-	(wire
-		(pts
-			(xy 34.29 92.71) (xy 24.13 92.71)
+			(xy 41.91 92.71) (xy 119.38 92.71)
 		)
 		(stroke
 			(width 0)
@@ -880,17 +710,17 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 46.99) (xy 109.22 46.99)
+			(xy 119.38 92.71) (xy 146.05 92.71)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "70bf53f5-8c78-414b-8013-87954fd68d06")
+		(uuid "60c3ac78-7847-476e-aa80-7d26a4760445")
 	)
 	(wire
 		(pts
-			(xy 127 49.53) (xy 127 59.69)
+			(xy 113.03 49.53) (xy 113.03 59.69)
 		)
 		(stroke
 			(width 0)
@@ -900,17 +730,17 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 40.64) (xy 113.03 40.64)
+			(xy 99.06 62.23) (xy 119.38 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "966ed190-05a2-4b16-aeab-28494545179e")
+		(uuid "9b22d62d-a103-4f49-bfe8-d99d56495c4b")
 	)
 	(wire
 		(pts
-			(xy 34.29 85.09) (xy 34.29 74.93)
+			(xy 52.07 85.09) (xy 52.07 74.93)
 		)
 		(stroke
 			(width 0)
@@ -920,27 +750,7 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 59.69) (xy 58.42 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba9bca5c-53d8-4f32-9348-b6764d889297")
-	)
-	(wire
-		(pts
-			(xy 133.35 46.99) (xy 133.35 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c1a11b12-04e8-45d4-bbcb-c88f8fcd6e95")
-	)
-	(wire
-		(pts
-			(xy 127 59.69) (xy 99.06 59.69)
+			(xy 113.03 59.69) (xy 99.06 59.69)
 		)
 		(stroke
 			(width 0)
@@ -950,7 +760,7 @@
 	)
 	(wire
 		(pts
-			(xy 24.13 72.39) (xy 24.13 85.09)
+			(xy 41.91 72.39) (xy 41.91 85.09)
 		)
 		(stroke
 			(width 0)
@@ -960,7 +770,7 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 72.39) (xy 58.42 72.39)
+			(xy 52.07 72.39) (xy 58.42 72.39)
 		)
 		(stroke
 			(width 0)
@@ -969,7 +779,7 @@
 		(uuid "dd4128ed-b19d-4f86-9a32-702fd038b2b3")
 	)
 	(label "GND"
-		(at 34.29 92.71 180)
+		(at 52.07 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -979,7 +789,7 @@
 		(uuid "1808cc8e-5bf3-4fd1-a978-061b4174b41f")
 	)
 	(label "GND"
-		(at 138.43 91.44 0)
+		(at 124.46 92.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -990,7 +800,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 29.21 85.09 0)
+		(at 46.99 85.09 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -999,7 +809,7 @@
 		(dnp no)
 		(uuid "654b178b-9f2e-4a01-b302-e4a6ef131f06")
 		(property "Reference" "SW101"
-			(at 29.21 77.47 0)
+			(at 46.99 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1007,7 +817,7 @@
 			)
 		)
 		(property "Value" "SW_Push"
-			(at 29.21 80.01 0)
+			(at 46.99 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1015,7 +825,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
-			(at 29.21 80.01 0)
+			(at 46.99 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1024,7 +834,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 29.21 80.01 0)
+			(at 46.99 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1033,7 +843,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 29.21 85.09 0)
+			(at 46.99 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1162,7 +972,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 29.21 72.39 0)
+		(at 46.99 72.39 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1171,7 +981,7 @@
 		(dnp no)
 		(uuid "c0d7966f-fe10-4975-9686-a869a2507076")
 		(property "Reference" "SW102"
-			(at 29.21 64.77 0)
+			(at 46.99 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1179,7 +989,7 @@
 			)
 		)
 		(property "Value" "SW_Push"
-			(at 29.21 67.31 0)
+			(at 46.99 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1187,7 +997,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A"
-			(at 29.21 67.31 0)
+			(at 46.99 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1196,7 +1006,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 29.21 67.31 0)
+			(at 46.99 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1205,7 +1015,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 29.21 72.39 0)
+			(at 46.99 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1228,78 +1038,8 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:Speaker")
-		(at 118.11 40.64 0)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp yes)
-		(uuid "ee5034c5-ccec-4578-ba25-86e2b5625aed")
-		(property "Reference" "LS101"
-			(at 123.19 40.6401 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Speaker"
-			(at 123.19 38.1001 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT"
-			(at 118.11 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 117.856 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Speaker"
-			(at 118.11 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f1422e56-c549-470a-9bc0-93c2d34ac61c")
-		)
-		(pin "2"
-			(uuid "9e887182-e3c3-4292-8c05-afeebec44961")
-		)
-		(instances
-			(project ""
-				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
-					(reference "LS101")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(sheet
-		(at 140.97 57.15)
+		(at 127 57.15)
 		(size 29.21 26.67)
 		(fields_autoplaced yes)
 		(stroke
@@ -1311,7 +1051,7 @@
 		)
 		(uuid "008b473b-912b-4d85-8a5c-068e9112c08a")
 		(property "Sheetname" "xmas-60-leds"
-			(at 140.97 56.4384 0)
+			(at 127 56.4384 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1320,7 +1060,7 @@
 			)
 		)
 		(property "Sheetfile" "xmas-60-leds-2x.kicad_sch"
-			(at 140.97 84.4046 0)
+			(at 127 84.4046 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1329,7 +1069,7 @@
 			)
 		)
 		(pin "VDD" input
-			(at 160.02 57.15 90)
+			(at 146.05 57.15 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1339,7 +1079,7 @@
 			(uuid "8a74b329-242d-41da-8e2e-837d8c47e7f8")
 		)
 		(pin "DIN" input
-			(at 140.97 67.31 180)
+			(at 127 67.31 180)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1349,7 +1089,7 @@
 			(uuid "8ca38e25-cf0b-4f9f-92d0-1ad14def6e7f")
 		)
 		(pin "GND" input
-			(at 160.02 83.82 270)
+			(at 146.05 83.82 270)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1359,7 +1099,7 @@
 			(uuid "058fac99-5c5b-4109-a83f-ab7c2273dd7e")
 		)
 		(instances
-			(project "aity-xmas-tree-2026"
+			(project "aity-xmas-tree-2026-2x"
 				(path "/921a4d74-f9da-4055-9c51-8b549a0cefc0"
 					(page "2")
 				)
