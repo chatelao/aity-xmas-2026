@@ -3,11 +3,12 @@
 # Hardware: Standard (Seeed XIAO RP2040) / Pro (XIAO ESP32-C6)
 # Abhaengigkeiten: /lib/neopixel.mpy, /lib/tannenbaum_layout.py, /lib/tannenbaum_palettes.py
 #
-# Steuerung ueber D5 (Zurueck / Langsamer) & D6 (Vor / Schneller):
+# Steuerung ueber D5 (Zurueck / Langsamer / Dunkler) & D6 (Vor / Schneller / Heller):
 # - Einzelklick (Single Tap): Sujet/Modus wechseln (D5: vorheriges, D6: naechstes)
-# - Langer Klick (Long Hold): Farbpalette wechseln (D5: vorherige, D6: naechste)
-# - Doppelklick (Double Tap): Geschwindigkeit anpassen (D5: langsamer, D6: schneller)
-# - Jede Aenderung (Modus/Palette/Tempo, per Taster oder seriell) wird automatisch gespeichert
+# - Doppelklick (Double Tap): Farbpalette wechseln (D5: vorherige, D6: naechste)
+# - Dreifachklick (Triple Tap): Geschwindigkeit anpassen (D5: langsamer, D6: schneller)
+# - Langer Klick (Long Hold): Helligkeit anpassen (D5: dunkler, D6: heller)
+# - Jede Aenderung (Modus/Palette/Tempo/Helligkeit, per Taster oder seriell) wird automatisch gespeichert
 #   (microcontroller.nvm) und nach einem Stromunterbruch wiederhergestellt
 #
 # Serielle Konsole (USB, Terminal anklicken & tippen):
@@ -74,15 +75,21 @@ MODE_NAMES = (
     "11: Kaminfeuer & Eis",
     "12: Stille Nacht Atemzug",
     "13: Berner Kantonalbank",
+    "14: Schweizer Kreuz Bandenwerbung",
 )
 NUM_MODES = len(MODE_NAMES)
+
+# --- Helligkeitsstufen & Geschwindigkeitsstufen ---
+BRIGHTNESS_LEVELS = (0.05, 0.1, 0.15, 0.25, 0.35, 0.5, 0.65, 0.8, 1.0)
+DEFAULT_BRIGHTNESS_IDX = 7  # 0.8 (80%)
+pixels.brightness = BRIGHTNESS_LEVELS[DEFAULT_BRIGHTNESS_IDX]
 
 SPEED_FACTORS = (0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 2.8, 4.0)
 DEFAULT_SPEED_IDX = 4  # 1.0x
 
-# --- Gesten-Erkennung (Single Tap, Double Tap, Quad Tap, Long Hold) ---
+# --- Gesten-Erkennung (Single/Double/Triple/Quad Tap, Long Hold) ---
 DEBOUNCE_S = 0.025
-TAP_WINDOW_S = 0.35
+TAP_WINDOW_S = 0.42
 LONG_HOLD_S = 0.55
 HOLD_REPEAT_S = 0.25
 
@@ -90,9 +97,8 @@ HOLD_REPEAT_S = 0.25
 class ButtonGesture:
     def __init__(self, pin):
         self.pin = pin
-        self.raw_pressed = False
         self.debounced_pressed = False
-        self.last_raw_change = 0.0
+        self.last_edge_time = -DEBOUNCE_S
         self.press_time = 0.0
         self.release_time = 0.0
         self.tap_count = 0
@@ -103,12 +109,12 @@ class ButtonGesture:
     def update(self, now):
         events = []
         raw = not self.pin.value
-        if raw != self.raw_pressed:
-            self.raw_pressed = raw
-            self.last_raw_change = now
 
-        if (now - self.last_raw_change) >= DEBOUNCE_S and raw != self.debounced_pressed:
+        # Leading-edge Debounce: erste Flanke sofort uebernehmen, Prellen fuer DEBOUNCE_S ignorieren.
+        # Verhindert verschluckte kurze Klicks bei Polling-Intervallen >= DEBOUNCE_S (z.B. im Simulator).
+        if raw != self.debounced_pressed and (now - self.last_edge_time) >= DEBOUNCE_S:
             self.debounced_pressed = raw
+            self.last_edge_time = now
             if raw:
                 # Gedrueckt
                 self.press_time = now
@@ -146,6 +152,8 @@ class ButtonGesture:
                 events.append("single_tap")
             elif self.tap_count == 2:
                 events.append("double_tap")
+            elif self.tap_count == 3:
+                events.append("triple_tap")
             self.tap_count = 0
 
         return events
@@ -154,22 +162,23 @@ class ButtonGesture:
 gest_d5 = ButtonGesture(btn_d5)
 gest_d6 = ButtonGesture(btn_d6)
 
-# --- Persistenz (nvm: Magic 'XM' + Modus, Palette, Tempo, Pruefsumme) ---
-SAVE_MAGIC = b"XM"
+# --- Persistenz (nvm: Magic 'XB' + Modus, Palette, Tempo, Helligkeit, Pruefsumme) ---
+SAVE_MAGIC = b"XB"
+LEGACY_SAVE_MAGIC = b"XM"
 SAVE_DELAY_S = 0.8  # Entprellung: schont den Flash bei schnellen Folgeaenderungen
 
 
-def save_selection(mode, pal, speed):
+def save_selection(mode, pal, speed, bright):
     if NVM is None:
         print("Speichern nicht moeglich (kein nvm)")
         return False
     try:
-        data = bytes((mode, pal, speed))
-        blob = SAVE_MAGIC + data + bytes(((mode + pal + speed) & 0xFF,))
-        if bytes(NVM[0:6]) == blob:
+        data = bytes((mode, pal, speed, bright))
+        blob = SAVE_MAGIC + data + bytes(((mode + pal + speed + bright) & 0xFF,))
+        if bytes(NVM[0:7]) == blob:
             return True
-        NVM[0:6] = blob
-        print(f"Gespeichert: Modus {mode} | Palette {pal} | Tempo-Stufe {speed}")
+        NVM[0:7] = blob
+        print(f"Gespeichert: Modus {mode} | Palette {pal} | Tempo-Stufe {speed} | Helligkeit-Stufe {bright}")
         return True
     except Exception as e:
         print("Speichern fehlgeschlagen:", e)
@@ -180,17 +189,29 @@ def load_selection():
     if NVM is None:
         return None
     try:
-        raw = bytes(NVM[0:6])
+        raw = bytes(NVM[0:7])
     except Exception:
         return None
-    if raw[0:2] != SAVE_MAGIC:
-        return None
-    mode, pal, speed, chk = raw[2], raw[3], raw[4], raw[5]
-    if chk != ((mode + pal + speed) & 0xFF):
-        return None
-    if mode >= NUM_MODES or pal >= len(PALETTES) or speed >= len(SPEED_FACTORS):
-        return None
-    return mode, pal, speed
+    if raw[0:2] == SAVE_MAGIC:
+        mode, pal, speed, bright, chk = raw[2], raw[3], raw[4], raw[5], raw[6]
+        if chk != ((mode + pal + speed + bright) & 0xFF):
+            return None
+        if (
+            mode >= NUM_MODES
+            or pal >= len(PALETTES)
+            or speed >= len(SPEED_FACTORS)
+            or bright >= len(BRIGHTNESS_LEVELS)
+        ):
+            return None
+        return mode, pal, speed, bright
+    if raw[0:2] == LEGACY_SAVE_MAGIC:
+        mode, pal, speed, chk = raw[2], raw[3], raw[4], raw[5]
+        if chk != ((mode + pal + speed) & 0xFF):
+            return None
+        if mode >= NUM_MODES or pal >= len(PALETTES) or speed >= len(SPEED_FACTORS):
+            return None
+        return mode, pal, speed, DEFAULT_BRIGHTNESS_IDX
+    return None
 
 
 # --- Zustand ---
@@ -199,6 +220,7 @@ class _State:
         self.mode_idx = 0
         self.pal_idx = 0
         self.speed_idx = DEFAULT_SPEED_IDX
+        self.brightness_idx = DEFAULT_BRIGHTNESS_IDX
         self.save_due = None
         self.esc_buf = ""
         self.chase_accum = 0.0
@@ -211,7 +233,8 @@ class _State:
 st = _State()
 _saved = load_selection()
 if _saved is not None:
-    st.mode_idx, st.pal_idx, st.speed_idx = _saved
+    st.mode_idx, st.pal_idx, st.speed_idx, st.brightness_idx = _saved
+    pixels.brightness = BRIGHTNESS_LEVELS[st.brightness_idx]
     print("Gespeicherte Auswahl wiederhergestellt")
 
 current_palette = PALETTES[st.pal_idx]
@@ -252,7 +275,17 @@ def change_speed(step):
     if 0 <= n < len(SPEED_FACTORS):
         st.speed_idx = n
         st.save_due = time.monotonic() + SAVE_DELAY_S
-        print(f"Tempo: {SPEED_FACTORS[st.speed_idx]}x (Stufe {st.speed_idx}/8)")
+        print(f"Tempo: {SPEED_FACTORS[st.speed_idx]}x (Stufe {st.speed_idx}/{len(SPEED_FACTORS) - 1})")
+
+
+def change_brightness(step):
+    n = st.brightness_idx + step
+    if 0 <= n < len(BRIGHTNESS_LEVELS):
+        st.brightness_idx = n
+        pixels.brightness = BRIGHTNESS_LEVELS[st.brightness_idx]
+        st.save_due = time.monotonic() + SAVE_DELAY_S
+        pct = int(BRIGHTNESS_LEVELS[st.brightness_idx] * 100 + 0.5)
+        print(f"Helligkeit: {pct}% (Stufe {st.brightness_idx}/{len(BRIGHTNESS_LEVELS) - 1})")
 
 
 # --- Verstecktes Motiv: Ingress Resistance Logo (Unicolor unten Oben -> Unten, helleres Ingress-Blau am Stern) ---
@@ -359,8 +392,12 @@ def poll_serial():
 
 
 print("=== AITY XMAS 2026 UNIFIED FIRMWARE ===")
-print("Single Tap D5/D6: Sujet | Long Hold D5/D6: Palette | Double Tap D5/D6: Tempo")
-print(f"Modus: {MODE_NAMES[st.mode_idx]} | Palette: {PALETTE_NAMES[st.pal_idx]} | Tempo: {SPEED_FACTORS[st.speed_idx]}x")
+print("1x D5/D6: Sujet | 2x D5/D6: Palette | 3x D5/D6: Tempo | Hold D5/D6: Helligkeit")
+print(
+    f"Modus: {MODE_NAMES[st.mode_idx]} | Palette: {PALETTE_NAMES[st.pal_idx]}"
+    f" | Tempo: {SPEED_FACTORS[st.speed_idx]}x"
+    f" | Helligkeit: {int(BRIGHTNESS_LEVELS[st.brightness_idx] * 100 + 0.5)}%"
+)
 
 while True:
     now = time.monotonic()
@@ -386,10 +423,12 @@ while True:
                 exit_secret_mode()
             else:
                 change_mode(-1)
-        elif ev == "long_hold":
-            change_palette(-1)
         elif ev == "double_tap":
+            change_palette(-1)
+        elif ev == "triple_tap":
             change_speed(-1)
+        elif ev == "long_hold":
+            change_brightness(-1)
 
     for ev in ev6:
         if ev == "quad_tap":
@@ -399,15 +438,17 @@ while True:
                 exit_secret_mode()
             else:
                 change_mode(1)
-        elif ev == "long_hold":
-            change_palette(1)
         elif ev == "double_tap":
+            change_palette(1)
+        elif ev == "triple_tap":
             change_speed(1)
+        elif ev == "long_hold":
+            change_brightness(1)
 
     # Automatisch speichern (entprellt)
     if st.save_due is not None and now >= st.save_due:
         st.save_due = None
-        save_selection(st.mode_idx, st.pal_idx, st.speed_idx)
+        save_selection(st.mode_idx, st.pal_idx, st.speed_idx, st.brightness_idx)
 
     # Sanfter Paletten-Uebergang
     if current_palette != st.target_palette:
@@ -638,7 +679,7 @@ while True:
                     int((12 + 48 * g_b) * g_b),
                 )
 
-    else:
+    elif st.mode_idx == 13:
         # 13: Berner Kantonalbank (BEKB Himbeer & Icon_Dunkelrot + Refutura Sekundaerfarben)
         bekb_sec = tuple(bekb_led(c) for c in (
             BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,
@@ -688,6 +729,46 @@ while True:
                 )
             else:
                 pixels[i] = (sr, sg, sb)
+
+    else:
+        # 14: Bandenwerbung mit endlos durchscrollendem Schweizer Kreuz
+        # Offizielle Proportionen: Armbreite : Armverlaengerung = 6 : 7
+        period = 48.0
+        half_period = period * 0.5
+        scroll_x = phase_t * 18.0
+        cross_cy = 23.5
+        arm_half_len = 12.6
+        arm_half_w = 3.8
+        aa = 1.6  # weiche Kante fuer fluessiges Scrollen auf den Baum-LEDs
+
+        for i in range(50):
+            x, y, _ = PIXEL_COORDS[i]
+            dx = abs(((x + scroll_x) % period) - half_period)
+            dy = abs(y - cross_cy)
+
+            # Signed Distance zum Schweizer Kreuz (<= 0 = innerhalb)
+            d_horiz = max(dx - arm_half_len, dy - arm_half_w)
+            d_vert = max(dx - arm_half_w, dy - arm_half_len)
+            d_cross = min(d_horiz, d_vert)
+
+            if d_cross <= -aa:
+                pixels[i] = (255, 255, 255)
+            elif d_cross < aa:
+                w = (aa - d_cross) / (2.0 * aa)
+                gb = int(255 * w)
+                pixels[i] = (255, gb, gb)
+            else:
+                pixels[i] = (255, 0, 0)
+
+        # Stern (50..59): Schweizer Weiss im Kern, sanftes Rot/Weiss-Pulsieren aussen
+        pulse = 0.5 + 0.5 * math.sin(phase_t * 2.6)
+        gb_star = int(255 * pulse)
+        star_inner = VIRTUAL_SEGMENTS[4]
+        for i in range(50, NUM_PIXELS):
+            if i in star_inner:
+                pixels[i] = (255, 255, 255)
+            else:
+                pixels[i] = (255, gb_star, gb_star)
 
     pixels.show()
     time.sleep(0.015)

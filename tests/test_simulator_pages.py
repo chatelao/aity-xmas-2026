@@ -642,23 +642,39 @@ pixels.show()
         async def scenario(bridge):
             await asyncio.sleep(0.06)
 
-            # Long hold D6 -> next palette (Holly)
+            # Long hold D6 -> increase brightness (80% -> 100%)
             bridge.buttons["D6"] = True
             await asyncio.sleep(0.65)
             bridge.buttons["D6"] = False
             await asyncio.sleep(0.06)
 
-            # Long hold D5 -> previous palette (Retro C9)
+            # Long hold D5 (with repeat) -> decrease brightness (100% -> 80% -> 65%)
             bridge.buttons["D5"] = True
-            await asyncio.sleep(0.65)
+            await asyncio.sleep(0.95)
             bridge.buttons["D5"] = False
             await asyncio.sleep(0.06)
+
+            # Double tap D6 -> next palette (Holly)
+            for _ in range(2):
+                bridge.buttons["D6"] = True
+                await asyncio.sleep(0.06)
+                bridge.buttons["D6"] = False
+                await asyncio.sleep(0.08)
+            await asyncio.sleep(0.48)
+
+            # Double tap D5 (fast taps) -> previous palette (Retro C9)
+            for _ in range(2):
+                bridge.buttons["D5"] = True
+                await asyncio.sleep(0.035)
+                bridge.buttons["D5"] = False
+                await asyncio.sleep(0.05)
+            await asyncio.sleep(0.48)
 
             # Single tap D6 -> next mode (Mode 1: Sechs LEDs)
             bridge.buttons["D6"] = True
             await asyncio.sleep(0.06)
             bridge.buttons["D6"] = False
-            await asyncio.sleep(0.42)
+            await asyncio.sleep(0.48)
             sechs_led_snapshot["first_six"] = list(bridge.leds[:6])
             sechs_led_snapshot["rest"] = list(bridge.leds[6:])
 
@@ -666,30 +682,30 @@ pixels.show()
             bridge.buttons["D5"] = True
             await asyncio.sleep(0.06)
             bridge.buttons["D5"] = False
-            await asyncio.sleep(0.42)
+            await asyncio.sleep(0.48)
 
-            # Double tap D6 -> increase speed (1.4x)
-            for _ in range(2):
+            # Triple tap D6 -> increase speed (1.4x)
+            for _ in range(3):
                 bridge.buttons["D6"] = True
-                await asyncio.sleep(0.06)
+                await asyncio.sleep(0.05)
                 bridge.buttons["D6"] = False
-                await asyncio.sleep(0.08)
-            await asyncio.sleep(0.06)
+                await asyncio.sleep(0.07)
+            await asyncio.sleep(0.48)
 
-            # Double tap D5 -> decrease speed (1.0x)
-            for _ in range(2):
+            # Triple tap D5 (fast taps) -> decrease speed (1.0x)
+            for _ in range(3):
                 bridge.buttons["D5"] = True
-                await asyncio.sleep(0.06)
+                await asyncio.sleep(0.035)
                 bridge.buttons["D5"] = False
-                await asyncio.sleep(0.08)
-            await asyncio.sleep(0.06)
+                await asyncio.sleep(0.05)
+            await asyncio.sleep(0.48)
 
-            # Cycle through all 14 modes via single tap D6
-            for _ in range(14):
+            # Cycle through all 15 modes via single tap D6
+            for _ in range(15):
                 bridge.buttons["D6"] = True
                 await asyncio.sleep(0.06)
                 bridge.buttons["D6"] = False
-                await asyncio.sleep(0.42)
+                await asyncio.sleep(0.48)
             await asyncio.sleep(0.15)
 
         with contextlib.redirect_stdout(buf):
@@ -702,6 +718,9 @@ pixels.show()
 
         out = buf.getvalue()
         self.assertIn("UNIFIED FIRMWARE", out)
+        self.assertIn("Helligkeit: 100%", out)
+        self.assertIn("Helligkeit: 80%", out)
+        self.assertIn("Helligkeit: 65%", out)
         self.assertIn("Palette: Holly", out)
         self.assertIn("Palette: Retro C9", out)
         self.assertIn("Modus: 1: Sechs LEDs", out)
@@ -717,6 +736,7 @@ pixels.show()
         self.assertIn("Modus: 11: Kaminfeuer & Eis", out)
         self.assertIn("Modus: 12: Stille Nacht Atemzug", out)
         self.assertIn("Modus: 13: Berner Kantonalbank", out)
+        self.assertIn("Modus: 14: Schweizer Kreuz Bandenwerbung", out)
         self.assertIn("Tempo: 1.4x", out)
         self.assertIn("Tempo: 1.0x", out)
         self.assertNotIn("Ingress Resistance", out)
