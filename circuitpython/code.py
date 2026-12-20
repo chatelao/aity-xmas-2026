@@ -732,29 +732,23 @@ while True:
 
     else:
         # 14: Bandenwerbung mit endlos durchscrollendem Schweizer Kreuz
-        # Offizielle Proportionen: Armbreite : Armverlaengerung = 6 : 7
-        period = 48.0
+        # Die 4 realen Baum-Girlanden (Segmente 0..3) bilden die Zeilen der Bandenwerbung,
+        # die horizontale Position nutzt die echte X-Koordinate in mm (PIXEL_COORDS).
+        period = 46.0
         half_period = period * 0.5
-        scroll_x = phase_t * 18.0
-        cross_cy = 23.5
-        arm_half_len = 12.6
-        arm_half_w = 3.8
-        aa = 1.6  # weiche Kante fuer fluessiges Scrollen auf den Baum-LEDs
+        scroll_x = phase_t * 16.0
+        aa = 0.9  # knappe weiche Kante gegen Sprünge beim Scrollen
 
         for i in range(50):
-            x, y, _ = PIXEL_COORDS[i]
+            x, _, seg = PIXEL_COORDS[i]
             dx = abs(((x + scroll_x) % period) - half_period)
-            dy = abs(y - cross_cy)
+            half_w = 10.5 if seg in (1, 2) else 3.5
+            d = dx - half_w
 
-            # Signed Distance zum Schweizer Kreuz (<= 0 = innerhalb)
-            d_horiz = max(dx - arm_half_len, dy - arm_half_w)
-            d_vert = max(dx - arm_half_w, dy - arm_half_len)
-            d_cross = min(d_horiz, d_vert)
-
-            if d_cross <= -aa:
+            if d <= -aa:
                 pixels[i] = (255, 255, 255)
-            elif d_cross < aa:
-                w = (aa - d_cross) / (2.0 * aa)
+            elif d < aa:
+                w = (aa - d) / (2.0 * aa)
                 gb = int(255 * w)
                 pixels[i] = (255, gb, gb)
             else:
