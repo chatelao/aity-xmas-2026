@@ -1,5 +1,7 @@
 # AITY Weihnachtsbaum 2026
 
+**[Projektseite (GitHub Pages)](https://chatelao.github.io/aity-xmas-2026/)** · **[Simulator](https://chatelao.github.io/aity-xmas-2026/simulator.html)** · **[MakeCode (pxt-maker)](https://chatelao.github.io/pxt-maker/)**
+
 Ein interaktives Weihnachtsbaum-PCB für **Standard (Seeed Studio XIAO RP2040)** oder **Pro (Seeed Studio XIAO ESP32-C6)** mit 60 adressierbaren NeoPixel-LEDs, einem Piezo-Lautsprecher/Buzzer und Testpunkten.
 
 | Vorderseite (3D-Render) | Rückseite (3D-Render) |

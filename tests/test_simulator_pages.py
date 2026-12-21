@@ -700,12 +700,15 @@ pixels.show()
                 await asyncio.sleep(0.05)
             await asyncio.sleep(0.48)
 
-            # Cycle through all 15 modes via single tap D6
-            for _ in range(15):
+            # Cycle through all 16 modes via single tap D6
+            for i in range(16):
                 bridge.buttons["D6"] = True
                 await asyncio.sleep(0.06)
                 bridge.buttons["D6"] = False
                 await asyncio.sleep(0.48)
+                if i == 14:
+                    # Now in mode 15 (Show Mode): wait past 2s blink intro for first random pick
+                    await asyncio.sleep(2.15)
             await asyncio.sleep(0.15)
 
         with contextlib.redirect_stdout(buf):
@@ -737,6 +740,8 @@ pixels.show()
         self.assertIn("Modus: 12: Stille Nacht Atemzug", out)
         self.assertIn("Modus: 13: Berner Kantonalbank", out)
         self.assertIn("Modus: 14: Schweizer Kreuz Bandenwerbung", out)
+        self.assertIn("Modus: 15: Show Mode (Zufall)", out)
+        self.assertIn("Show: ", out)
         self.assertIn("Tempo: 1.4x", out)
         self.assertIn("Tempo: 1.0x", out)
         self.assertNotIn("Ingress Resistance", out)

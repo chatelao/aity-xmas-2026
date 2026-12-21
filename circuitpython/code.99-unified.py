@@ -18,6 +18,7 @@
 
 import time
 import math
+import random
 import sys
 try:
     import supervisor
@@ -76,8 +77,12 @@ MODE_NAMES = (
     "12: Stille Nacht Atemzug",
     "13: Berner Kantonalbank",
     "14: Schweizer Kreuz Bandenwerbung",
+    "15: Show Mode (Zufall)",
 )
 NUM_MODES = len(MODE_NAMES)
+SHOW_MODE_IDX = NUM_MODES - 1
+SHOW_INTRO_S = 2.0
+SHOW_INTERVAL_S = 10.0
 
 # --- Helligkeitsstufen & Geschwindigkeitsstufen ---
 BRIGHTNESS_LEVELS = (0.05, 0.1, 0.15, 0.25, 0.35, 0.5, 0.65, 0.8, 1.0)
@@ -228,6 +233,9 @@ class _State:
         self.wave_radius = 0.0
         self.secret_active = False
         self.secret_t = 0.0
+        self.show_phase = "intro"
+        self.show_timer = 0.0
+        self.show_active_mode = 0
 
 
 st = _State()
@@ -255,10 +263,23 @@ def reset_mode_state():
     st.wave_radius = 0.0
 
 
+def pick_random_show_mode(exclude=None):
+    candidates = [m for m in range(SHOW_MODE_IDX) if m != exclude]
+    return random.choice(candidates)
+
+
+def reset_show_mode():
+    st.show_phase = "intro"
+    st.show_timer = 0.0
+    st.show_active_mode = None
+
+
 def change_mode(step):
     st.secret_active = False
     st.save_due = time.monotonic() + SAVE_DELAY_S
     st.mode_idx = (st.mode_idx + step) % NUM_MODES
+    if st.mode_idx == SHOW_MODE_IDX:
+        reset_show_mode()
     reset_mode_state()
     print(f"Modus: {MODE_NAMES[st.mode_idx]}")
 
@@ -304,6 +325,8 @@ def toggle_secret_mode():
 
 def exit_secret_mode():
     st.secret_active = False
+    if st.mode_idx == SHOW_MODE_IDX:
+        reset_show_mode()
     reset_mode_state()
     print(f"Modus: {MODE_NAMES[st.mode_idx]}")
 
@@ -458,11 +481,38 @@ while True:
     phase_t += dt * speed_factor
 
     # --- Aktiven Modus rendern ---
+    render_mode = st.mode_idx
+    if not st.secret_active and st.mode_idx == SHOW_MODE_IDX:
+        st.show_timer += dt
+        if st.show_phase == "intro":
+            if st.show_timer < SHOW_INTRO_S:
+                # 2s Blink-Intro als Startsignal fuer den Show Mode
+                blink_on = (int(st.show_timer * 4.0) % 2) == 0
+                pixels.fill((255, 220, 140) if blink_on else BLACK)
+                render_mode = None
+            else:
+                st.show_phase = "play"
+                st.show_timer = 0.0
+                st.show_active_mode = pick_random_show_mode()
+                reset_mode_state()
+                print(f"Show: {MODE_NAMES[st.show_active_mode]}")
+                render_mode = st.show_active_mode
+        else:
+            if st.show_timer >= SHOW_INTERVAL_S:
+                st.show_timer = 0.0
+                st.show_active_mode = pick_random_show_mode(exclude=st.show_active_mode)
+                reset_mode_state()
+                print(f"Show: {MODE_NAMES[st.show_active_mode]}")
+            render_mode = st.show_active_mode
+
     if st.secret_active:
         st.secret_t += dt * speed_factor
         render_ingress_resistance(st.secret_t)
 
-    elif st.mode_idx == 0:
+    elif render_mode is None:
+        pass
+
+    elif render_mode == 0:
         # 0: TwinkleFOX
         render_twinkle_tree(
             pixels,
@@ -473,13 +523,13 @@ while True:
             density=5,
         )
 
-    elif st.mode_idx == 1:
+    elif render_mode == 1:
         # 1: Sechs LEDs (statisch aus aktiver Palette)
         pixels.fill(BLACK)
         for i in range(6):
             pixels[i] = color_from_palette(current_palette, i * 42)
 
-    elif st.mode_idx == 2:
+    elif render_mode == 2:
         # 2: Lauflicht mit Schweif
         st.chase_accum += dt * speed_factor
         if st.chase_accum >= 0.04:
@@ -490,7 +540,7 @@ while True:
             pixels[chase_head] = color_from_palette(current_palette, (chase_head * 4) & 0xFF)
             chase_head = (chase_head + 1) % NUM_PIXELS
 
-    elif st.mode_idx == 3:
+    elif render_mode == 3:
         # 3: Segmente durchlaufen
         st.seg_accum += dt * speed_factor
         if st.seg_accum >= 0.6:
@@ -501,7 +551,7 @@ while True:
         for i in VIRTUAL_SEGMENTS[seg_active]:
             pixels[i] = col
 
-    elif st.mode_idx == 4:
+    elif render_mode == 4:
         # 4: Koordinaten-Wellenexplosion
         st.wave_radius += dt * 45.0 * speed_factor
         if st.wave_radius > 95.0:
@@ -525,7 +575,7 @@ while True:
             else:
                 pixels[i] = BLACK
 
-    elif st.mode_idx == 5:
+    elif render_mode == 5:
         # 5: 2D-Interferenz-Plasmafeld
         for i in range(NUM_PIXELS):
             _, _, nx, ny, r, _, seg = GEOM[i]
@@ -535,7 +585,7 @@ while True:
             idx = int(((v1 + v2 + v3) * 0.16 + seg * 0.04) * 255) & 0xFF
             pixels[i] = color_from_palette(current_palette, idx, brightness=230)
 
-    elif st.mode_idx == 6:
+    elif render_mode == 6:
         # 6: Polar-Wirbelsturm
         angle_sweep = phase_t * 3.5
         for i in range(NUM_PIXELS):
@@ -544,7 +594,7 @@ while True:
             idx = int((theta / (2.0 * math.pi) + phase_t * 0.1) * 255) & 0xFF
             pixels[i] = color_from_palette(current_palette, idx, brightness=int(wave * 255))
 
-    elif st.mode_idx == 7:
+    elif render_mode == 7:
         # 7: Gravitations-Puls von der Sternspitze zur Basis
         y_front = Y_MAX - ((phase_t * 48.0) % 80.0)
         for i in range(NUM_PIXELS):
@@ -557,7 +607,7 @@ while True:
             else:
                 pixels[i] = BLACK
 
-    elif st.mode_idx == 8:
+    elif render_mode == 8:
         # 8: Adventskranz (4 Kerzenzonen nacheinander + warmer weisser Stern)
         pixels.fill(BLACK)
         candles = int((phase_t % 16.0) // 4.0) + 1
@@ -577,7 +627,7 @@ while True:
                 shim = 0.88 + 0.12 * math.sin(phase_t * 4.2 + i)
                 pixels[i] = (int(255 * shim), int(240 * shim), int(205 * shim))
 
-    elif st.mode_idx == 9:
+    elif render_mode == 9:
         # 9: Schlittenfahrt durch die Sternennacht (X-Sweep + Silber-Gold-Glocken)
         sweep_x = (phase_t * 26.0) % (WIDTH_MM + 14.0) - 7.0
         bell_tick = int(phase_t * 5.0)
@@ -600,7 +650,7 @@ while True:
                 b = min(255, int(b + (210 - b) * bell_spark))
             pixels[i] = (r, g, b)
 
-    elif st.mode_idx == 10:
+    elif render_mode == 10:
         # 10: Stern von Bethlehem (Wegweiser in der Nacht)
         cycle = phase_t % 10.0
         breath = 0.55 + 0.45 * math.sin(phase_t * 3.1)
@@ -630,7 +680,7 @@ while True:
                         b = int(4 + 135 * glow)
                 pixels[i] = (r, g, b)
 
-    elif st.mode_idx == 11:
+    elif render_mode == 11:
         # 11: Kaminfeuer am Eisblick (ny < 0.45 Glut vs ny >= 0.45 Gletscher-Eis)
         for i in range(NUM_PIXELS):
             nx, ny = NORM_COORDS[i]
@@ -653,7 +703,7 @@ while True:
                     72 + int(183 * tw),
                 )
 
-    elif st.mode_idx == 12:
+    elif render_mode == 12:
         # 12: Stille Nacht Atemzug (4s Einatmen, 1s Halten, 6s Ausatmen + Gamma via MappedPixels)
         c = phase_t % 11.0
         if c < 4.0:
@@ -679,7 +729,7 @@ while True:
                     int((12 + 48 * g_b) * g_b),
                 )
 
-    elif st.mode_idx == 13:
+    elif render_mode == 13:
         # 13: Berner Kantonalbank (BEKB Himbeer & Icon_Dunkelrot + Refutura Sekundaerfarben)
         bekb_sec = tuple(bekb_led(c) for c in (
             BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,
