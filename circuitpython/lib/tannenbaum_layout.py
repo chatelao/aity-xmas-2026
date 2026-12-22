@@ -15,7 +15,8 @@ PIN_BTN_B = board.D6
 
 TREE_TYPE_PCB = "PCB"
 TREE_TYPE_HOLZ = "Holz"
-TREE_TYPES = (TREE_TYPE_PCB, TREE_TYPE_HOLZ)
+TREE_TYPE_HOLZ_105 = "Holz_105"
+TREE_TYPES = (TREE_TYPE_PCB, TREE_TYPE_HOLZ, TREE_TYPE_HOLZ_105)
 
 # --- 2. Logische Segment-IDs des Tannenbaums ---
 SEG_BOUGH_LOW  = 0   # 18 LEDs: Unterer langer Tannenzweig (Basis)
@@ -33,16 +34,57 @@ SEGMENTS = (
     (50, 60),  # 4: SEG_STAR       (10 LEDs)
 )
 
-# Physische LED-Index-Zuordnung je Baum-Variante:
+# Physische LED-Index-Zuordnung je Baum-Variante (logischer Index -> physischer Index):
 # - PCB (Standard): 1:1 (0..59)
 # - Holz: zweitlaengstes Segment (SEG_BOUGH_MID, 18..31) wird rueckwaerts angesteuert (31..18)
+# - Holz_105: wie Holz, zusaetzlich:
+#     * SEG_BOUGH_LOW (0..17) rueckwaerts (17..0, Start links statt rechts)
+#     * SEG_BOUGH_HIGH (32..44): letzte 4 LEDs 41,42,43,44 -> 41,44,43,42 (1234 -> 1432)
+#     * SEG_STAR (50..59): gleicher Startpunkt (50), gegen den Uhrzeigersinn,
+#       immer Innen-Aussen-Paare (physisch: 50,51, 58,59, 57,56, 54,55, 53,52)
 PIXEL_MAP_PCB = tuple(range(NUM_PIXELS))
+
 PIXEL_MAP_HOLZ = tuple(
     (SEGMENTS[SEG_BOUGH_MID][0] + SEGMENTS[SEG_BOUGH_MID][1] - 1 - i)
     if SEGMENTS[SEG_BOUGH_MID][0] <= i < SEGMENTS[SEG_BOUGH_MID][1]
     else i
     for i in range(NUM_PIXELS)
 )
+
+_HOLZ_105_OVERRIDES = {
+    # SEG_BOUGH_HIGH letzte 4 LEDs: 1234 -> 1432
+    41: 41, 42: 44, 43: 43, 44: 42,
+    # SEG_STAR: logisch -> physisch (invertiert aus physisch: 50,51,58,59,57,56,54,55,53,52)
+    50: 50, 51: 51,
+    52: 59, 53: 58,
+    54: 56, 55: 57,
+    56: 55, 57: 54,
+    58: 52, 59: 53,
+}
+
+
+def _build_pixel_map_holz_105():
+    low_s, low_e = SEGMENTS[SEG_BOUGH_LOW]
+    mid_s, mid_e = SEGMENTS[SEG_BOUGH_MID]
+    out = []
+    for i in range(NUM_PIXELS):
+        if low_s <= i < low_e:
+            out.append(low_s + low_e - 1 - i)
+        elif mid_s <= i < mid_e:
+            out.append(mid_s + mid_e - 1 - i)
+        else:
+            out.append(_HOLZ_105_OVERRIDES.get(i, i))
+    return tuple(out)
+
+
+PIXEL_MAP_HOLZ_105 = _build_pixel_map_holz_105()
+del _build_pixel_map_holz_105, _HOLZ_105_OVERRIDES
+
+PIXEL_MAPS = {
+    TREE_TYPE_PCB: PIXEL_MAP_PCB,
+    TREE_TYPE_HOLZ: PIXEL_MAP_HOLZ,
+    TREE_TYPE_HOLZ_105: PIXEL_MAP_HOLZ_105,
+}
 
 SEGMENT_NAMES = (
     "Zweig Unten",
@@ -287,45 +329,45 @@ _tree_type = TREE_TYPE_PCB
 
 
 def normalize_tree_type(tree_type=None):
-    """Normalisiert 'PCB' oder 'Holz' (Default: aktueller Baum-Typ, initial 'PCB')."""
+    """Normalisiert 'PCB', 'Holz' oder 'Holz_105' (Default: aktueller Baum-Typ, initial 'PCB')."""
     if tree_type is None:
         return _tree_type
-    t = str(tree_type).strip().lower()
+    t = str(tree_type).strip().lower().replace("-", "_").replace(" ", "_")
     if t == "holz":
         return TREE_TYPE_HOLZ
+    if t in ("holz_105", "holz105"):
+        return TREE_TYPE_HOLZ_105
     if t == "pcb":
         return TREE_TYPE_PCB
-    raise ValueError("Unbekannter Tannenbaum-Typ: {!r} (erwartet 'PCB' oder 'Holz')".format(tree_type))
+    raise ValueError(
+        "Unbekannter Tannenbaum-Typ: {!r} (erwartet 'PCB', 'Holz' oder 'Holz_105')".format(tree_type)
+    )
 
 
 def get_tree_type():
-    """Gibt den aktiven Tannenbaum-Typ zurueck ('PCB' oder 'Holz')."""
+    """Gibt den aktiven Tannenbaum-Typ zurueck ('PCB', 'Holz' oder 'Holz_105')."""
     return _tree_type
 
 
 def set_tree_type(tree_type):
-    """Setzt den aktiven Tannenbaum-Typ ('PCB' oder 'Holz')."""
+    """Setzt den aktiven Tannenbaum-Typ ('PCB', 'Holz' oder 'Holz_105')."""
     global _tree_type
     _tree_type = normalize_tree_type(tree_type)
     return _tree_type
 
 
 def get_pixel_map(tree_type=None):
-    """Gibt die 60er Index-Zuordnungstabelle fuer 'PCB' oder 'Holz' zurueck."""
-    if normalize_tree_type(tree_type) == TREE_TYPE_HOLZ:
-        return PIXEL_MAP_HOLZ
-    return PIXEL_MAP_PCB
+    """Gibt die 60er Index-Zuordnungstabelle fuer den gewaehlten Baum-Typ zurueck."""
+    return PIXEL_MAPS[normalize_tree_type(tree_type)]
 
 
 def map_pixel_index(idx, tree_type=None):
     """Bildet einen logischen LED-Index (0..59) auf den physischen LED-Index ab."""
-    if normalize_tree_type(tree_type) == TREE_TYPE_HOLZ:
-        return PIXEL_MAP_HOLZ[idx]
-    return idx
+    return PIXEL_MAPS[normalize_tree_type(tree_type)][idx]
 
 
 class MappedPixels:
-    """Wrapper um NeoPixel, der je nach Baum-Typ ('PCB' vs. 'Holz') Indizes abbildet.
+    """Wrapper um NeoPixel, der je nach Baum-Typ ('PCB', 'Holz', 'Holz_105') Indizes abbildet.
 
     Mit gamma=True haelt er einen unkorrigierten Schattenpuffer (wahrnehmungsgleiche Werte).
     show() wendet Helligkeit + Gamma-Tabelle genau einmal an und schreibt das Ergebnis in die
@@ -342,9 +384,7 @@ class MappedPixels:
 
     def _map(self, idx):
         t = self._fixed_tree_type if self._fixed_tree_type is not None else _tree_type
-        if t == TREE_TYPE_HOLZ:
-            return PIXEL_MAP_HOLZ[idx]
-        return idx
+        return PIXEL_MAPS[t][idx]
 
     def __len__(self):
         return len(self._px)
