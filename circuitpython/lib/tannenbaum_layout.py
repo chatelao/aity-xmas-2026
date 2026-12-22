@@ -48,8 +48,9 @@ SEGMENTS = (
 # Physische LED-Index-Zuordnung je Baum-Variante (logischer Index -> physischer Index):
 # - PCB (Standard): 1:1 (0..59)
 # - Holz: zweitlaengstes Segment (SEG_BOUGH_MID, 18..31) wird rueckwaerts angesteuert (31..18)
-# - Holz_105: wie Holz, zusaetzlich:
+# - Holz_105:
 #     * SEG_BOUGH_LOW (0..17) rueckwaerts (17..0, Start links statt rechts)
+#     * SEG_BOUGH_MID (18..31) 1:1 (wie PCB)
 #     * SEG_BOUGH_HIGH (32..44): letzte 4 LEDs 41,42,43,44 -> 41,44,43,42 (1234 -> 1432)
 #     * SEG_STAR (50..59): gleicher Startpunkt (50), gegen den Uhrzeigersinn,
 #       immer Innen-Aussen-Paare (physisch: 50,51, 58,59, 57,56, 54,55, 53,52)
@@ -76,13 +77,10 @@ _HOLZ_105_OVERRIDES = {
 
 def _build_pixel_map_holz_105():
     low_s, low_e = SEGMENTS[SEG_BOUGH_LOW]
-    mid_s, mid_e = SEGMENTS[SEG_BOUGH_MID]
     out = []
     for i in range(NUM_PIXELS):
         if low_s <= i < low_e:
             out.append(low_s + low_e - 1 - i)
-        elif mid_s <= i < mid_e:
-            out.append(mid_s + mid_e - 1 - i)
         else:
             out.append(_HOLZ_105_OVERRIDES.get(i, i))
     return tuple(out)
@@ -95,6 +93,13 @@ PIXEL_MAPS = {
     TREE_TYPE_PCB: PIXEL_MAP_PCB,
     TREE_TYPE_HOLZ: PIXEL_MAP_HOLZ,
     TREE_TYPE_HOLZ_105: PIXEL_MAP_HOLZ_105,
+}
+
+# LED-Farbreihenfolge je Baum-Variante (identisch zu neopixel.GRB / neopixel.RGB)
+PIXEL_ORDERS = {
+    TREE_TYPE_PCB: "GRB",
+    TREE_TYPE_HOLZ: "RGB",
+    TREE_TYPE_HOLZ_105: "RGB",
 }
 
 SEGMENT_NAMES = (
@@ -399,6 +404,11 @@ def get_pixel_map(tree_type=None):
     return PIXEL_MAPS[normalize_tree_type(tree_type)]
 
 
+def get_pixel_order(tree_type=None):
+    """Gibt die LED-Farbreihenfolge ('GRB' oder 'RGB') fuer den gewaehlten Baum-Typ zurueck."""
+    return PIXEL_ORDERS[normalize_tree_type(tree_type)]
+
+
 def map_pixel_index(idx, tree_type=None):
     """Bildet einen logischen LED-Index (0..59) auf den physischen LED-Index ab."""
     return PIXEL_MAPS[normalize_tree_type(tree_type)][idx]
@@ -529,6 +539,7 @@ def init_pixels(brightness=0.3, auto_write=False, pixel_order=None, tree_type=No
 
     tree_type=None (Standard): liest die Hardware-Konfiguration ueber D2/D3 (detect_tree_type()).
     tree_type='PCB'|'Holz'|'Holz_105': ueberschreibt die Pin-Konfiguration explizit.
+    pixel_order=None (Standard): waehlt die Farbreihenfolge aus PIXEL_ORDERS ('GRB' fuer PCB, 'RGB' fuer Holz*).
     gamma=True (Standard): Helligkeit wird per Software im wahrnehmungsgleichen Raum angewendet und
     die Gamma-Tabelle (GAMMA_LUT) genau einmal beim show() benutzt; Hardware-brightness = 1.0.
     gamma=False: altes Verhalten (lineare Hardware-Helligkeit, keine Korrektur).
@@ -541,7 +552,7 @@ def init_pixels(brightness=0.3, auto_write=False, pixel_order=None, tree_type=No
     else:
         set_tree_type(tree_type)
     if pixel_order is None:
-        pixel_order = neopixel.GRB
+        pixel_order = get_pixel_order()
     px = neopixel.NeoPixel(
         PIN_NEOPIXEL,
         NUM_PIXELS,
@@ -690,4 +701,4 @@ def hsv_to_rgb_gamma(h, s, v):
     if _gamma_in_wrapper:
         return (int(r * 255), int(g * 255), int(b * 255))
     return (GAMMA_LUT_R[int(r * 255)], GAMMA_LUT_G[int(g * 255)], GAMMA_LUT_B[int(b * 255)])
-    
+
