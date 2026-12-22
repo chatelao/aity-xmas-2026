@@ -12,11 +12,22 @@ NUM_PIXELS = 60
 PIN_NEOPIXEL = board.D10
 PIN_BTN_A = board.D5
 PIN_BTN_B = board.D6
+PIN_CFG_A = board.D2  # Config-Bit 1 (MSB), interner Pull-Down -> HIGH an 3V3 = 1
+PIN_CFG_B = board.D3  # Config-Bit 0 (LSB), interner Pull-Down -> HIGH an 3V3 = 1
 
 TREE_TYPE_PCB = "PCB"
 TREE_TYPE_HOLZ = "Holz"
 TREE_TYPE_HOLZ_105 = "Holz_105"
 TREE_TYPES = (TREE_TYPE_PCB, TREE_TYPE_HOLZ, TREE_TYPE_HOLZ_105)
+
+# Config-Pin-Zuordnung (D2, D3) mit internem Pull-Down:
+# 00 -> PCB | 01 -> Holz | 10 -> Holz_105 | 11 -> reserved (Fallback: PCB)
+TREE_TYPE_CONFIG_MAP = (
+    TREE_TYPE_PCB,       # 0b00 (D2=0, D3=0)
+    TREE_TYPE_HOLZ,      # 0b01 (D2=0, D3=1)
+    TREE_TYPE_HOLZ_105,  # 0b10 (D2=1, D3=0)
+    TREE_TYPE_PCB,       # 0b11 (D2=1, D3=1 -> reserved)
+)
 
 # --- 2. Logische Segment-IDs des Tannenbaums ---
 SEG_BOUGH_LOW  = 0   # 18 LEDs: Unterer langer Tannenzweig (Basis)
@@ -328,6 +339,33 @@ _pixels = None
 _tree_type = TREE_TYPE_PCB
 
 
+def detect_tree_type(pin_a=PIN_CFG_A, pin_b=PIN_CFG_B):
+    """Liest die Hardware-Konfiguration ueber D2 (MSB) / D3 (LSB) mit internem Pull-Down.
+
+    00 (beide offen) -> 'PCB'
+    01 (D3 an 3V3)   -> 'Holz'
+    10 (D2 an 3V3)   -> 'Holz_105'
+    11 (beide 3V3)   -> reserved (Fallback: 'PCB')
+    """
+    try:
+        import time
+        import digitalio
+
+        io_a = digitalio.DigitalInOut(pin_a)
+        io_b = digitalio.DigitalInOut(pin_b)
+        try:
+            io_a.switch_to_input(pull=digitalio.Pull.DOWN)
+            io_b.switch_to_input(pull=digitalio.Pull.DOWN)
+            time.sleep(0.001)
+            bits = ((1 if io_a.value else 0) << 1) | (1 if io_b.value else 0)
+        finally:
+            io_a.deinit()
+            io_b.deinit()
+        return TREE_TYPE_CONFIG_MAP[bits]
+    except Exception:
+        return TREE_TYPE_PCB
+
+
 def normalize_tree_type(tree_type=None):
     """Normalisiert 'PCB', 'Holz' oder 'Holz_105' (Default: aktueller Baum-Typ, initial 'PCB')."""
     if tree_type is None:
@@ -489,6 +527,8 @@ def set_pixels(pixels_obj):
 def init_pixels(brightness=0.3, auto_write=False, pixel_order=None, tree_type=None, gamma=True):
     """Initialisiert den NeoPixel-Streifen (60 LEDs an PIN_NEOPIXEL) und registriert ihn.
 
+    tree_type=None (Standard): liest die Hardware-Konfiguration ueber D2/D3 (detect_tree_type()).
+    tree_type='PCB'|'Holz'|'Holz_105': ueberschreibt die Pin-Konfiguration explizit.
     gamma=True (Standard): Helligkeit wird per Software im wahrnehmungsgleichen Raum angewendet und
     die Gamma-Tabelle (GAMMA_LUT) genau einmal beim show() benutzt; Hardware-brightness = 1.0.
     gamma=False: altes Verhalten (lineare Hardware-Helligkeit, keine Korrektur).
@@ -496,7 +536,9 @@ def init_pixels(brightness=0.3, auto_write=False, pixel_order=None, tree_type=No
     global _gamma_in_wrapper
     import neopixel
 
-    if tree_type is not None:
+    if tree_type is None:
+        set_tree_type(detect_tree_type())
+    else:
         set_tree_type(tree_type)
     if pixel_order is None:
         pixel_order = neopixel.GRB
@@ -648,3 +690,4 @@ def hsv_to_rgb_gamma(h, s, v):
     if _gamma_in_wrapper:
         return (int(r * 255), int(g * 255), int(b * 255))
     return (GAMMA_LUT_R[int(r * 255)], GAMMA_LUT_G[int(g * 255)], GAMMA_LUT_B[int(b * 255)])
+    
