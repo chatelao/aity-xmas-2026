@@ -113,7 +113,7 @@
             <span class="hero-spec-lbl">USB-C einstecken &amp; leuchten</span>
           </div>
           <div class="hero-spec-item">
-            <span class="hero-spec-val">13 Licht-Modi</span>
+            <span class="hero-spec-val">16 Licht-Modi</span>
             <span class="hero-spec-lbl">Per Knopfdruck (D5 &amp; D6)</span>
           </div>
           <div class="hero-spec-item">
@@ -230,7 +230,7 @@
           <ul class="spec-list">
             <li class="spec-item">
               <div class="spec-item-head">
-                <span class="spec-item-title">13 Licht-Modi &amp; 10 Farbpaletten per Knopfdruck</span>
+                <span class="spec-item-title">16 Licht-Modi &amp; 10 Farbpaletten per Knopfdruck</span>
                 <span class="spec-item-pin">Taster D5 &amp; D6</span>
               </div>
               <p>
@@ -286,8 +286,8 @@
                 <tbody>
                   <tr><td>1</td><td>A0 / D0</td><td>GPIO26</td><td>GPIO0</td><td><code>board.D0</code></td><td>Freier Analog-/GPIO-Pin (A0)</td></tr>
                   <tr><td>2</td><td>A1 / D1</td><td>GPIO27</td><td>GPIO1</td><td><code>board.D1</code></td><td>Goldkugel Testpunkt 1 (TP101)</td></tr>
-                  <tr><td>3</td><td>A2 / D2</td><td>GPIO28</td><td>GPIO2</td><td><code>board.D2</code></td><td>Goldkugel Testpunkt 3 (TP103)</td></tr>
-                  <tr><td>4</td><td>A3 / D3</td><td>GPIO29</td><td>GPIO3</td><td><code>board.D3</code></td><td>TP104 / Config (<code>GND</code>=Holz, <code>N/C</code>=PCB)</td></tr>
+                  <tr><td>3</td><td>A2 / D2</td><td>GPIO28</td><td>GPIO2</td><td><code>board.D2</code></td><td>TP103 / Config-Bit 1 (Pull-Down: <code>3V3</code>=Holz 105)</td></tr>
+                  <tr><td>4</td><td>A3 / D3</td><td>GPIO29</td><td>GPIO3</td><td><code>board.D3</code></td><td>TP104 / Config-Bit 0 (Pull-Down: <code>3V3</code>=Holz, offen=PCB)</td></tr>
                   <tr><td>5</td><td>SDA / D4</td><td>GPIO6</td><td>GPIO19</td><td><code>board.D4</code></td><td>Goldkugel Testpunkt 5 (TP105)</td></tr>
                   <tr><td>6</td><td>SCL / D5</td><td>GPIO7</td><td>GPIO20</td><td><code>board.D5</code></td><td>TP108 / Default-Taster A (Aktiv-Low)</td></tr>
                   <tr><td>7</td><td>TX / D6</td><td>GPIO0</td><td>GPIO21</td><td><code>board.D6</code></td><td>TP106 / Default-Taster B (Aktiv-Low)</td></tr>
@@ -423,7 +423,7 @@
           <div class="preset-chips-block">
             <span class="preset-chips-label">Direkt mit einem Beispiel starten:</span>
             <div class="preset-chips">
-              <a class="preset-chip" href="simulator.html#unified"><img class="chip-thumb" src="thumbs/preset-99.svg" alt="" /><span>99: Alle 13 Modi (Standard)</span></a>
+              <a class="preset-chip" href="simulator.html#unified"><img class="chip-thumb" src="thumbs/preset-99.svg" alt="" /><span>99: Alle 16 Modi (Standard)</span></a>
               <a class="preset-chip" href="simulator.html#ex1"><img class="chip-thumb" src="thumbs/preset-ex1.svg" alt="" /><span>4: Sechs LEDs</span></a>
               <a class="preset-chip" href="simulator.html#ex2"><img class="chip-thumb" src="thumbs/preset-ex2.svg" alt="" /><span>5: Lauflicht</span></a>
               <a class="preset-chip" href="simulator.html#ex3"><img class="chip-thumb" src="thumbs/preset-ex3.svg" alt="" /><span>6: Segmente</span></a>
@@ -793,7 +793,7 @@ forever(function () {
                   <span class="spec-item-title">Standard-Edition (10 cm · XIAO RP2040)</span>
                   <span class="spec-item-pin">Standard</span>
                 </div>
-                <p>Plug &amp; Glow per USB-C, 13 Modi, 10 Paletten, USB-Laufwerk (<code>CIRCUITPY</code>) &amp; MakeCode.</p>
+                <p>Plug &amp; Glow per USB-C, 16 Modi, 10 Paletten, USB-Laufwerk (<code>CIRCUITPY</code>) &amp; MakeCode.</p>
               </li>
               <li class="spec-item">
                 <div class="spec-item-head">
@@ -807,7 +807,7 @@ forever(function () {
                   <span class="spec-item-title">Holz-Edition (40 / 85 / 105 cm)</span>
                   <span class="spec-item-pin">MDF &amp; 13-mm-LEDs</span>
                 </div>
-                <p>Skalierte 1:1-Baupläne fürs Wohnzimmer mit denselben 60 LED-Koordinaten (Pin <code>D3</code> → <code>GND</code>).</p>
+                <p>Skalierte 1:1-Baupläne fürs Wohnzimmer mit denselben 60 LED-Koordinaten (<code>D3</code> → <code>3V3</code>: Holz, <code>D2</code> → <code>3V3</code>: Holz 105).</p>
               </li>
             </ul>
           </div>
@@ -931,8 +931,8 @@ forever(function () {
           </div>
           <div class="wood-step-card">
             <span class="wood-step-num">SCHRITT 5</span>
-            <h4>13-mm-Pixel &amp; Pin D3</h4>
-            <p>LEDs <code>0–59</code> von hinten eindrücken (<code>DIN → D10</code>). Am XIAO Pin <code>D3</code> mit <code>GND</code> verbinden, um die <strong>Wood Edition</strong> zu aktivieren.</p>
+            <h4>13-mm-Pixel &amp; Pins D2/D3</h4>
+            <p>LEDs <code>0–59</code> von hinten eindrücken (<code>DIN → D10</code>). Am XIAO Pin <code>D3</code> an <code>3V3</code> für <strong>Holz</strong> oder <code>D2</code> an <code>3V3</code> für <strong>Holz 105</strong> verbinden (offen = <strong>PCB</strong>).</p>
           </div>
         </div>
 

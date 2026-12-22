@@ -37,6 +37,7 @@
         // Register JS callbacks on globalThis for Python shim
         window.__simBridge = {
           getButton: (name) => Boolean(this.buttons[name]),
+          getTreeType: () => this.treeType,
           getRunId: () => this.runId,
           updateLeds: (flatColors, brightness) => {
             this.onLeds(flatColors, brightness);
@@ -67,7 +68,7 @@
     }
 
     setTreeType(treeType) {
-      this.treeType = treeType === "Holz" ? "Holz" : "PCB";
+      this.treeType = treeType === "Holz" || treeType === "Holz_105" ? treeType : "PCB";
       if (this.pyodide) {
         try {
           this.pyodide.globals.set("_SIM_TREE_TYPE", this.treeType);
@@ -234,6 +235,13 @@ class _DigitalInOut:
             return not _bridge.getButton("D5")
         if self._pin_name in ("D6",):
             return not _bridge.getButton("D6")
+        # Emulate tree-type config pins D2 (MSB) / D3 (LSB) with internal pull-down:
+        # 00 -> PCB, 01 -> Holz, 10 -> Holz_105
+        if self._pin_name in ("D2", "D3") and self._pull == _Pull.DOWN:
+            tt = _bridge.getTreeType() if hasattr(_bridge, "getTreeType") else "PCB"
+            if self._pin_name == "D2":
+                return tt == "Holz_105"
+            return tt == "Holz"
         # All other pins: idle HIGH if Pull.UP, else LOW
         if self._pull == _Pull.UP:
             return True

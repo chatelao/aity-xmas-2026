@@ -31,6 +31,7 @@ except (ImportError, AttributeError, NotImplementedError):
     NVM = None
 from tannenbaum_layout import (
     NUM_PIXELS, init_pixels, init_buttons,
+    get_tree_type, get_pixel_order,
     PIXEL_COORDS, NORM_COORDS, CENTER_TREE, CENTER_STAR, POLAR_TREE,
     Y_MIN, Y_MAX, WIDTH_MM, HEIGHT_MM,
     SEG_BOUGH_LOW, SEG_BOUGH_MID, SEG_BOUGH_HIGH, SEG_STEM, SEG_STAR, SEGMENTS,
@@ -47,11 +48,12 @@ from tannenbaum_palettes import (
 )
 
 # --- Hardware-Setup ---
-TREE_TYPE = "PCB"  # "PCB" (Standard) oder "Holz" (zweitlaengstes Segment rueckwaerts)
+TREE_TYPE = None  # None = Auto-Erkennung ueber D2/D3 ("PCB", "Holz", "Holz_105"; Fallback: "PCB")
 pixels = init_pixels(brightness=1.0, tree_type=TREE_TYPE)
 btn_d5, btn_d6 = init_buttons()
 
-# --- Geometrie-Vorberechnung ---
+# --- Geometrie- & Paletten-Vorberechnung ---
+TWO_PI = 2.0 * math.pi
 DIST_LUT = tuple(build_distance_lut(ep) for ep in EPICENTERS)
 CX, CY = CENTER_TREE
 STAR_CX, STAR_CY = CENTER_STAR
@@ -59,6 +61,49 @@ GEOM = tuple(
     (x, y, (x - CX) * 0.08, (y - CY) * 0.08, r, theta, seg)
     for (x, y, seg), (r, theta) in zip(PIXEL_COORDS, POLAR_TREE)
 )
+
+# Komet (Modus 15): Geometrie einmalig beim Start vorberechnen (kein pow()/div in der Hauptschleife)
+_star_inner_set = set(VIRTUAL_SEGMENTS[VSEG_STAR_INNER])
+_star_ys = tuple(PIXEL_COORDS[i][1] for i in range(50, NUM_PIXELS))
+_star_y_min = min(_star_ys)
+_star_y_span = (max(_star_ys) - _star_y_min) or 1.0
+COMET_STAR_LUT = tuple(
+    (
+        i,
+        0.88 if i in _star_inner_set else (0.68 + 0.20 * ((PIXEL_COORDS[i][1] - _star_y_min) / _star_y_span)),
+        120.0 + 135.0 * ((PIXEL_COORDS[i][1] - _star_y_min) / _star_y_span),  # br: Cyan -> Warm-Weiss an Spitze
+        215.0 + 35.0 * ((PIXEL_COORDS[i][1] - _star_y_min) / _star_y_span),   # bg
+        255.0 - 30.0 * ((PIXEL_COORDS[i][1] - _star_y_min) / _star_y_span),   # bb
+        PIXEL_COORDS[i][1] * 0.22,                                             # Phasen-Offset
+    )
+    for i in range(50, NUM_PIXELS)
+)
+
+_tail_y_max = max(PIXEL_COORDS[i][1] for i in range(50)) or 1.0
+COMET_TAIL_LUT = tuple(
+    (
+        i,
+        (0.22 + 0.78 * ((PIXEL_COORDS[i][1] / _tail_y_max) ** 0.85))
+        * (1.0 - 0.38 * min(1.0, abs(PIXEL_COORDS[i][0] - STAR_CX) / 21.2)),   # amp_base
+        20.0 + 155.0 * (PIXEL_COORDS[i][1] / _tail_y_max),                      # br
+        90.0 + 145.0 * (PIXEL_COORDS[i][1] / _tail_y_max),                      # bg
+        230.0 + 25.0 * (PIXEL_COORDS[i][1] / _tail_y_max),                      # bb
+        (PIXEL_COORDS[i][1] + 0.16 * abs(PIXEL_COORDS[i][0] - STAR_CX)) * 0.16, # ph1 (aliasfrei, V-Wake)
+        (PIXEL_COORDS[i][1] + 0.16 * abs(PIXEL_COORDS[i][0] - STAR_CX)) * 0.23
+        + (PIXEL_COORDS[i][0] - STAR_CX) * 0.11,                                # ph2 (Filament-Querwelle)
+        0.28 + 0.52 * (PIXEL_COORDS[i][1] / _tail_y_max),                       # sp_max
+    )
+    for i in range(50)
+)
+del _star_inner_set, _star_ys, _star_y_min, _star_y_span, _tail_y_max
+
+# BEKB Sekundaerpalette (Modus 13) einmalig beim Start berechnen
+BEKB_SEC_PALETTE = tuple(bekb_led(c) for c in (
+    BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,
+    BEKB_SILBER,        BEKB_ANTRAZIT,      BEKB_OLIVE,         BEKB_SAND,
+    BEKB_LACHS,         BEKB_AUBERGINE,     BEKB_FLIEDER,       BEKB_ICON_GRAU,
+    BEKB_LINDENGRUEN_2, BEKB_PETROL,        BEKB_SAND,          BEKB_FLIEDER,
+))
 
 # --- Modi & Geschwindigkeitsstufen ---
 MODE_NAMES = (
@@ -77,7 +122,8 @@ MODE_NAMES = (
     "12: Stille Nacht Atemzug",
     "13: Berner Kantonalbank",
     "14: Schweizer Kreuz Bandenwerbung",
-    "15: Show Mode (Zufall)",
+    "15: Komet (quer)",
+    "16: Show Mode (Zufall)",
 )
 NUM_MODES = len(MODE_NAMES)
 SHOW_MODE_IDX = NUM_MODES - 1
@@ -231,6 +277,8 @@ class _State:
         self.chase_accum = 0.0
         self.seg_accum = 0.0
         self.wave_radius = 0.0
+        self.comet_p1 = 0.0
+        self.comet_p2 = 0.0
         self.secret_active = False
         self.secret_t = 0.0
         self.show_phase = "intro"
@@ -415,6 +463,7 @@ def poll_serial():
 
 
 print("=== AITY XMAS 2026 UNIFIED FIRMWARE ===")
+print(f"Baum-Typ: {get_tree_type()} | Order: {get_pixel_order()}")
 print("1x D5/D6: Sujet | 2x D5/D6: Palette | 3x D5/D6: Tempo | Hold D5/D6: Helligkeit")
 print(
     f"Modus: {MODE_NAMES[st.mode_idx]} | Palette: {PALETTE_NAMES[st.pal_idx]}"
@@ -731,12 +780,6 @@ while True:
 
     elif render_mode == 13:
         # 13: Berner Kantonalbank (BEKB Himbeer & Icon_Dunkelrot + Refutura Sekundaerfarben)
-        bekb_sec = tuple(bekb_led(c) for c in (
-            BEKB_LINDENGRUEN_1, BEKB_LINDENGRUEN_2, BEKB_LINDENGRUEN_3, BEKB_PETROL,
-            BEKB_SILBER,        BEKB_ANTRAZIT,      BEKB_OLIVE,         BEKB_SAND,
-            BEKB_LACHS,         BEKB_AUBERGINE,     BEKB_FLIEDER,       BEKB_ICON_GRAU,
-            BEKB_LINDENGRUEN_2, BEKB_PETROL,        BEKB_SAND,          BEKB_FLIEDER,
-        ))
         breath = 0.62 + 0.38 * math.sin(phase_t * 2.4)
         hr, hg, hb = BEKB_HIMBEER
         dr, dg, db = BEKB_ICON_DUNKELROT
@@ -764,7 +807,7 @@ while True:
             nx, ny = NORM_COORDS[i]
             y = PIXEL_COORDS[i][1]
             pal_idx = int((nx * 0.35 + ny * 0.55 + phase_t * 0.14) * 255) & 0xFF
-            sr, sg, sb = color_from_palette(bekb_sec, pal_idx, brightness=195)
+            sr, sg, sb = color_from_palette(BEKB_SEC_PALETTE, pal_idx, brightness=195)
             dist = abs(y - band_y)
             if dist < 11.0:
                 ribbon = (1.0 - dist / 11.0) ** 1.5
@@ -780,14 +823,14 @@ while True:
             else:
                 pixels[i] = (sr, sg, sb)
 
-    else:
+    elif render_mode == 14:
         # 14: Bandenwerbung mit endlos durchscrollendem Schweizer Kreuz
         # Die 4 realen Baum-Girlanden (Segmente 0..3) bilden die Zeilen der Bandenwerbung,
         # die horizontale Position nutzt die echte X-Koordinate in mm (PIXEL_COORDS).
         period = 46.0
         half_period = period * 0.5
         scroll_x = phase_t * 16.0
-        aa = 0.9  # knappe weiche Kante gegen Sprünge beim Scrollen
+        aa = 0.9  # knappe weiche Kante gegen Spruenge beim Scrollen
 
         for i in range(50):
             x, _, seg = PIXEL_COORDS[i]
@@ -813,6 +856,34 @@ while True:
                 pixels[i] = (255, 255, 255)
             else:
                 pixels[i] = (255, gb_star, gb_star)
+
+    elif render_mode == 15:
+        # 15: Komet (Baum quer: Stern rechts = Bug/Koma, Zweige links = Plasmaschweif)
+        step_t = dt * speed_factor
+        st.comet_p1 = (st.comet_p1 + step_t * 4.8) % TWO_PI
+        st.comet_p2 = (st.comet_p2 + step_t * 7.6) % TWO_PI
+        p1 = st.comet_p1
+        p2 = st.comet_p2
+
+        # Stern (50..59): Warm-weisse Bugwelle an Spitze (55), cyanfarbene Koma zum Schweif (51, 59)
+        for i, floor, br, bg, bb, ph in COMET_STAR_LUT:
+            k = floor + (1.0 - floor) * (0.5 + 0.5 * math.sin(ph + p1))
+            pixels[i] = (int(br * k), int(bg * k), int(bb * k))
+
+        # Schweif (0..49): Aliasfreie Plasmawellen + Ionen-Filamente von rechts (Stern) nach links (Basis)
+        for i, amp_base, br, bg, bb, ph1, ph2, sp_max in COMET_TAIL_LUT:
+            w1 = 0.5 + 0.5 * math.sin(ph1 + p1)
+            w2 = 0.5 + 0.5 * math.sin(ph2 + p2)
+            amp = amp_base * (0.42 + 0.58 * w1)
+            r = br * amp
+            g = bg * amp
+            b = bb * amp
+            sp = (w1 * w2) * (w1 * w2) * sp_max
+            pixels[i] = (
+                int(r + (235.0 - r) * sp),
+                int(g + (250.0 - g) * sp),
+                int(b + (255.0 - b) * sp),
+            )
 
     pixels.show()
     time.sleep(0.015)

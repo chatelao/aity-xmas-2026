@@ -76,9 +76,25 @@
   let tracesGroup = null;
   let indicesGroup = null;
 
+  const HOLZ_105_PHYS_TO_LOG = {
+    42: 44, 44: 42,
+    52: 58, 53: 59,
+    54: 57, 55: 56,
+    56: 54, 57: 55,
+    58: 53, 59: 52,
+  };
+
   function mapPhysicalIndex(i) {
     if (treeType === "Holz" && i >= 18 && i < 32) {
       return 49 - i;
+    }
+    if (treeType === "Holz_105") {
+      if (i >= 0 && i < 18) {
+        return 17 - i;
+      }
+      if (Object.prototype.hasOwnProperty.call(HOLZ_105_PHYS_TO_LOG, i)) {
+        return HOLZ_105_PHYS_TO_LOG[i];
+      }
     }
     return i;
   }
@@ -577,7 +593,7 @@
 
   if (treeTypeSelect) {
     treeTypeSelect.addEventListener("change", () => {
-      treeType = treeTypeSelect.value === "Holz" ? "Holz" : "PCB";
+      treeType = treeTypeSelect.value === "Holz" || treeTypeSelect.value === "Holz_105" ? treeTypeSelect.value : "PCB";
       updateTreeTypeVisuals();
       runtime.setTreeType(treeType);
     });
